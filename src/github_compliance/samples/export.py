@@ -27,6 +27,7 @@ BRONZE_DATASETS = (
     "pull_request_commits",
     "commit_statuses",
     "check_runs",
+    "branch_required_checks",
     "extraction_errors",
 )
 
@@ -36,6 +37,7 @@ SILVER_DATASETS = (
     "pull_request_commits",
     "commit_statuses",
     "check_runs",
+    "branch_required_checks",
     "pr_compliance",
 )
 

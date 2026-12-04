@@ -44,7 +44,7 @@ This differs from the brief’s “local JSON/Parquet” storage. `make samples`
 
 **Code review.** Not “count of APPROVED ≥ 1”. For each reviewer (excluding the PR author), take the latest non-`COMMENTED` / non-`PENDING` review; the PR passes only if at least one such latest review is `APPROVED`. A later `CHANGES_REQUESTED` or `DISMISSED` cancels an earlier approval. `approved_review_count` still stores the raw APPROVED count.
 
-**Status checks.** Branch-protection required lists need admin rights (confirmed absent/`required` missing on statuses in Phase 0). All check runs and commit statuses on `head.sha` must complete successfully (`success` / `skipped` / `neutral`). Zero checks ⇒ fail. Combined status `state` alone is unreliable when there are no statuses (`pending`).
+**Status checks.** Required contexts come from rulesets + classic branch protection on the PR `base.ref` (readable with pull access; admin `/protection` endpoints return 403). Only those names are scored (`success` / `skipped` / `neutral` for check runs; `success` for statuses). Empty required set ⇒ pass; missing required context on `head.sha` ⇒ fail. Combined status `state` alone is unreliable when there are no statuses (`pending`).
 
 **Scope.** Only merged PRs enter `pr_compliance`. Closed-unmerged PRs remain in bronze/silver for audit. Extraction is incremental by `updated_at` over non-fork, non-archived repos — full org history would exhaust the hourly rate limit.
 
@@ -68,7 +68,7 @@ Full table: [`specs/01_BRIEF_ALIGNMENT.md`](specs/01_BRIEF_ALIGNMENT.md). Also l
 
 ## Assumptions
 
-Same list as in the README / brief alignment: treat all checks as required; empty checks fail; commit count from the commits endpoint (≤250); quarantine incomplete PRs on non-retryable child 4xx; skip forks/archived repos; include bots with `is_bot_author`; silver partition by `closed_at`; bronze by `data_interval_start`; “12:00 AM” = midnight UTC; merge = `merged_at IS NOT NULL`.
+Same list as in the README / brief alignment: required checks from rulesets/classic protection; empty required set passes; commit count from the commits endpoint (≤250); quarantine incomplete PRs on non-retryable child 4xx; skip forks/archived repos; include bots with `is_bot_author`; silver partition by `closed_at`; bronze by `data_interval_start`; “12:00 AM” = midnight UTC; merge = `merged_at IS NOT NULL`.
 
 ## Evidence
 

@@ -32,6 +32,8 @@ GOLD_COLUMNS = (
     "is_bot_author",
     "approved_review_count",
     "commit_count",
+    "required_checks",
+    "required_checks_source",
     "run_id",
     "extracted_at",
     "file_location",
@@ -53,6 +55,8 @@ INSERT INTO gold.pr_compliance (
     is_bot_author,
     approved_review_count,
     commit_count,
+    required_checks,
+    required_checks_source,
     run_id,
     extracted_at,
     file_location,
@@ -71,6 +75,8 @@ INSERT INTO gold.pr_compliance (
     %(is_bot_author)s,
     %(approved_review_count)s,
     %(commit_count)s,
+    %(required_checks)s,
+    %(required_checks_source)s,
     %(run_id)s,
     %(extracted_at)s,
     %(file_location)s,
@@ -87,6 +93,8 @@ ON CONFLICT (organization, repository, pr_number) DO UPDATE SET
     is_bot_author = EXCLUDED.is_bot_author,
     approved_review_count = EXCLUDED.approved_review_count,
     commit_count = EXCLUDED.commit_count,
+    required_checks = EXCLUDED.required_checks,
+    required_checks_source = EXCLUDED.required_checks_source,
     run_id = EXCLUDED.run_id,
     extracted_at = EXCLUDED.extracted_at,
     file_location = EXCLUDED.file_location,
@@ -116,8 +124,30 @@ def prepare_gold_frame(frame: pd.DataFrame, *, loaded_at: datetime) -> pd.DataFr
         raise ValueError("Silver pr_compliance rows must include non-null processed_at")
 
     trimmed = frame.loc[:, required].copy()
+    trimmed["required_checks"] = trimmed["required_checks"].map(_as_str_list)
     audited = add_audit_columns(trimmed, loaded_at=loaded_at)
     return audited.loc[:, list(GOLD_COLUMNS)]
+
+
+def _as_str_list(value: object) -> list[str]:
+    """Coerce Delta/Pandas array values to a plain ``list[str]`` for Postgres."""
+    if value is None:
+        raise ValueError("required_checks must not be null")
+    if isinstance(value, str):
+        raise ValueError("required_checks must be a list of strings, not a string")
+    if isinstance(value, list):
+        return [str(item) for item in value]
+    if isinstance(value, tuple):
+        return [str(item) for item in value]
+    # Delta/Pandas may yield numpy.ndarray (Sized + iterable via tolist).
+    tolist = getattr(value, "tolist", None)
+    if callable(tolist):
+        converted = tolist()
+        if isinstance(converted, list):
+            return [str(item) for item in converted]
+    raise ValueError(
+        f"required_checks must be a list of strings, got {type(value).__name__}"
+    )
 
 
 def upsert_pr_compliance(conn: PgConnection, frame: pd.DataFrame) -> int:
@@ -160,8 +190,7 @@ class GoldLoad:
             gold_count = count_gold_rows(conn)
             with conn.cursor() as cursor:
                 cursor.execute(
-                    "SELECT total_prs, compliant_prs, compliance_rate "
-                    "FROM gold.compliance_summary"
+                    "SELECT total_prs, compliant_prs, compliance_rate FROM gold.compliance_summary"
                 )
                 summary_row = cursor.fetchone()
                 cursor.execute("SELECT COUNT(*) FROM gold.violations_by_repository")
@@ -186,8 +215,7 @@ class GoldLoad:
         }
         if gold_count != len(silver):
             raise RuntimeError(
-                f"Gold row count {gold_count} does not match silver pr_compliance "
-                f"{len(silver)}"
+                f"Gold row count {gold_count} does not match silver pr_compliance {len(silver)}"
             )
         logger.info(
             "load complete silver=%s gold=%s compliant=%s",

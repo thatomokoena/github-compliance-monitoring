@@ -73,6 +73,7 @@ def merge_dataframe(
                 predicate=predicate,
                 source_alias="source",
                 target_alias="target",
+                merge_schema=True,
             )
             .when_matched_update_all()
             .when_not_matched_insert_all()

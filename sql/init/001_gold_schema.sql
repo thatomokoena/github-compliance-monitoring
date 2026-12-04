@@ -15,6 +15,8 @@ CREATE TABLE IF NOT EXISTS gold.pr_compliance (
     is_bot_author           BOOLEAN     NOT NULL,
     approved_review_count   INTEGER     NOT NULL,
     commit_count            INTEGER     NOT NULL,
+    required_checks         TEXT[]      NOT NULL,
+    required_checks_source  TEXT        NOT NULL,
     run_id                  TEXT        NOT NULL,
     extracted_at            TIMESTAMPTZ NOT NULL,
     file_location           TEXT        NOT NULL,

@@ -126,7 +126,7 @@ See also [`specs/01_BRIEF_ALIGNMENT.md`](specs/01_BRIEF_ALIGNMENT.md) and [`APPR
 - **Raw format.** Brief: JSON files. We: NDJSON envelopes (`.ndjson`) with untouched API `payload`.
 - **Where Parquet is produced.** Brief: in extract. We: in transform (silver); extract only writes bronze.
 - **Code review rule.** Brief: at least one approved review. We: latest non-`COMMENTED` review per reviewer is `APPROVED`, excluding the PR author; later `CHANGES_REQUESTED` / `DISMISSED` cancels approval. Still store `approved_review_count`.
-- **Status checks.** Brief: all required checks successful. We: treat all check runs and commit statuses on `head.sha` as required (`success` / `skipped` / `neutral`); PRs with none fail. Branch-protection “required” lists need admin rights.
+- **Status checks.** Brief: all required checks successful. We: evaluate only the required contexts for the PR `base.ref` (union of rulesets + classic branch protection, readable with pull access). Passing conclusions stay `success` / `skipped` / `neutral` (statuses: `success`). An empty required set passes. Admin-only protection endpoints are not used.
 - **Which PRs are scored.** Merged PRs only (`merged_at` not null). Closed-unmerged rows stay in bronze/silver.
 - **Extraction scope.** Incremental by `updated_at` over non-fork, non-archived repos (not full org history) because of rate limits.
 - **Tech stack.** Postgres only (no DuckDB). Pandas + `deltalake` (not PySpark).
@@ -137,8 +137,8 @@ See also [`specs/01_BRIEF_ALIGNMENT.md`](specs/01_BRIEF_ALIGNMENT.md) and [`APPR
 
 ## Assumptions
 
-- Required checks cannot be read without admin rights, so all checks/statuses on `head.sha` are treated as required.
-- PRs with zero checks fail the status-check rule; combined status `state` is not used alone (`pending` when empty).
+- Required checks are read via rulesets (`/rules/branches/{branch}`) and classic `branches/{branch}.protection` (pull access). Admin `/protection` endpoints return 403 and are not used.
+- An empty required set for a base branch passes the status-check rule; a required name missing on `head.sha` fails. Combined status `state` is not used alone.
 - Commit count comes from the PR commits endpoint (capped at 250; no extra call).
 - A non-retryable 4xx on a PR child endpoint quarantines that PR instead of failing the whole run.
 - Closed-but-not-merged PRs are extracted but excluded from `pr_compliance`.

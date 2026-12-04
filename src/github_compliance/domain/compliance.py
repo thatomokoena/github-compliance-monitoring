@@ -75,25 +75,46 @@ def status_checks_passed(
     *,
     check_runs: list[dict[str, Any]],
     statuses: list[dict[str, Any]],
+    required_checks: set[str] | frozenset[str],
 ) -> bool:
-    """Evaluate the status-check rule for one PR's head SHA artefacts."""
-    if not check_runs and not statuses:
-        return False
+    """Evaluate the status-check rule against the required check names.
+
+    Only names in ``required_checks`` are evaluated. An empty required set
+    passes (nothing is required). A required name with neither a check run nor
+    a commit status on ``head.sha`` fails.
+    """
+    if not required_checks:
+        return True
 
     latest_by_name: dict[str, dict[str, Any]] = {}
-    for run in sorted(check_runs, key=lambda item: int(item.get("id") or 0)):
-        name = run.get("name")
+    for check_run in sorted(check_runs, key=lambda item: int(item.get("id") or 0)):
+        name = check_run.get("name")
         if not isinstance(name, str) or name == "":
             continue
-        latest_by_name[name] = run
+        latest_by_name[name] = check_run
 
-    for run in latest_by_name.values():
-        if run.get("status") != "completed":
-            return False
-        if run.get("conclusion") not in _PASSING_CONCLUSIONS:
-            return False
+    status_by_context: dict[str, dict[str, Any]] = {}
+    for commit_status in statuses:
+        context = commit_status.get("context")
+        if not isinstance(context, str) or context == "":
+            continue
+        status_by_context[context] = commit_status
 
-    return all(status.get("state") == "success" for status in statuses)
+    for name in required_checks:
+        matched_run = latest_by_name.get(name)
+        if matched_run is not None:
+            if matched_run.get("status") != "completed":
+                return False
+            if matched_run.get("conclusion") not in _PASSING_CONCLUSIONS:
+                return False
+            continue
+        matched_status = status_by_context.get(name)
+        if matched_status is not None:
+            if matched_status.get("state") != "success":
+                return False
+            continue
+        return False
+    return True
 
 
 def evaluate_pr_compliance(
@@ -103,10 +124,15 @@ def evaluate_pr_compliance(
     check_runs: list[dict[str, Any]],
     statuses: list[dict[str, Any]],
     author_id: int | None,
+    required_checks: set[str] | frozenset[str],
 ) -> ComplianceResult:
     """Compute compliance flags for one merged PR."""
     review_ok, approved_count = code_review_passed(reviews, author_id=author_id)
-    checks_ok = status_checks_passed(check_runs=check_runs, statuses=statuses)
+    checks_ok = status_checks_passed(
+        check_runs=check_runs,
+        statuses=statuses,
+        required_checks=required_checks,
+    )
     return ComplianceResult(
         code_review_passed=review_ok,
         status_checks_passed=checks_ok,

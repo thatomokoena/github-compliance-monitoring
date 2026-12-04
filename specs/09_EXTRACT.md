@@ -38,8 +38,9 @@ Always pass `per_page=100` (documented maximum; default is 30):
 - `pull_request_commits` - `GET /repos/{owner}/{repo}/pulls/{pull_number}/commits?per_page=100` (the endpoint returns at most 250 commits)
 - `commit_statuses` - `GET /repos/{owner}/{repo}/commits/{head_sha}/status?per_page=100` (legacy combined status)
 - `check_runs` - `GET /repos/{owner}/{repo}/commits/{head_sha}/check-runs?filter=latest&per_page=100` (GitHub Actions and other apps; `latest` returns only the most recent run per check name, which is what we want after reruns)
+- `branch_required_checks` - once per distinct `(owner, repo, base.ref)` in the run: `GET /repos/{owner}/{repo}/rules/branches/{base_ref}` plus `GET /repos/{owner}/{repo}/branches/{base_ref}` (classic `protection` object). Payload stores both responses untouched. Non-retryable 4xx quarantines every PR that used that base ref.
 
-Both status endpoints are required: the combined status endpoint does not return check runs, and Home Assistant uses GitHub Actions.
+Both status endpoints are required: the combined status endpoint does not return check runs, and Home Assistant uses GitHub Actions. Admin-only `.../branches/{branch}/protection` endpoints are not used (403 without Administration permission).
 
 Status and check runs are fetched for the PR's `head.sha`, not the merge commit.
 

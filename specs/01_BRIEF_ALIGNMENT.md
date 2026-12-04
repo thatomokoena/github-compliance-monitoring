@@ -8,8 +8,8 @@ Satisfied by / referenced from: every later spec. Divergences must also appear i
 
 ## Assumptions (confirm or change)
 
-- Required status checks cannot be read without admin rights on the repo, so all check runs and statuses on `head.sha` are treated as required.
-- PRs with zero checks fail the status check rule. The combined status `state` is not used because it reads `pending` when a commit has no statuses.
+- Required status checks are read with pull access via rulesets (`GET .../rules/branches/{branch}`) and classic protection on `GET .../branches/{branch}`. Admin-only `.../protection` endpoints return 403 and are not used. Evidence: `docs/evidence/required_checks/`.
+- An empty required set for a base branch passes the status-check rule (nothing required). A required context missing on `head.sha` fails. The combined status `state` is not used alone because it reads `pending` when a commit has no statuses.
 - Commit count is the number of commits the PR commits endpoint returns; it is capped at 250 and no extra call is made for larger PRs.
 - A non-retryable 4xx on a single PR's child endpoint quarantines that PR as incomplete instead of failing the whole run.
 - Closed-but-not-merged PRs are extracted to bronze and silver but excluded from `pr_compliance`.
@@ -44,9 +44,9 @@ Every row below is a deliberate difference from [BRIEF.md](../BRIEF.md) or a str
 
 - **Status checks rule.**
   - Brief: "All required checks successful".
-  - We: all check runs and commit statuses on `head.sha` must be `success`, `skipped` or `neutral`; a PR with none fails.
-  - Why: the list of required checks lives in branch protection, which needs admin rights on the repository.
-  - Spec: [10_TRANSFORM.md](10_TRANSFORM.md).
+  - We: only required contexts for the PR `base.ref` (union of ruleset + classic protection) are evaluated; each must pass via a latest check run (`completed` + `success`/`skipped`/`neutral`) or a commit status (`success`). Empty required set passes; missing required context fails.
+  - Why: Phase A probes showed the real required list is readable without Administration permission; treating every check as required was overly strict (e.g. frontend PRs with failing optional checks).
+  - Spec: [10_TRANSFORM.md](10_TRANSFORM.md). Evidence: `docs/evidence/required_checks/`.
 
 - **Which PRs are scored.** The brief says "compliance status for each PR". We score merged PRs only (`merged_at` not null). Closed-but-unmerged PRs are kept in bronze and silver. Why: the brief's compliance question is about code that reached the base branch. This is a reading of "closed, confirm merge status" and needs confirmation. Spec: [10_TRANSFORM.md](10_TRANSFORM.md).
 

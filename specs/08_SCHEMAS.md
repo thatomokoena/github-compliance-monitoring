@@ -16,7 +16,7 @@ Defines GitHub API fields used per dataset, ODCS contract guidelines, JSON Schem
 - ODCS **v3.2.0** YAML contracts are the single source of truth (`kind: DataContract`, `apiVersion: v3.2.0`).
 - JSON Schema is generated with `datacontract export jsonschema`, committed under `src/github_compliance/contracts/jsonschema/`, and **loaded at runtime** by the transform. Evaluation logic lives in `src/shared/data_contract/`.
 - Regenerate with `make contracts`. `make contracts-check` (wired into `make lint`) fails on drift between YAML and committed JSON.
-- Contracts that are enforced at runtime: the six bronze datasets transform reads (`pull_requests`, `reviews`, `pull_request_commits`, `commit_statuses`, `check_runs`, `extraction_errors`) and `silver_pr_compliance`.
+- Contracts that are enforced at runtime: the seven bronze datasets transform reads (`pull_requests`, `reviews`, `pull_request_commits`, `commit_statuses`, `check_runs`, `branch_required_checks`, `extraction_errors`) and `silver_pr_compliance`.
 - Not contracted: `repositories` (transform never reads it), silver child tables, and `quarantine` (produced by our own code; covered by unit tests).
 - Contracts stay open (extra GitHub fields allowed). Unexpected enum values go to quarantine, not coerced.
 - Timestamps are ODCS `timestamp` → JSON Schema `format: date-time`, enforced as RFC 3339 with timezone offset via `rfc3339-validator`.
@@ -74,7 +74,7 @@ Defines GitHub API fields used per dataset, ODCS contract guidelines, JSON Schem
 
 ### Silver tables
 
-- `pull_requests`, `reviews`, `pull_request_commits`, `commit_statuses`, `check_runs`
+- `pull_requests`, `reviews`, `pull_request_commits`, `commit_statuses`, `check_runs`, `branch_required_checks`
 - `pr_compliance` (merged PRs only; contracted)
 - `quarantine` (contract failures / incomplete extractions; not contracted)
 
@@ -88,6 +88,8 @@ Columns required by the brief, plus keys and audit columns:
 - `is_compliant` (boolean, both of the above)
 - `is_bot_author` (boolean)
 - `approved_review_count`, `commit_count` (integers ≥ 0)
+- `required_checks` (sorted string list of required contexts for the PR `base.ref`)
+- `required_checks_source` (`ruleset` / `classic` / `both` / `none`)
 - Audit columns ([07_STORAGE.md](07_STORAGE.md)); `processed_at` / partition columns are optional on the silver contract because they are applied around the merge
 - Primary key: `organization`, `repository`, `pr_number`
 - `pr_title` / `author` are required strings on silver (empty string when GitHub omits them) so gold `NOT NULL` upserts succeed
@@ -96,7 +98,7 @@ Brief-required names for the DataFrame / gold table must remain: `pr_number`, `p
 
 ### Silver output consistency (contract quality)
 
-The **decision algorithm** (latest-per-reviewer reviews, check-run conclusions, zero-artefact failure) lives in domain/transform ([10_TRANSFORM.md](10_TRANSFORM.md)). The `silver_pr_compliance` ODCS contract:
+The **decision algorithm** (latest-per-reviewer reviews, required-check evaluation) lives in domain/transform ([10_TRANSFORM.md](10_TRANSFORM.md)). The `silver_pr_compliance` ODCS contract:
 
 - Documents those scoring rules as `quality` entries (`type: text`)
 - Enforces **output consistency** at write time via JSON Schema (`is_compliant` iff both flags; `code_review_passed` ⇒ `approved_review_count >= 1`; count floors)

@@ -2,7 +2,7 @@ apiVersion: v3.2.0
 kind: DataContract
 id: silver_pr_compliance
 name: Silver pr_compliance
-version: 0.2.0
+version: 0.3.0
 status: active
 description:
   purpose: >
@@ -29,9 +29,11 @@ schema:
         type: text
         dimension: accuracy
         description: >
-          Status checks passed when every latest check run per name has status=completed
-          and conclusion in success / skipped / neutral, and every legacy commit status
-          has state=success. A PR with zero check runs and zero statuses fails.
+          Status checks passed when every required check name (union of ruleset and
+          classic branch-protection contexts for the PR base.ref) has a latest check
+          run with status=completed and conclusion in success / skipped / neutral, or
+          a legacy commit status with state=success. A required name missing on
+          head.sha fails. An empty required set passes.
       - id: scoring_compliant
         type: text
         dimension: accuracy
@@ -109,6 +111,21 @@ schema:
         logicalType: integer
         required: true
         description: Non-negative; minimum 0 enforced in JSON Schema patch.
+      - name: required_checks
+        logicalType: array
+        required: true
+        description: Sorted required check context names for the PR base.ref.
+        items:
+          logicalType: string
+          required: true
+      - name: required_checks_source
+        logicalType: string
+        required: true
+        enum:
+          - value: ruleset
+          - value: classic
+          - value: both
+          - value: none
       - name: run_id
         logicalType: string
         required: true

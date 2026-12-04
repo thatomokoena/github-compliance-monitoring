@@ -152,6 +152,76 @@ def flatten_status_items(envelope: dict[str, Any]) -> list[dict[str, Any]]:
     return rows
 
 
+def required_contexts_from_payload(payload: dict[str, Any]) -> tuple[list[str], str]:
+    """Return ``(sorted_contexts, source)`` from a branch_required_checks payload.
+
+    ``source`` is ``ruleset``, ``classic``, ``both``, or ``none``.
+    """
+    ruleset: set[str] = set()
+    classic: set[str] = set()
+
+    rules = payload.get("rules")
+    if isinstance(rules, list):
+        for rule in rules:
+            if not isinstance(rule, dict) or rule.get("type") != "required_status_checks":
+                continue
+            params = rule.get("parameters")
+            if not isinstance(params, dict):
+                continue
+            items = params.get("required_status_checks")
+            if not isinstance(items, list):
+                continue
+            for item in items:
+                if not isinstance(item, dict):
+                    continue
+                context = item.get("context")
+                if isinstance(context, str) and context:
+                    ruleset.add(context)
+
+    protection = payload.get("protection")
+    if isinstance(protection, dict):
+        rsc = protection.get("required_status_checks")
+        if isinstance(rsc, dict):
+            for context in rsc.get("contexts") or []:
+                if isinstance(context, str) and context:
+                    classic.add(context)
+            for check in rsc.get("checks") or []:
+                if not isinstance(check, dict):
+                    continue
+                context = check.get("context")
+                if isinstance(context, str) and context:
+                    classic.add(context)
+
+    if ruleset and classic:
+        source = "both"
+    elif ruleset:
+        source = "ruleset"
+    elif classic:
+        source = "classic"
+    else:
+        source = "none"
+    return sorted(ruleset | classic), source
+
+
+def flatten_branch_required_checks(envelope: dict[str, Any]) -> dict[str, Any]:
+    """Flatten one bronze branch_required_checks envelope."""
+    payload = _as_mapping(envelope.get("payload"))
+    organization = str(envelope["owner"])
+    repository = str(envelope["repo"])
+    base_ref = str(envelope["base_ref"])
+    contexts, source = required_contexts_from_payload(payload)
+    return {
+        "organization": organization,
+        "repository": repository,
+        "base_ref": base_ref,
+        "required_checks": contexts,
+        "required_checks_source": source,
+        "run_id": envelope["run_id"],
+        "extracted_at": envelope["extracted_at"],
+        "file_location": envelope["file_location"],
+    }
+
+
 def flatten_check_run_items(envelope: dict[str, Any]) -> list[dict[str, Any]]:
     """Explode check-runs wrapper pages into one row per check run."""
     payload = _as_mapping(envelope.get("payload"))

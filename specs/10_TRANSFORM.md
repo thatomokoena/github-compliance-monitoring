@@ -30,8 +30,8 @@ Specifies the silver transform task: reading bronze, contract validation, flatte
 2. Validate each bronze dataset against its JSON Schema (`ContractValidator.partition`) and primary-key uniqueness (`find_duplicates`).
 3. Route schema/duplicate failures to `quarantine` with the failure reason; add the PR to `incomplete_keys`.
 4. Quarantine `extraction_errors` rows as incomplete (reason uses extract payload keys `url` and `status`).
-5. Flatten valid envelopes into silver Delta tables: `pull_requests`, `reviews`, `pull_request_commits`, `commit_statuses`, `check_runs`.
-6. Compute `pr_compliance` for merged PRs that are not in `incomplete_keys`.
+5. Flatten valid envelopes into silver Delta tables: `pull_requests`, `reviews`, `pull_request_commits`, `commit_statuses`, `check_runs`, `branch_required_checks`.
+6. Compute `pr_compliance` for merged PRs that are not in `incomplete_keys`, joining required checks by `(organization, repository, base_ref)`.
 7. Validate `pr_compliance` against `silver_pr_compliance` (schema + uniqueness); fail the task on violation.
 8. Writes are idempotent: Delta MERGE on natural keys so rerunning a day does not duplicate rows.
 9. Apply audit columns via `add_audit_columns` ([07_STORAGE.md](07_STORAGE.md)).
@@ -45,11 +45,14 @@ Specifies the silver transform task: reading bronze, contract validation, flatte
   - Passed if at least one of those latest reviews is `APPROVED`. A later `CHANGES_REQUESTED` or `DISMISSED` from the same reviewer overrides their earlier approval.
   - Also store `approved_review_count` (the raw number of `APPROVED` reviews, as the brief asks); the compliance decision does not use it.
 - **Status checks passed:**
-  - Every check run (latest per name) must have `status = completed` and `conclusion` in `success`, `skipped` or `neutral`.
-  - Every legacy commit status must have `state = success`.
-  - A PR with zero check runs and zero statuses **fails**.
+  - Build the required context set for the PR's `base.ref` as the union of ruleset and classic protection names from bronze `branch_required_checks`.
+  - Only those names are evaluated. Prefer a check run (latest per name) over a commit status when both exist for the same name.
+  - A required check run must have `status = completed` and `conclusion` in `success`, `skipped` or `neutral`. A required commit status must have `state = success`.
+  - A required name with neither artefact on `head.sha` **fails**. An empty required set **passes**.
+  - Missing `branch_required_checks` for the PR's base ref quarantines the PR as incomplete (no fallback).
 - **Compliant:** both of the above are true.
 - Also store `commit_count` (number of commits returned for the PR). The endpoint caps at 250, so PRs that hit the cap log a warning.
+- Also store `required_checks` (sorted list) and `required_checks_source` (`ruleset` / `classic` / `both` / `none`).
 
 Output columns: [08_SCHEMAS.md](08_SCHEMAS.md). Domain logic lives under `src/github_compliance/domain/`.
 
@@ -66,7 +69,7 @@ Output columns: [08_SCHEMAS.md](08_SCHEMAS.md). Domain logic lives under `src/gi
 
 ## Verification (Phase 3)
 
-- ODCS contracts for the six bronze datasets and `silver_pr_compliance` (drafted from [08_SCHEMAS.md](08_SCHEMAS.md) and reconciled against Phase 0 payloads).
+- ODCS contracts for the seven bronze datasets and `silver_pr_compliance` (drafted from [08_SCHEMAS.md](08_SCHEMAS.md) and reconciled against Phase 0 / required-checks evidence).
 - Generated JSON Schema committed and loaded at runtime; `make contracts-check` clean.
 - Silver Delta tables, quarantine, and `pr_compliance` populated.
 - Idempotency: run the same day twice; row counts and keys do not duplicate.

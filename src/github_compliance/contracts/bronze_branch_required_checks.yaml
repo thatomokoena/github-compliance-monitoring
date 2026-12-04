@@ -1,0 +1,53 @@
+apiVersion: v3.2.0
+kind: DataContract
+id: bronze_branch_required_checks
+name: Bronze branch_required_checks envelopes
+version: 0.1.0
+status: active
+description:
+  purpose: >
+    Bronze NDJSON envelopes for the required status-check list on a PR base branch.
+    Payload holds the untouched rulesets response and classic branch protection object.
+    Hand-authored from specs/08_SCHEMAS.md and docs/evidence/required_checks/.
+schema:
+  - name: bronze_branch_required_checks
+    logicalType: object
+    description: One NDJSON envelope line per (owner, repo, base_ref) pair in a run.
+    properties:
+      - name: run_id
+        logicalType: string
+        required: true
+        logicalTypeOptions:
+          minLength: 1
+      - name: extracted_at
+        logicalType: timestamp
+        required: true
+      - name: file_location
+        logicalType: string
+        required: true
+        logicalTypeOptions:
+          minLength: 1
+      - name: owner
+        logicalType: string
+        required: true
+      - name: repo
+        logicalType: string
+        required: true
+      - name: base_ref
+        logicalType: string
+        required: true
+        logicalTypeOptions:
+          minLength: 1
+      - name: payload
+        logicalType: object
+        required: true
+        properties:
+          - name: rules
+            logicalType: array
+            required: true
+            items:
+              logicalType: object
+              required: true
+          - name: protection
+            logicalType: object
+            required: false

@@ -25,6 +25,7 @@ DATASETS = (
     "pull_request_commits",  # PR commits; commit count and commit authors
     "commit_statuses",  # Legacy commit statuses on head.sha; status-check rule
     "check_runs",  # GitHub Actions check runs on head.sha; status-check rule
+    "branch_required_checks",  # Rulesets + classic protection required checks per base.ref
     "extraction_errors",  # Child API 4xx failures; PR quarantined as incomplete
 )
 
@@ -77,6 +78,7 @@ def _envelope(
     repo: str | None = None,
     pr_number: int | None = None,
     head_sha: str | None = None,
+    base_ref: str | None = None,
 ) -> dict[str, Any]:
     row: dict[str, Any] = {
         "run_id": run_id,
@@ -91,6 +93,8 @@ def _envelope(
         row["pr_number"] = pr_number
     if head_sha is not None:
         row["head_sha"] = head_sha
+    if base_ref is not None:
+        row["base_ref"] = base_ref
     return row
 
 
@@ -125,6 +129,8 @@ class BronzeExtract:
         self._prs = 0
         self._repos = 0
         self._rate_limit_remaining: int | None = None
+        # (owner, repo, base_ref) -> PR numbers that used this base in the run.
+        self._prs_by_base: dict[tuple[str, str, str], list[int]] = {}
 
     def close(self) -> None:
         """Close the GitHub client when this instance owns it."""
@@ -176,6 +182,7 @@ class BronzeExtract:
                     start=data_interval_start,
                     end=data_interval_end,
                 )
+            self._extract_branch_required_checks(run_id=run_id)
 
             bronze_uris: dict[str, str] = {}
             line_counts: dict[str, int] = {}
@@ -307,7 +314,11 @@ class BronzeExtract:
                 number = raw.get("number")
                 head = raw.get("head") if isinstance(raw.get("head"), dict) else {}
                 head_sha = head.get("sha") if isinstance(head, dict) else None
+                base = raw.get("base") if isinstance(raw.get("base"), dict) else {}
+                base_ref = base.get("ref") if isinstance(base, dict) else None
                 if not isinstance(number, int) or not isinstance(head_sha, str):
+                    continue
+                if not isinstance(base_ref, str) or not base_ref:
                     continue
 
                 extracted_at = datetime.now(tz=UTC).isoformat()
@@ -323,6 +334,7 @@ class BronzeExtract:
                     )
                 )
                 self._prs += 1
+                self._prs_by_base.setdefault((owner, repo, base_ref), []).append(number)
                 self._extract_pr_children(
                     run_id=run_id,
                     owner=owner,
@@ -333,6 +345,71 @@ class BronzeExtract:
 
             if stop_repo:
                 break
+
+    def _extract_branch_required_checks(self, *, run_id: str) -> None:
+        """Fetch rulesets + classic protection once per (owner, repo, base_ref)."""
+        for owner, repo, base_ref in sorted(self._prs_by_base):
+            try:
+                rules_page = self._client.get(
+                    f"/repos/{owner}/{repo}/rules/branches/{base_ref}"
+                )
+                self._rate_limit_remaining = rules_page.rate_limit.remaining
+                branch_page = self._client.get(
+                    f"/repos/{owner}/{repo}/branches/{base_ref}"
+                )
+                self._rate_limit_remaining = branch_page.rate_limit.remaining
+            except (NotFoundError, GitHubAPIError) as exc:
+                pr_numbers = self._prs_by_base[(owner, repo, base_ref)]
+                for pr_number in pr_numbers:
+                    handled = self._handle_child_error(
+                        exc,
+                        run_id=run_id,
+                        owner=owner,
+                        repo=repo,
+                        pr_number=pr_number,
+                    )
+                    if not handled:
+                        raise
+                continue
+
+            rules_body = rules_page.body
+            if not isinstance(rules_body, list):
+                raise GitHubAPIError(
+                    "Expected rules array for branch_required_checks",
+                    method="GET",
+                    url=rules_page.url,
+                    status_code=rules_page.status_code,
+                )
+            branch_body = branch_page.body
+            if not isinstance(branch_body, dict):
+                raise GitHubAPIError(
+                    "Expected branch object for branch_required_checks",
+                    method="GET",
+                    url=branch_page.url,
+                    status_code=branch_page.status_code,
+                )
+            protection = branch_body.get("protection")
+            if protection is not None and not isinstance(protection, dict):
+                raise GitHubAPIError(
+                    "Expected branch.protection object or null",
+                    method="GET",
+                    url=branch_page.url,
+                    status_code=branch_page.status_code,
+                )
+            extracted_at = datetime.now(tz=UTC).isoformat()
+            self._writers["branch_required_checks"].write_envelope(
+                _envelope(
+                    run_id=run_id,
+                    extracted_at=extracted_at,
+                    owner=owner,
+                    repo=repo,
+                    base_ref=base_ref,
+                    payload={
+                        "rules": rules_body,
+                        "protection": protection,
+                    },
+                )
+            )
 
     def _extract_pr_children(
         self,

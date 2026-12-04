@@ -1,0 +1,62 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "extracted_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "file_location": {
+      "type": "string",
+      "minLength": 1
+    },
+    "owner": {
+      "type": "string"
+    },
+    "repo": {
+      "type": "string"
+    },
+    "base_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "payload": {
+      "type": "object",
+      "properties": {
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          }
+        },
+        "protection": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {},
+          "required": []
+        }
+      },
+      "required": [
+        "rules"
+      ]
+    }
+  },
+  "required": [
+    "run_id",
+    "extracted_at",
+    "file_location",
+    "owner",
+    "repo",
+    "base_ref",
+    "payload"
+  ],
+  "description": "One NDJSON envelope line per (owner, repo, base_ref) pair in a run."
+}

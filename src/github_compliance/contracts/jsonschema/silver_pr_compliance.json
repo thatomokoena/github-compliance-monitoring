@@ -48,6 +48,22 @@
       "description": "Non-negative; minimum 0 enforced in JSON Schema patch.",
       "minimum": 0
     },
+    "required_checks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Sorted required check context names for the PR base.ref."
+    },
+    "required_checks_source": {
+      "type": "string",
+      "enum": [
+        "ruleset",
+        "classic",
+        "both",
+        "none"
+      ]
+    },
     "run_id": {
       "type": "string"
     },
@@ -104,6 +120,8 @@
     "is_bot_author",
     "approved_review_count",
     "commit_count",
+    "required_checks",
+    "required_checks_source",
     "run_id",
     "extracted_at",
     "file_location"

@@ -124,6 +124,23 @@ def _error_payload() -> dict[str, Any]:
     }
 
 
+def _branch_required_checks_payload() -> dict[str, Any]:
+    return {
+        "rules": [
+            {
+                "type": "required_status_checks",
+                "parameters": {"required_status_checks": [{"context": "ci", "integration_id": 1}]},
+            }
+        ],
+        "protection": {
+            "required_status_checks": {
+                "contexts": [],
+                "checks": [],
+            }
+        },
+    }
+
+
 def _compliance_row() -> dict[str, Any]:
     return {
         "organization": "home-assistant",
@@ -138,6 +155,8 @@ def _compliance_row() -> dict[str, Any]:
         "is_bot_author": False,
         "approved_review_count": 1,
         "commit_count": 1,
+        "required_checks": ["ci"],
+        "required_checks_source": "ruleset",
         "run_id": "manual__test",
         "extracted_at": "2026-12-03T00:00:00+00:00",
         "file_location": "s3://bronze/x.ndjson",
@@ -150,6 +169,15 @@ VALID_RECORDS: dict[str, dict[str, Any]] = {
     "bronze_pull_request_commits": _envelope(head_sha=None, payload=_commit_payload()),
     "bronze_commit_statuses": _envelope(payload=_status_payload()),
     "bronze_check_runs": _envelope(payload=_check_runs_payload()),
+    "bronze_branch_required_checks": {
+        "run_id": "manual__test",
+        "extracted_at": "2026-12-03T00:00:00+00:00",
+        "file_location": "s3://bronze/dataset=branch_required_checks/x.ndjson",
+        "owner": "home-assistant",
+        "repo": "core",
+        "base_ref": "dev",
+        "payload": _branch_required_checks_payload(),
+    },
     "bronze_extraction_errors": _envelope(head_sha=None, payload=_error_payload()),
     "silver_pr_compliance": _compliance_row(),
 }

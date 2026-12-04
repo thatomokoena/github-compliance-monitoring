@@ -15,6 +15,7 @@ import pandas as pd
 from github_compliance.config import PipelineConfig, load_pipeline_config
 from github_compliance.domain import evaluate_pr_compliance, is_bot_author
 from github_compliance.silver.flatten import (
+    flatten_branch_required_checks,
     flatten_check_run_items,
     flatten_commit,
     flatten_pull_request,
@@ -27,9 +28,7 @@ from shared.storage import BronzeReader, build_minio_client, merge_dataframe
 
 logger = logging.getLogger(__name__)
 
-CONTRACTS_DIR = (
-    Path(__file__).resolve().parents[1] / "contracts" / "jsonschema"
-)
+CONTRACTS_DIR = Path(__file__).resolve().parents[1] / "contracts" / "jsonschema"
 
 BRONZE_DATASETS = (
     "pull_requests",
@@ -37,6 +36,7 @@ BRONZE_DATASETS = (
     "pull_request_commits",
     "commit_statuses",
     "check_runs",
+    "branch_required_checks",
     "extraction_errors",
 )
 
@@ -46,6 +46,7 @@ MERGE_KEYS: dict[str, list[str]] = {
     "pull_request_commits": ["organization", "repository", "pr_number", "sha"],
     "commit_statuses": ["organization", "repository", "pr_number", "status_id"],
     "check_runs": ["organization", "repository", "pr_number", "check_run_id"],
+    "branch_required_checks": ["organization", "repository", "base_ref"],
     "pr_compliance": ["organization", "repository", "pr_number"],
     "quarantine": [
         "run_id",
@@ -58,6 +59,7 @@ MERGE_KEYS: dict[str, list[str]] = {
 }
 
 PrKey = tuple[str, str, int]
+BaseKey = tuple[str, str, str]
 
 
 def default_contracts_dir() -> Path:
@@ -128,6 +130,9 @@ class SilverTransform:
                 valid = [row for row in valid if id(row) not in duplicate_ids]
             envelopes[dataset] = valid
             for violation in (*schema_violations, *duplicate_violations):
+                if dataset == "branch_required_checks":
+                    quarantine_rows.append(self._violation_to_quarantine(run_id, violation))
+                    continue
                 incomplete_keys.add(require_pr_key(violation.record, context=violation.reason))
                 quarantine_rows.append(self._violation_to_quarantine(run_id, violation))
 
@@ -141,6 +146,11 @@ class SilverTransform:
         pr_rows = [flatten_pull_request(env) for env in envelopes["pull_requests"]]
         review_rows = [flatten_review(env) for env in envelopes["reviews"]]
         commit_rows = [flatten_commit(env) for env in envelopes["pull_request_commits"]]
+        branch_rows = [
+            flatten_branch_required_checks(env)
+            for env in envelopes.get("branch_required_checks", [])
+        ]
+        branch_rows = _dedupe(branch_rows, ("organization", "repository", "base_ref"))
 
         status_rows: list[dict[str, Any]] = []
         for env in envelopes["commit_statuses"]:
@@ -166,6 +176,46 @@ class SilverTransform:
                 parts = partition_parts_from_closed_at(closed_at_by_pr.get(key))
                 if parts is not None:
                     row["year"], row["month"], row["day"] = parts
+
+        required_by_base: dict[BaseKey, dict[str, Any]] = {
+            (row["organization"], row["repository"], row["base_ref"]): row for row in branch_rows
+        }
+
+        # Missing/malformed required-check data quarantines every PR on that base.
+        for pr in pr_rows:
+            base_ref = pr.get("base_ref")
+            if not isinstance(base_ref, str) or not base_ref:
+                incomplete_keys.add((pr["organization"], pr["repository"], int(pr["pr_number"])))
+                quarantine_rows.append(
+                    {
+                        "run_id": run_id,
+                        "dataset": "branch_required_checks",
+                        "organization": pr["organization"],
+                        "repository": pr["repository"],
+                        "pr_number": pr["pr_number"],
+                        "reason": "missing_base_ref",
+                        "extracted_at": pr.get("extracted_at"),
+                        "file_location": pr.get("file_location"),
+                        "payload_json": "{}",
+                    }
+                )
+                continue
+            base_key = (pr["organization"], pr["repository"], base_ref)
+            if base_key not in required_by_base:
+                incomplete_keys.add((pr["organization"], pr["repository"], int(pr["pr_number"])))
+                quarantine_rows.append(
+                    {
+                        "run_id": run_id,
+                        "dataset": "branch_required_checks",
+                        "organization": pr["organization"],
+                        "repository": pr["repository"],
+                        "pr_number": pr["pr_number"],
+                        "reason": f"missing_branch_required_checks:{base_ref}",
+                        "extracted_at": pr.get("extracted_at"),
+                        "file_location": pr.get("file_location"),
+                        "payload_json": "{}",
+                    }
+                )
 
         reviews_by_pr: dict[tuple[str, str, int], list[dict[str, Any]]] = defaultdict(list)
         for row in review_rows:
@@ -198,6 +248,12 @@ class SilverTransform:
             if pr.get("merged_at") in (None, ""):
                 continue
 
+            base_ref = pr["base_ref"]
+            assert isinstance(base_ref, str)
+            required_row = required_by_base[(pr["organization"], pr["repository"], base_ref)]
+            required_checks = set(required_row["required_checks"])
+            required_source = str(required_row["required_checks_source"])
+
             commits = commits_by_pr.get(key, [])
             if len(commits) >= 250:
                 logger.warning(
@@ -214,6 +270,7 @@ class SilverTransform:
                 check_runs=checks_by_pr.get(key, []),
                 statuses=statuses_by_pr.get(key, []),
                 author_id=pr.get("author_id") if isinstance(pr.get("author_id"), int) else None,
+                required_checks=required_checks,
             )
             parts = partition_parts_from_closed_at(pr.get("closed_at"))
             author = pr.get("author")
@@ -233,6 +290,8 @@ class SilverTransform:
                 "is_bot_author": is_bot_author(author_str or None),
                 "approved_review_count": result.approved_review_count,
                 "commit_count": result.commit_count,
+                "required_checks": sorted(required_checks),
+                "required_checks_source": required_source,
                 "run_id": pr["run_id"],
                 "extracted_at": pr["extracted_at"],
                 "file_location": pr["file_location"],
@@ -250,6 +309,7 @@ class SilverTransform:
             "pull_request_commits": commit_rows,
             "commit_statuses": status_rows,
             "check_runs": check_rows,
+            "branch_required_checks": branch_rows,
             "pr_compliance": compliance_rows,
             "quarantine": quarantine_rows,
         }
@@ -309,14 +369,10 @@ class SilverTransform:
         for row in rows:
             violation = self._validator.validate_record("silver_pr_compliance", row)
             if violation is not None:
-                raise ValueError(
-                    f"silver_pr_compliance contract violation: {violation.reason}"
-                )
+                raise ValueError(f"silver_pr_compliance contract violation: {violation.reason}")
         duplicates = self._validator.find_duplicates("silver_pr_compliance", rows)
         if duplicates:
-            raise ValueError(
-                f"silver_pr_compliance duplicate primary key: {duplicates[0].reason}"
-            )
+            raise ValueError(f"silver_pr_compliance duplicate primary key: {duplicates[0].reason}")
 
     def _violation_to_quarantine(
         self,
@@ -329,9 +385,7 @@ class SilverTransform:
             "dataset": violation.dataset,
             "organization": record.get("owner") or "",
             "repository": record.get("repo") or "",
-            "pr_number": record.get("pr_number")
-            if record.get("pr_number") is not None
-            else -1,
+            "pr_number": record.get("pr_number") if record.get("pr_number") is not None else -1,
             "reason": violation.reason,
             "extracted_at": record.get("extracted_at"),
             "file_location": record.get("file_location"),
@@ -348,10 +402,7 @@ class SilverTransform:
         del processed_at  # applied uniformly when writing quarantine
         raw_payload = envelope.get("payload")
         payload: dict[str, Any] = raw_payload if isinstance(raw_payload, dict) else {}
-        reason = (
-            f"incomplete_extraction:"
-            f"{payload.get('url')}:{payload.get('status')}"
-        )
+        reason = f"incomplete_extraction:{payload.get('url')}:{payload.get('status')}"
         return {
             "run_id": run_id,
             "dataset": "extraction_errors",
