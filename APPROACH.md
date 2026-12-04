@@ -70,6 +70,10 @@ Full table: [`specs/01_BRIEF_ALIGNMENT.md`](specs/01_BRIEF_ALIGNMENT.md). Also l
 
 Same list as in the README / brief alignment: required checks from rulesets/classic protection; empty required set passes; commit count from the commits endpoint (≤250); quarantine incomplete PRs on non-retryable child 4xx; skip forks/archived repos; include bots with `is_bot_author`; silver partition by `closed_at`; bronze by `data_interval_start`; “12:00 AM” = midnight UTC; merge = `merged_at IS NOT NULL`.
 
+## Bonus (Phase 6)
+
+After the core pipeline was verified end to end, extract gained a bounded worker pool (`github.concurrency.max_workers`, default 8), transient 5xx/connection retries, and conditional ETag requests for the org repository list. On a fixed one-day window, concurrent extract was about **6.2×** faster than serial (`max_workers=1`) with matching `repos`/`prs` counts. Full method and retained bench JSON: [`BONUS.md`](BONUS.md).
+
 ## Evidence
 
-Phase verification logs live under `docs/evidence/` (`phase0_run.md` … `phase4_run.md`, plus `sample_pull/`).
+Phase verification logs live under `docs/evidence/` (`phase0_run.md` … `phase6_run.md`, plus `sample_pull/` and `phase6_bench/`).

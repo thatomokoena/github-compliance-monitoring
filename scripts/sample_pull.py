@@ -162,9 +162,7 @@ def select_prs(
             head_full_name = None
             if isinstance(head_repo, dict):
                 head_full_name = head_repo.get("full_name")
-            is_fork = bool(
-                head_full_name is not None and head_full_name != f"{OWNER}/{REPO}"
-            )
+            is_fork = bool(head_full_name is not None and head_full_name != f"{OWNER}/{REPO}")
             bot = is_bot_login(login if isinstance(login, str) else None)
             selected = SelectedPR(
                 number=int(raw["number"]),
@@ -349,9 +347,7 @@ def pull_child_endpoints(
 def main() -> int:
     configure_logging()
     load_dotenv(ROOT / ".env")
-    config = load_pipeline_config(
-        ROOT / "src" / "github_compliance" / "config" / "pipeline.yaml"
-    )
+    config = load_pipeline_config(ROOT / "src" / "github_compliance" / "config" / "pipeline.yaml")
     extracted_at = datetime.now(tz=UTC).isoformat()
     EVIDENCE_DIR.mkdir(parents=True, exist_ok=True)
 

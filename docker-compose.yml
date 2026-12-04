@@ -36,6 +36,7 @@ x-airflow-common: &airflow-common
     - ./src:/opt/airflow/src
     - ./tests:/opt/airflow/tests
     - ./samples:/opt/airflow/samples
+    - ./docs:/opt/airflow/docs
     - ./airflow/auth/simple_auth_manager_passwords.json:/opt/airflow/simple_auth_manager_passwords.json
   user: "${AIRFLOW_UID}:0"
   depends_on: &airflow-common-depends-on

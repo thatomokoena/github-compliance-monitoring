@@ -15,9 +15,11 @@ from shared.data_contract import ContractViolation
 
 
 def test_pr_key_from_record_valid() -> None:
-    assert pr_key_from_record(
-        {"owner": "home-assistant", "repo": "core", "pr_number": 12}
-    ) == ("home-assistant", "core", 12)
+    assert pr_key_from_record({"owner": "home-assistant", "repo": "core", "pr_number": 12}) == (
+        "home-assistant",
+        "core",
+        12,
+    )
 
 
 @pytest.mark.parametrize(
@@ -58,8 +60,7 @@ def test_incomplete_quarantine_uses_url_and_status() -> None:
         processed_at=datetime(2026, 12, 3, tzinfo=UTC),
     )
     assert row["reason"] == (
-        "incomplete_extraction:"
-        "https://api.github.com/repos/home-assistant/core/pulls/7/reviews:404"
+        "incomplete_extraction:https://api.github.com/repos/home-assistant/core/pulls/7/reviews:404"
     )
 
 

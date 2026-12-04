@@ -51,9 +51,7 @@ def _webhook_settings(environ: Mapping[str, str]) -> tuple[bool, str | None]:
 
     url = environ.get("ALERT_WEBHOOK_URL")
     if url is None or not url.strip():
-        raise ConfigError(
-            "ALERT_WEBHOOK_URL is required when alerting.webhook.enabled is true"
-        )
+        raise ConfigError("ALERT_WEBHOOK_URL is required when alerting.webhook.enabled is true")
     return True, url.strip()
 
 

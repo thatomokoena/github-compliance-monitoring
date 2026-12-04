@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import threading
 import time
 from collections.abc import Callable, Iterator, Mapping, MutableMapping
 from dataclasses import dataclass
@@ -102,6 +103,7 @@ class HttpClient:
         *,
         base_url: str,
         rate_limit: RateLimitConfig,
+        transient_retry: RateLimitConfig | None = None,
         client: httpx.Client | None = None,
         sleep: SleepFn | None = None,
         clock: ClockFn | None = None,
@@ -111,6 +113,8 @@ class HttpClient:
         Args:
             base_url: Default host for relative request paths.
             rate_limit: Max waits and minimum backoff for 403/429 responses.
+            transient_retry: Max retries and backoff for 5xx / connection errors.
+                When omitted, transient retries are disabled (``max_retries=0``).
             client: Optional pre-built ``httpx.Client`` (tests inject a mock transport).
             sleep: Callable used to wait; defaults to ``time.sleep``.
             clock: Callable returning the current UTC epoch seconds; defaults to
@@ -118,6 +122,9 @@ class HttpClient:
         """
         self._base_url = base_url
         self._rate_limit = rate_limit
+        self._transient_retry = transient_retry or RateLimitConfig(
+            max_retries=0, min_backoff_seconds=1
+        )
         self._sleep: SleepFn = sleep if sleep is not None else time.sleep
         self._clock: ClockFn = clock if clock is not None else time.time
         self._owns_client = client is None
@@ -127,11 +134,13 @@ class HttpClient:
             timeout=httpx.Timeout(60.0),
         )
         self._request_count = 0
+        self._lock = threading.RLock()
 
     @property
     def request_count(self) -> int:
         """Number of HTTP requests issued by this client instance."""
-        return self._request_count
+        with self._lock:
+            return self._request_count
 
     def close(self) -> None:
         """Close the underlying HTTP client when this instance owns it."""
@@ -178,29 +187,72 @@ class HttpClient:
         *,
         params: Mapping[str, str | int] | None = None,
         headers: Mapping[str, str] | None = None,
+        etag: str | None = None,
     ) -> HttpResponse:
-        """Perform a GET request with rate-limit handling.
+        """Perform a GET request with rate-limit and transient-error handling.
 
         Args:
             path: Absolute URL or path relative to ``base_url``.
             params: Optional query parameters.
             headers: Optional per-request header overrides.
+            etag: Optional value for ``If-None-Match`` (conditional request).
 
         Returns:
-            Parsed response body and rate-limit metadata.
+            Parsed response body and rate-limit metadata. HTTP 304 is returned as
+            a successful response with ``body=None``.
 
         Raises:
             NotFoundError: On HTTP 404.
             RateLimitExhausted: When rate-limit waits are exhausted.
-            HttpAPIError: On other non-success responses.
+            HttpAPIError: On other non-success responses (after transient retries).
         """
         url = path if path.startswith("http://") or path.startswith("https://") else path
         # Keep None as None. An empty dict passed to httpx clears query strings on
         # absolute Link next URLs (e.g. ?page=2).
         query: Mapping[str, str | int] | None = dict(params) if params is not None else None
-        attempt = 0
+        request_headers: dict[str, str] = dict(headers) if headers else {}
+        if etag is not None and etag.strip():
+            request_headers["If-None-Match"] = etag.strip()
+
+        rate_attempt = 0
+        transient_attempt = 0
         while True:
-            response = self._send("GET", url, params=query, headers=headers)
+            try:
+                response = self._send(
+                    "GET",
+                    url,
+                    params=query,
+                    headers=request_headers or None,
+                )
+            except (httpx.ConnectError, httpx.TimeoutException) as exc:
+                transient_attempt += 1
+                if transient_attempt > self._transient_retry.max_retries:
+                    raise HttpAPIError(
+                        f"GET {url} failed after transient retries: {exc}",
+                        method="GET",
+                        url=url,
+                        status_code=None,
+                        rate_limit_remaining=None,
+                    ) from exc
+                wait_seconds = float(
+                    self._transient_retry.min_backoff_seconds * (2 ** (transient_attempt - 1))
+                )
+                logger.warning(
+                    "Transient connection error on GET %s wait_seconds=%.1f attempt=%s",
+                    url,
+                    wait_seconds,
+                    transient_attempt,
+                    extra={
+                        "event": "api.transient_retry",
+                        "attempt": transient_attempt,
+                        "wait_seconds": wait_seconds,
+                    },
+                )
+                self._sleep(wait_seconds)
+                continue
+
+            if response.status_code == 304:
+                return response
             if response.status_code == 404:
                 self._log_failure("GET", response.url, response.status_code, response.rate_limit)
                 raise NotFoundError(
@@ -211,8 +263,8 @@ class HttpClient:
                     rate_limit_remaining=response.rate_limit.remaining,
                 )
             if response.status_code in (403, 429):
-                attempt += 1
-                if attempt > self._rate_limit.max_retries:
+                rate_attempt += 1
+                if rate_attempt > self._rate_limit.max_retries:
                     self._log_failure(
                         "GET", response.url, response.status_code, response.rate_limit
                     )
@@ -226,19 +278,50 @@ class HttpClient:
                 wait_seconds = self._wait_seconds_for_rate_limit(
                     response.headers,
                     response.rate_limit,
-                    attempt=attempt,
+                    attempt=rate_attempt,
                 )
                 logger.warning(
                     "Rate limited on GET %s status=%s wait_seconds=%.1f attempt=%s",
                     response.url,
                     response.status_code,
                     wait_seconds,
-                    attempt,
+                    rate_attempt,
                     extra={
                         "event": "api.rate_limited",
                         "status_code": response.status_code,
                         "wait_seconds": wait_seconds,
-                        "attempt": attempt,
+                        "attempt": rate_attempt,
+                    },
+                )
+                self._sleep(wait_seconds)
+                continue
+            if response.status_code >= 500:
+                transient_attempt += 1
+                if transient_attempt > self._transient_retry.max_retries:
+                    self._log_failure(
+                        "GET", response.url, response.status_code, response.rate_limit
+                    )
+                    raise HttpAPIError(
+                        f"GET {response.url} returned {response.status_code}",
+                        method="GET",
+                        url=response.url,
+                        status_code=response.status_code,
+                        rate_limit_remaining=response.rate_limit.remaining,
+                    )
+                wait_seconds = float(
+                    self._transient_retry.min_backoff_seconds * (2 ** (transient_attempt - 1))
+                )
+                logger.warning(
+                    "Transient 5xx on GET %s status=%s wait_seconds=%.1f attempt=%s",
+                    response.url,
+                    response.status_code,
+                    wait_seconds,
+                    transient_attempt,
+                    extra={
+                        "event": "api.transient_retry",
+                        "status_code": response.status_code,
+                        "attempt": transient_attempt,
+                        "wait_seconds": wait_seconds,
                     },
                 )
                 self._sleep(wait_seconds)
@@ -252,10 +335,7 @@ class HttpClient:
                     status_code=response.status_code,
                     rate_limit_remaining=response.rate_limit.remaining,
                 )
-            if (
-                response.rate_limit.remaining == 0
-                and response.rate_limit.reset is not None
-            ):
+            if response.rate_limit.remaining == 0 and response.rate_limit.reset is not None:
                 wait_seconds = max(0.0, float(response.rate_limit.reset) - self._clock())
                 if wait_seconds > 0:
                     logger.info(
@@ -287,9 +367,7 @@ class HttpClient:
         Yields:
             Individual items from each page (array elements or wrapper items).
         """
-        query: MutableMapping[str, str | int] | None = (
-            dict(params) if params is not None else None
-        )
+        query: MutableMapping[str, str | int] | None = dict(params) if params is not None else None
         next_url: str | None = path
         first = True
         while next_url is not None:
@@ -343,9 +421,7 @@ class HttpClient:
 
         Used for wrapper endpoints where the whole page object must be preserved.
         """
-        query: MutableMapping[str, str | int] | None = (
-            dict(params) if params is not None else None
-        )
+        query: MutableMapping[str, str | int] | None = dict(params) if params is not None else None
         next_url: str | None = path
         first = True
         while next_url is not None:
@@ -368,9 +444,12 @@ class HttpClient:
         headers: Mapping[str, str] | None,
     ) -> HttpResponse:
         merged = self.merge_headers(headers)
-        self._request_count += 1
+        with self._lock:
+            self._request_count += 1
         # Only pass params when set. httpx treats params=None as an empty query
         # string and would strip ?page=… from absolute Link next URLs.
+        # Request I/O stays outside the lock so workers can overlap on the wire;
+        # httpx.Client is thread-safe for concurrent requests.
         request_kwargs: dict[str, Any] = {"headers": merged}
         if params is not None:
             request_kwargs["params"] = params

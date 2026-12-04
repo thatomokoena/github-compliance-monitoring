@@ -7,6 +7,11 @@ github:
   rate_limit:
     max_retries: 5
     min_backoff_seconds: 60
+  transient_retry:
+    max_retries: 5
+    min_backoff_seconds: 1
+  concurrency:
+    max_workers: 8
 
 storage:
   bronze_bucket: "bronze"

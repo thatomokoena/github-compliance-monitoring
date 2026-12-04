@@ -8,12 +8,13 @@ import httpx
 import pytest
 
 from github_compliance.api import GitHubAPIError, GitHubClient, NotFoundError, RateLimitExhausted
-from github_compliance.config import GitHubConfig, RateLimitConfig
+from github_compliance.config import ConcurrencyConfig, GitHubConfig, RateLimitConfig
 from shared.api.http_client import parse_next_link
 
 
 def _config(**overrides: Any) -> GitHubConfig:
     rate = RateLimitConfig(max_retries=3, min_backoff_seconds=60)
+    transient = RateLimitConfig(max_retries=3, min_backoff_seconds=1)
     values: dict[str, Any] = {
         "base_url": "https://api.github.com",
         "api_version": "2026-03-10",
@@ -22,6 +23,8 @@ def _config(**overrides: Any) -> GitHubConfig:
         "organization": "home-assistant",
         "token": "test-token",
         "rate_limit": rate,
+        "transient_retry": transient,
+        "concurrency": ConcurrencyConfig(max_workers=4),
     }
     values.update(overrides)
     return GitHubConfig(**values)
@@ -40,9 +43,7 @@ def _client(
         recorded.append(seconds)
 
     transport = (
-        handler
-        if isinstance(handler, httpx.BaseTransport)
-        else httpx.MockTransport(handler)
+        handler if isinstance(handler, httpx.BaseTransport) else httpx.MockTransport(handler)
     )
     http_client = httpx.Client(
         transport=transport,
@@ -136,7 +137,7 @@ class TestPagination:
                 json={"total_count": 2, "check_runs": [{"id": 10, "name": "a"}]},
                 headers={
                     "Link": (
-                        '<https://api.github.com/repos/o/r/commits/sha/check-runs?page=2>; '
+                        "<https://api.github.com/repos/o/r/commits/sha/check-runs?page=2>; "
                         'rel="next"'
                     )
                 },
@@ -280,9 +281,42 @@ class TestErrors:
         assert exc.value.status_code == 404
         client.close()
 
-    def test_500_raises_api_error(self) -> None:
-        client = _client(lambda request: httpx.Response(500, json={"message": "boom"}))
+    def test_500_raises_api_error_when_retries_disabled(self) -> None:
+        client = _client(
+            lambda request: httpx.Response(500, json={"message": "boom"}),
+            config=_config(
+                transient_retry=RateLimitConfig(max_retries=0, min_backoff_seconds=1)
+            ),
+        )
         with pytest.raises(GitHubAPIError) as exc:
             client.get("/boom")
         assert exc.value.status_code == 500
+        client.close()
+
+    def test_500_retries_then_succeeds(self) -> None:
+        sleeps: list[float] = []
+        calls = {"n": 0}
+
+        def handler(request: httpx.Request) -> httpx.Response:
+            calls["n"] += 1
+            if calls["n"] <= 2:
+                return httpx.Response(503, json={"message": "unavailable"})
+            return httpx.Response(200, json={"ok": True})
+
+        client = _client(handler, sleeps=sleeps)
+        response = client.get("/flaky")
+        assert response.status_code == 200
+        assert calls["n"] == 3
+        assert sleeps == [1.0, 2.0]
+        client.close()
+
+    def test_304_conditional_request(self) -> None:
+        def handler(request: httpx.Request) -> httpx.Response:
+            assert request.headers.get("If-None-Match") == '"abc"'
+            return httpx.Response(304, headers={"ETag": '"abc"'})
+
+        client = _client(handler)
+        response = client.get("/repos", etag='"abc"')
+        assert response.status_code == 304
+        assert response.body is None
         client.close()

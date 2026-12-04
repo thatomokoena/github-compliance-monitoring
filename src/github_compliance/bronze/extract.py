@@ -2,8 +2,12 @@
 
 from __future__ import annotations
 
+import io
 import logging
 import os
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
@@ -12,7 +16,10 @@ from typing import Any
 from github_compliance.api import GitHubAPIError, GitHubClient, NotFoundError
 from github_compliance.config import PipelineConfig, load_pipeline_config
 from github_compliance.orchestration import DATA_INTERVAL
-from shared.storage import NdjsonBronzeWriter, build_minio_client
+from shared.api.http_client import header_get
+from shared.storage import BronzeReader, NdjsonBronzeWriter, build_minio_client
+
+REPOS_ETAG_OBJECT_KEY = "meta/repositories.etag"
 
 logger = logging.getLogger(__name__)
 
@@ -42,6 +49,7 @@ class ExtractResult:
     repos: int
     prs: int
     rejected: int
+    duration_seconds: float = 0.0
     bronze_uris: dict[str, str] = field(default_factory=dict)
     line_counts: dict[str, int] = field(default_factory=dict)
 
@@ -56,6 +64,7 @@ class ExtractResult:
             "repos": self.repos,
             "prs": self.prs,
             "rejected": self.rejected,
+            "duration_seconds": self.duration_seconds,
             "bronze_uris": self.bronze_uris,
             "line_counts": self.line_counts,
         }
@@ -131,9 +140,15 @@ class BronzeExtract:
         self._rate_limit_remaining: int | None = None
         # (owner, repo, base_ref) -> PR numbers that used this base in the run.
         self._prs_by_base: dict[tuple[str, str, str], list[int]] = {}
+        self._state_lock = threading.Lock()
+        self._executor = ThreadPoolExecutor(
+            max_workers=config.github.concurrency.max_workers
+        )
+        self._child_futures: list[Any] = []
 
     def close(self) -> None:
-        """Close the GitHub client when this instance owns it."""
+        """Shut down the worker pool and close the GitHub client when owned."""
+        self._executor.shutdown(wait=True, cancel_futures=False)
         if self._owns_client:
             self._client.close()
 
@@ -159,6 +174,7 @@ class BronzeExtract:
                 "pipeline": "github_compliance",
             },
         )
+        started = time.perf_counter()
 
         partition_date = data_interval_start.date()
         bucket = self._config.storage.bronze_bucket
@@ -182,6 +198,7 @@ class BronzeExtract:
                     start=data_interval_start,
                     end=data_interval_end,
                 )
+            self._await_child_futures()
             self._extract_branch_required_checks(run_id=run_id)
 
             bronze_uris: dict[str, str] = {}
@@ -190,6 +207,7 @@ class BronzeExtract:
                 bronze_uris[dataset] = writer.finalize()
                 line_counts[dataset] = writer.line_count
 
+            duration_seconds = time.perf_counter() - started
             result = ExtractResult(
                 run_id=run_id,
                 data_interval_start=data_interval_start.isoformat(),
@@ -199,21 +217,25 @@ class BronzeExtract:
                 repos=self._repos,
                 prs=self._prs,
                 rejected=self._rejected,
+                duration_seconds=duration_seconds,
                 bronze_uris=bronze_uris,
                 line_counts=line_counts,
             )
             logger.info(
-                "SUCCESS job_id=%s repos=%s prs=%s api_calls=%s rejected=%s remaining=%s",
+                "SUCCESS job_id=%s repos=%s prs=%s api_calls=%s rejected=%s "
+                "remaining=%s duration_seconds=%.2f",
                 run_id,
                 result.repos,
                 result.prs,
                 result.api_calls,
                 result.rejected,
                 result.rate_limit_remaining,
+                result.duration_seconds,
                 extra={
                     "event": "extract.completed",
                     "job_id": run_id,
                     "pipeline": "github_compliance",
+                    "duration_seconds": result.duration_seconds,
                 },
             )
             return result
@@ -232,12 +254,29 @@ class BronzeExtract:
         per_page = self._config.github.per_page
         selected: list[tuple[str, str]] = []
         extracted_at = datetime.now(tz=UTC).isoformat()
+        path = f"/orgs/{org}/repos"
+        params: dict[str, str | int] = {"type": "sources", "per_page": per_page}
+        stored_etag = self._load_repos_etag()
 
-        for page in self._client.get_paginated_pages(
-            f"/orgs/{org}/repos",
-            params={"type": "sources", "per_page": per_page},
-        ):
-            self._rate_limit_remaining = page.rate_limit.remaining
+        first = self._client.get(path, params=params, etag=stored_etag)
+        self._set_rate_limit_remaining(first.rate_limit.remaining)
+        if first.status_code == 304:
+            logger.info(
+                "repositories list not modified (304); reusing prior bronze",
+                extra={"event": "extract.repos_not_modified", "job_id": run_id},
+            )
+            return self._repos_from_latest_bronze(org=org)
+
+        response_etag = header_get(first.headers, "etag")
+        pages = [first]
+        next_url = self._client.next_page_url(first.headers)
+        while next_url is not None:
+            page = self._client.get(next_url, params=None)
+            self._set_rate_limit_remaining(page.rate_limit.remaining)
+            pages.append(page)
+            next_url = self._client.next_page_url(page.headers)
+
+        for page in pages:
             if not isinstance(page.body, list):
                 raise GitHubAPIError(
                     "Expected repositories array",
@@ -262,6 +301,9 @@ class BronzeExtract:
                 owner_login = ((item.get("owner") or {}) or {}).get("login") or org
                 if isinstance(name, str) and name:
                     selected.append((str(owner_login), name))
+
+        if response_etag is not None and response_etag.strip():
+            self._store_repos_etag(response_etag.strip())
         return selected
 
     def _extract_repo_prs(
@@ -286,7 +328,7 @@ class BronzeExtract:
                 "per_page": per_page,
             },
         ):
-            self._rate_limit_remaining = page.rate_limit.remaining
+            self._set_rate_limit_remaining(page.rate_limit.remaining)
             if not isinstance(page.body, list):
                 raise GitHubAPIError(
                     "Expected pull_requests array",
@@ -333,83 +375,115 @@ class BronzeExtract:
                         payload=raw,
                     )
                 )
-                self._prs += 1
-                self._prs_by_base.setdefault((owner, repo, base_ref), []).append(number)
-                self._extract_pr_children(
-                    run_id=run_id,
-                    owner=owner,
-                    repo=repo,
-                    pr_number=number,
-                    head_sha=head_sha,
+                with self._state_lock:
+                    self._prs += 1
+                    self._prs_by_base.setdefault((owner, repo, base_ref), []).append(
+                        number
+                    )
+                self._child_futures.append(
+                    self._executor.submit(
+                        self._extract_pr_children,
+                        run_id=run_id,
+                        owner=owner,
+                        repo=repo,
+                        pr_number=number,
+                        head_sha=head_sha,
+                    )
                 )
 
             if stop_repo:
                 break
 
+    def _await_child_futures(self) -> None:
+        """Wait for submitted PR-child jobs; raise the first failure."""
+        futures = list(self._child_futures)
+        self._child_futures.clear()
+        for future in as_completed(futures):
+            future.result()
+
     def _extract_branch_required_checks(self, *, run_id: str) -> None:
         """Fetch rulesets + classic protection once per (owner, repo, base_ref)."""
-        for owner, repo, base_ref in sorted(self._prs_by_base):
-            try:
-                rules_page = self._client.get(
-                    f"/repos/{owner}/{repo}/rules/branches/{base_ref}"
-                )
-                self._rate_limit_remaining = rules_page.rate_limit.remaining
-                branch_page = self._client.get(
-                    f"/repos/{owner}/{repo}/branches/{base_ref}"
-                )
-                self._rate_limit_remaining = branch_page.rate_limit.remaining
-            except (NotFoundError, GitHubAPIError) as exc:
-                pr_numbers = self._prs_by_base[(owner, repo, base_ref)]
-                for pr_number in pr_numbers:
-                    handled = self._handle_child_error(
-                        exc,
-                        run_id=run_id,
-                        owner=owner,
-                        repo=repo,
-                        pr_number=pr_number,
-                    )
-                    if not handled:
-                        raise
-                continue
+        bases = sorted(self._prs_by_base)
+        if not bases:
+            return
+        futures = [
+            self._executor.submit(
+                self._extract_one_branch_required_checks,
+                run_id=run_id,
+                owner=owner,
+                repo=repo,
+                base_ref=base_ref,
+            )
+            for owner, repo, base_ref in bases
+        ]
+        for future in as_completed(futures):
+            future.result()
 
-            rules_body = rules_page.body
-            if not isinstance(rules_body, list):
-                raise GitHubAPIError(
-                    "Expected rules array for branch_required_checks",
-                    method="GET",
-                    url=rules_page.url,
-                    status_code=rules_page.status_code,
-                )
-            branch_body = branch_page.body
-            if not isinstance(branch_body, dict):
-                raise GitHubAPIError(
-                    "Expected branch object for branch_required_checks",
-                    method="GET",
-                    url=branch_page.url,
-                    status_code=branch_page.status_code,
-                )
-            protection = branch_body.get("protection")
-            if protection is not None and not isinstance(protection, dict):
-                raise GitHubAPIError(
-                    "Expected branch.protection object or null",
-                    method="GET",
-                    url=branch_page.url,
-                    status_code=branch_page.status_code,
-                )
-            extracted_at = datetime.now(tz=UTC).isoformat()
-            self._writers["branch_required_checks"].write_envelope(
-                _envelope(
+    def _extract_one_branch_required_checks(
+        self,
+        *,
+        run_id: str,
+        owner: str,
+        repo: str,
+        base_ref: str,
+    ) -> None:
+        try:
+            rules_page = self._client.get(f"/repos/{owner}/{repo}/rules/branches/{base_ref}")
+            self._set_rate_limit_remaining(rules_page.rate_limit.remaining)
+            branch_page = self._client.get(f"/repos/{owner}/{repo}/branches/{base_ref}")
+            self._set_rate_limit_remaining(branch_page.rate_limit.remaining)
+        except (NotFoundError, GitHubAPIError) as exc:
+            pr_numbers = list(self._prs_by_base[(owner, repo, base_ref)])
+            for pr_number in pr_numbers:
+                handled = self._handle_child_error(
+                    exc,
                     run_id=run_id,
-                    extracted_at=extracted_at,
                     owner=owner,
                     repo=repo,
-                    base_ref=base_ref,
-                    payload={
-                        "rules": rules_body,
-                        "protection": protection,
-                    },
+                    pr_number=pr_number,
                 )
+                if not handled:
+                    raise
+            return
+
+        rules_body = rules_page.body
+        if not isinstance(rules_body, list):
+            raise GitHubAPIError(
+                "Expected rules array for branch_required_checks",
+                method="GET",
+                url=rules_page.url,
+                status_code=rules_page.status_code,
             )
+        branch_body = branch_page.body
+        if not isinstance(branch_body, dict):
+            raise GitHubAPIError(
+                "Expected branch object for branch_required_checks",
+                method="GET",
+                url=branch_page.url,
+                status_code=branch_page.status_code,
+            )
+        protection = branch_body.get("protection")
+        if protection is not None and not isinstance(protection, dict):
+            raise GitHubAPIError(
+                "Expected branch.protection object or null",
+                method="GET",
+                url=branch_page.url,
+                status_code=branch_page.status_code,
+            )
+        extracted_at = datetime.now(tz=UTC).isoformat()
+        self._writers["branch_required_checks"].write_envelope(
+            _envelope(
+                run_id=run_id,
+                extracted_at=extracted_at,
+                owner=owner,
+                repo=repo,
+                base_ref=base_ref,
+                payload={
+                    "rules": rules_body,
+                    "protection": protection,
+                },
+            )
+        )
 
     def _extract_pr_children(
         self,
@@ -473,7 +547,7 @@ class BronzeExtract:
     ) -> None:
         try:
             for page in self._client.get_paginated_pages(path, params=params):
-                self._rate_limit_remaining = page.rate_limit.remaining
+                self._set_rate_limit_remaining(page.rate_limit.remaining)
                 extracted_at = datetime.now(tz=UTC).isoformat()
                 if not isinstance(page.body, list):
                     raise GitHubAPIError(
@@ -519,7 +593,7 @@ class BronzeExtract:
     ) -> None:
         try:
             for page in self._client.get_paginated_pages(path, params=params):
-                self._rate_limit_remaining = page.rate_limit.remaining
+                self._set_rate_limit_remaining(page.rate_limit.remaining)
                 extracted_at = datetime.now(tz=UTC).isoformat()
                 self._writers[dataset].write_envelope(
                     _envelope(
@@ -574,7 +648,8 @@ class BronzeExtract:
                 },
             )
         )
-        self._rejected += 1
+        with self._state_lock:
+            self._rejected += 1
         logger.warning(
             "Child endpoint non-retryable status=%s url=%s pr=%s/%s#%s",
             status,
@@ -589,6 +664,64 @@ class BronzeExtract:
             },
         )
         return True
+
+    def _set_rate_limit_remaining(self, remaining: int | None) -> None:
+        with self._state_lock:
+            self._rate_limit_remaining = remaining
+
+    def _load_repos_etag(self) -> str | None:
+        bucket = self._config.storage.bronze_bucket
+        try:
+            response = self._minio.get_object(bucket, REPOS_ETAG_OBJECT_KEY)
+        except Exception:
+            return None
+        try:
+            text = response.read().decode("utf-8").strip()
+        finally:
+            response.close()
+            response.release_conn()
+        return text or None
+
+    def _store_repos_etag(self, etag: str) -> None:
+        bucket = self._config.storage.bronze_bucket
+        payload = etag.encode("utf-8")
+        self._minio.put_object(
+            bucket,
+            REPOS_ETAG_OBJECT_KEY,
+            io.BytesIO(payload),
+            length=len(payload),
+            content_type="text/plain",
+        )
+
+    def _repos_from_latest_bronze(self, *, org: str) -> list[tuple[str, str]]:
+        """Rebuild the selected repo list from the newest non-empty bronze file."""
+        bucket = self._config.storage.bronze_bucket
+        keys = [
+            obj.object_name
+            for obj in self._minio.list_objects(
+                bucket, prefix="dataset=repositories/", recursive=True
+            )
+            if obj.object_name.endswith(".ndjson") and (obj.size or 0) > 0
+        ]
+        if not keys:
+            raise RuntimeError(
+                "repositories 304 received but no prior bronze repositories object exists"
+            )
+        keys.sort(reverse=True)
+        reader = BronzeReader(self._minio, bucket=bucket)
+        records = reader.read_object_key(keys[0])
+        selected: list[tuple[str, str]] = []
+        for record in records:
+            item = record.get("payload")
+            if not isinstance(item, dict):
+                continue
+            if item.get("archived") is True:
+                continue
+            name = item.get("name")
+            owner_login = ((item.get("owner") or {}) or {}).get("login") or org
+            if isinstance(name, str) and name:
+                selected.append((str(owner_login), name))
+        return selected
 
 
 def resolve_data_interval(context: dict[str, Any]) -> tuple[datetime, datetime]:
@@ -615,9 +748,7 @@ def resolve_data_interval(context: dict[str, Any]) -> tuple[datetime, datetime]:
     if anchor is None and dag_run is not None:
         anchor = getattr(dag_run, "run_after", None) or getattr(dag_run, "logical_date", None)
     if not isinstance(anchor, datetime):
-        raise TypeError(
-            "Could not resolve data interval: missing data_interval_* and run_after"
-        )
+        raise TypeError("Could not resolve data interval: missing data_interval_* and run_after")
     if anchor.tzinfo is None:
         anchor = anchor.replace(tzinfo=UTC)
     return anchor - DATA_INTERVAL, anchor

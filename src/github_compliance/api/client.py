@@ -38,6 +38,7 @@ class GitHubClient(HttpClient):
         super().__init__(
             base_url=config.base_url,
             rate_limit=config.rate_limit,
+            transient_retry=config.transient_retry,
             client=client,
             sleep=sleep,
             clock=clock,

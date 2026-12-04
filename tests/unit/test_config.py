@@ -19,6 +19,11 @@ github:
   rate_limit:
     max_retries: 5
     min_backoff_seconds: 60
+  transient_retry:
+    max_retries: 5
+    min_backoff_seconds: 1
+  concurrency:
+    max_workers: 8
 storage:
   bronze_bucket: "bronze"
   silver_bucket: "silver"
@@ -59,6 +64,8 @@ def test_load_pipeline_config(tmp_path: Path) -> None:
     assert config.gold.host == "gold-postgres"
     assert config.gold.port == 5432
     assert config.gold.user == "gold"
+    assert config.github.transient_retry.max_retries == 5
+    assert config.github.concurrency.max_workers == 8
     assert config.pipeline.default_backfill_days == 7
 
 

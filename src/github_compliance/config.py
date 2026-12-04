@@ -29,6 +29,7 @@ from shared.config import (
 # Re-export shared types that pipeline callers and tests import together.
 __all__ = [
     "AlertingConfig",
+    "ConcurrencyConfig",
     "ConfigError",
     "GitHubConfig",
     "GoldConfig",
@@ -42,6 +43,13 @@ __all__ = [
 
 
 @dataclass(frozen=True)
+class ConcurrencyConfig:
+    """Bounded worker pool for concurrent GitHub child fetches."""
+
+    max_workers: int
+
+
+@dataclass(frozen=True)
 class GitHubConfig:
     """GitHub REST API client settings."""
 
@@ -52,6 +60,8 @@ class GitHubConfig:
     organization: str
     token: str
     rate_limit: RateLimitConfig
+    transient_retry: RateLimitConfig
+    concurrency: ConcurrencyConfig
 
 
 @dataclass(frozen=True)
@@ -88,6 +98,33 @@ def default_config_path() -> Path:
     return Path(__file__).resolve().parent / "config" / "pipeline.yaml"
 
 
+def _load_transient_retry(github: Mapping[str, object]) -> RateLimitConfig:
+    """Load transient 5xx/connection retry settings (same shape as rate_limit)."""
+    transient = require_mapping(github.get("transient_retry"), "github.transient_retry")
+    max_retries = require_int(transient, "max_retries", "github.transient_retry")
+    min_backoff = require_int(transient, "min_backoff_seconds", "github.transient_retry")
+    if max_retries < 0:
+        raise ConfigError("Config key 'github.transient_retry.max_retries' must be >= 0")
+    if min_backoff < 1:
+        raise ConfigError(
+            "Config key 'github.transient_retry.min_backoff_seconds' must be >= 1"
+        )
+    return RateLimitConfig(max_retries=max_retries, min_backoff_seconds=min_backoff)
+
+
+def _load_concurrency(github: Mapping[str, object]) -> ConcurrencyConfig:
+    concurrency = require_mapping(github.get("concurrency"), "github.concurrency")
+    max_workers = require_int(concurrency, "max_workers", "github.concurrency")
+    if max_workers < 1:
+        raise ConfigError("Config key 'github.concurrency.max_workers' must be >= 1")
+    if max_workers > 100:
+        raise ConfigError(
+            "Config key 'github.concurrency.max_workers' must be <= 100 "
+            "(GitHub secondary rate-limit guidance)"
+        )
+    return ConcurrencyConfig(max_workers=max_workers)
+
+
 def _load_github(data: Mapping[str, object], token: str) -> GitHubConfig:
     github = require_mapping(data.get("github"), "github")
     return GitHubConfig(
@@ -98,6 +135,8 @@ def _load_github(data: Mapping[str, object], token: str) -> GitHubConfig:
         organization=require_str(github, "organization", "github"),
         token=token,
         rate_limit=load_rate_limit(github, "github"),
+        transient_retry=_load_transient_retry(github),
+        concurrency=_load_concurrency(github),
     )
 
 

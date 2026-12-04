@@ -105,9 +105,7 @@ def load_rate_limit(data: Mapping[str, Any], path: str) -> RateLimitConfig:
     if max_retries < 0:
         raise ConfigError(f"Config key '{path}.rate_limit.max_retries' must be >= 0")
     if min_backoff < 1:
-        raise ConfigError(
-            f"Config key '{path}.rate_limit.min_backoff_seconds' must be >= 1"
-        )
+        raise ConfigError(f"Config key '{path}.rate_limit.min_backoff_seconds' must be >= 1")
     return RateLimitConfig(max_retries=max_retries, min_backoff_seconds=min_backoff)
 
 

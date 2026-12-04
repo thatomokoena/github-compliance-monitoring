@@ -21,16 +21,13 @@ def test_export_bronze_json_writes_capped_arrays(
     config.storage.bronze_bucket = "bronze"
     client = MagicMock()
     obj = MagicMock()
-    obj.object_name = (
-        "dataset=pull_requests/year=2026/month=11/day=30/backfill__x.ndjson"
-    )
+    obj.object_name = "dataset=pull_requests/year=2026/month=11/day=30/backfill__x.ndjson"
     obj.size = 100
     client.list_objects.return_value = [obj]
 
     reader = MagicMock()
     reader.read_object_key.return_value = [
-        {"run_id": "r1", "payload": {"n": i}, "file_location": "s3://bronze/x"}
-        for i in range(10)
+        {"run_id": "r1", "payload": {"n": i}, "file_location": "s3://bronze/x"} for i in range(10)
     ]
 
     monkeypatch.setattr(export_mod, "build_minio_client", lambda _cfg: client)

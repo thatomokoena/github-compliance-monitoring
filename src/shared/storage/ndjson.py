@@ -5,6 +5,7 @@ from __future__ import annotations
 import contextlib
 import json
 import tempfile
+import threading
 from collections.abc import Mapping
 from datetime import date, datetime
 from pathlib import Path
@@ -50,6 +51,7 @@ class NdjsonBronzeWriter:
         self._path = Path(self._tmp.name)
         self._line_count = 0
         self._finalized = False
+        self._write_lock = threading.Lock()
 
     @property
     def object_key(self) -> str:
@@ -67,12 +69,13 @@ class NdjsonBronzeWriter:
         return self._line_count
 
     def write_envelope(self, envelope: Mapping[str, Any]) -> None:
-        """Append one envelope object as a single NDJSON line."""
-        if self._finalized:
-            raise RuntimeError(f"Writer for {self._object_key} is already finalized")
-        self._tmp.write(json.dumps(envelope, ensure_ascii=False, default=str))
-        self._tmp.write("\n")
-        self._line_count += 1
+        """Append one envelope object as a single NDJSON line (thread-safe)."""
+        with self._write_lock:
+            if self._finalized:
+                raise RuntimeError(f"Writer for {self._object_key} is already finalized")
+            self._tmp.write(json.dumps(envelope, ensure_ascii=False, default=str))
+            self._tmp.write("\n")
+            self._line_count += 1
 
     def finalize(self) -> str:
         """Flush, upload to MinIO (overwrite), and return the s3 URI."""

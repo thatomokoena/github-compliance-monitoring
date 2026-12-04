@@ -26,10 +26,7 @@ def partition_date_parts(value: date | datetime) -> tuple[str, str, str]:
 def bronze_object_key(*, dataset: str, partition_date: date | datetime, run_id: str) -> str:
     """Build ``dataset=…/year=…/month=…/day=…/<run_id>.ndjson``."""
     year, month, day = partition_date_parts(partition_date)
-    return (
-        f"dataset={dataset}/year={year}/month={month}/day={day}/"
-        f"{sanitize_run_id(run_id)}.ndjson"
-    )
+    return f"dataset={dataset}/year={year}/month={month}/day={day}/{sanitize_run_id(run_id)}.ndjson"
 
 
 def silver_partition_columns(year: str, month: str, day: str) -> dict[str, str]:

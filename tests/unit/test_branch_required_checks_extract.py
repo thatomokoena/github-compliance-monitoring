@@ -13,6 +13,7 @@ from github_compliance.bronze import extract as extract_mod
 from github_compliance.bronze.extract import BronzeExtract
 from github_compliance.config import (
     AlertingConfig,
+    ConcurrencyConfig,
     GitHubConfig,
     GoldConfig,
     PipelineConfig,
@@ -34,6 +35,8 @@ def _pipeline_config() -> PipelineConfig:
             organization="home-assistant",
             token="t",
             rate_limit=rate,
+            transient_retry=RateLimitConfig(max_retries=1, min_backoff_seconds=1),
+            concurrency=ConcurrencyConfig(max_workers=2),
         ),
         storage=StorageConfig(
             bronze_bucket="bronze",

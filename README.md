@@ -2,7 +2,7 @@
 
 Airflow 3.3.0 pipeline that extracts pull-request data for the `home-assistant` GitHub organisation, scores code-review and status-check compliance, and loads results into Postgres.
 
-Specs under [`specs/`](specs/) are the build contract. [`BRIEF.md`](BRIEF.md) is the assignment. Deliberate brief divergences live in [`specs/01_BRIEF_ALIGNMENT.md`](specs/01_BRIEF_ALIGNMENT.md).
+Specs under [`specs/`](specs/) are the build contract. [`BRIEF.md`](BRIEF.md) is the assignment. Deliberate brief divergences live in [`specs/01_BRIEF_ALIGNMENT.md`](specs/01_BRIEF_ALIGNMENT.md). Bonus concurrency / retry / ETag work and the performance report are in [`BONUS.md`](BONUS.md) ([`specs/14_BONUS.md`](specs/14_BONUS.md)).
 
 ## Environment setup
 
