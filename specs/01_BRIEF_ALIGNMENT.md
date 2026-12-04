@@ -16,7 +16,7 @@ Satisfied by / referenced from: every later spec. Divergences must also appear i
 - Archived repositories and forks are skipped.
 - Bot-authored PRs (dependabot, renovate, etc.) are included and marked with `is_bot_author`.
 - Silver is partitioned by the PR's `closed_at` date; bronze by the run's `data_interval_start` date.
-- Default backfill window is 30 days.
+- Default backfill window is 7 days (`pipeline.default_backfill_days` in `pipeline.yaml`); changed from 30 for API budget and faster verification.
 - "12:00 AM" in the brief has no timezone, so it is read as midnight UTC.
 - Merge status is derived from `merged_at IS NOT NULL` (the list endpoint has no `merged` field).
 
@@ -52,7 +52,7 @@ Every row below is a deliberate difference from [BRIEF.md](../BRIEF.md) or a str
 
 - **Scope of extraction.**
   - Brief: fetch data from the organisation's repositories, with no time window.
-  - We: incremental daily extraction by `updated_at`, plus a configurable backfill window (default 30 days), over non-fork, non-archived repositories.
+  - We: incremental daily extraction by `updated_at`, plus a configurable backfill window (default 7 days), over non-fork, non-archived repositories.
   - Why: the full history of `home-assistant/core` alone is far larger than the 5,000 requests per hour budget allows (each PR needs at least four calls).
   - Spec: [09_EXTRACT.md](09_EXTRACT.md).
 

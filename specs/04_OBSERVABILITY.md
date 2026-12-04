@@ -35,7 +35,7 @@ All application logs are single-line JSON with this shape:
 ```
 
 - `logger` is the Python module name.
-- `event` follows `<task>.<action>` (e.g. `extract.started`, `transform.quarantined`, `load.completed`).
+- `event` follows `<task>.<action>` (e.g. `extract.started`, `transform.quarantined`, `load.complete`).
 - `job_id` is the Airflow run ID (same value as the bronze envelope `run_id`).
 - `trigger` comes from the Dag run's `run_type` (for example scheduled, manual, backfill). Confirm the exact enum values in the Airflow 3.3.0 docs and map them in one place.
 - Airflow's own task logs wrap our lines, so the UI shows our JSON as the message body. Our JSON lines must still be valid on their own.

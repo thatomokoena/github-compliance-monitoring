@@ -13,6 +13,8 @@ Capture real GitHub API payloads before locking bronze storage or writing data c
 
 - Build a minimal `GitHubClient` first ([05_GITHUB_API_CLIENT.md](05_GITHUB_API_CLIENT.md)).
 - Pull from `home-assistant/core` only for the sample.
+- Why: the GitHub docs are a starting point and are not always accurate, so the sample is what the contracts are checked against. Before the pull, review the PR and commit API docs (list PRs, list PR commits, reviews, statuses, check runs, repositories). Get a commit is not called, because the PR commits list already returns the SHAs and author data we need.
+- Verify the personal access token first (`GITHUB_TOKEN`): a call to `GET /orgs/home-assistant/repos` must return 200 and `x-ratelimit-limit: 5000`. If it does not, stop; nothing else in this phase is valid without a working token.
 - Save unmodified responses plus headers, then draft NDJSON envelopes for comparison.
 - Hard stop until review is complete: do not lock bronze format or write contracts before then.
 

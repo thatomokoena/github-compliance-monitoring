@@ -12,6 +12,7 @@ Defines GitHub API fields used per dataset, ODCS contract guidelines, JSON Schem
 
 ## Decisions
 
+- Why contracts: the GitHub docs are not always accurate, so validation must reflect what the API actually returns (Phase 0 is the evidence). Contracts give each dataset one definition of fields, types, enums and keys, and the transform enforces it on every run.
 - ODCS **v3.2.0** YAML contracts are the single source of truth (`kind: DataContract`, `apiVersion: v3.2.0`).
 - JSON Schema is generated with `datacontract export jsonschema`, committed under `src/github_compliance/contracts/jsonschema/`, and **loaded at runtime** by the transform. Evaluation logic lives in `src/shared/data_contract/`.
 - Regenerate with `make contracts`. `make contracts-check` (wired into `make lint`) fails on drift between YAML and committed JSON.

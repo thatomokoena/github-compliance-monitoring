@@ -14,6 +14,14 @@ The author will be questioned on every line of this code in a follow-up call. Pr
 
 The historical prompt that produced these specs is [prompts/REFINED_PROMPT.md](../prompts/REFINED_PROMPT.md) (superseded; kept for `AI_USAGE.md`).
 
+## Design principles
+
+- **Real payloads over documentation.** GitHub docs are the starting point. Contracts are drafted from captured payloads and reconciled in Phase 0 ([06_SAMPLE_PULL.md](06_SAMPLE_PULL.md)).
+- **A gate after every phase.** Each phase is verified and logged before the next one builds on it.
+- **NDJSON bronze.** One file per dataset per run per partition keeps file counts low and reads fast ([07_STORAGE.md](07_STORAGE.md)).
+- **S3-compatible storage.** Local MinIO approximates a production S3 setup: same S3 client, bucket layout and object keys, with endpoint and credentials as the only environment differences. This has not been verified against AWS S3 ([03_INFRA.md](03_INFRA.md)).
+- **Contracts and Make.** Contracts define each dataset once and enforce it at runtime ([08_SCHEMAS.md](08_SCHEMAS.md)). Make wraps the common tasks in single commands ([03_INFRA.md](03_INFRA.md)).
+
 ## Architecture
 
 ```mermaid

@@ -64,7 +64,7 @@ We do not call `GET /repos/{owner}/{repo}/pulls/{pull_number}` (Get a pull reque
 
 ### Backfill
 
-- Use Airflow's own `airflow backfill create` (CLI or UI) over a configurable window (default 30 days). No separate backfill code path; a backfilled run receives its own data interval and runs the same tasks. Details: [12_ORCHESTRATION.md](12_ORCHESTRATION.md).
+- Use Airflow's own `airflow backfill create` (CLI or UI) over a configurable window (default 7 days, `pipeline.default_backfill_days`). No separate backfill code path; a backfilled run receives its own data interval and runs the same tasks. Details: [12_ORCHESTRATION.md](12_ORCHESTRATION.md).
 
 ## Out of scope
 
@@ -81,4 +81,4 @@ We do not call `GET /repos/{owner}/{repo}/pulls/{pull_number}` (Get a pull reque
 ## Open questions
 
 - Confirm skip of archived repos after Phase 0 org listing sample.
-- Default backfill window remains 30 days unless changed in [01_BRIEF_ALIGNMENT.md](01_BRIEF_ALIGNMENT.md).
+- Default backfill window is 7 days, set by `pipeline.default_backfill_days` in `pipeline.yaml` ([01_BRIEF_ALIGNMENT.md](01_BRIEF_ALIGNMENT.md)).

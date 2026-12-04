@@ -12,11 +12,11 @@ Defines the tech stack, Docker Compose layout, Dockerfile, secrets handling, Min
 ## Decisions
 
 - Pandas + `deltalake` (delta-rs) + `pyarrow`. No PySpark, no JVM. Justify in `APPROACH.md` ([13_DOCUMENTATION.md](13_DOCUMENTATION.md)).
-- MinIO for bronze and silver object storage; dedicated gold Postgres separate from Airflow metadata Postgres.
+- MinIO for bronze and silver object storage. Local MinIO approximates a production S3 setup: same S3 client, bucket layout and object keys, with endpoint and credentials as the only environment differences. This has not been verified against AWS S3. Dedicated gold Postgres, separate from Airflow metadata Postgres.
 - Airflow on `LocalExecutor` (not the official Celery quick-start). Divergence: [01_BRIEF_ALIGNMENT.md](01_BRIEF_ALIGNMENT.md).
 - Secrets from `.env` with a committed `.env.example`; fail fast if required values are missing (no fallbacks).
 - Data contracts via [datacontract CLI](https://cli.datacontract.com/) with ODCS contracts.
-- Make as the task runner.
+- Make as the task runner, so each common task (setup, test, lint, backfill) is one command and nobody needs to remember the underlying Docker, Airflow or pytest invocations.
 
 ## Specification
 

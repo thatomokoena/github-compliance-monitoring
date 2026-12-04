@@ -10,13 +10,16 @@
 ### Where AI was used:
 - Spec drafting from `REFINED_PROMPT.md` + `BRIEF.md`
 - Phase 0 scaffold, `GitHubClient`, unit tests, and throwaway `scripts/sample_pull.py`
+- Phased delivery: each phase built with a verification gate before the next
 ### Where AI was not deliberately used:
 - Tech stack choices
 - Project directory structure
 - Data storage choices
-    - The use of MinIO for the storage layer so that we have something that mimics the S3 API to ensure that the local setup is close to what we would have in the cloud
+    - Local MinIO approximates a production S3 setup: same S3 client, bucket layout and object keys, with endpoint and credentials as the only environment differences (not verified against AWS S3)
     - NDJSON for bronze layer
     - Delta tables for silver
+- Data contracts for validation (docs are not always accurate; contracts must match the real API)
+- Make as the single entry point for setup and common tasks
 
 ## 2–3 verbatim prompts, including one reframed
 
@@ -40,6 +43,8 @@ See `prompts/`. Started with `INITIAL_PROMPT.md` (mind dump) and refined the pro
 
 - Unit tests for pagination, rate-limit wait order, and header merging (`pytest`: 17 passed); `mypy --strict` and `ruff` clean.
 - Live Phase 0 sample pull against `home-assistant/core` (fork head, bot author, >30 check runs); evidence under `docs/evidence/sample_pull/` (gitignored).
+- PAT check: authenticated call returned `x-ratelimit-limit: 5000`.
+- Phase gates: each phase logged under `docs/evidence/`; Phase 0 was a hard stop before locking bronze format and contracts.
 - Reviewing GitHub API docs and Bruno test requests for PR/Commits APIs.
 - TODO: Review DAGs, logs, and generated data at each processing stage.
 

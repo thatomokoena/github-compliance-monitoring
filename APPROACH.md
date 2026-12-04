@@ -2,6 +2,16 @@
 
 Design decisions for the GitHub compliance monitoring pipeline, including where we deliberately diverge from [`BRIEF.md`](BRIEF.md).
 
+## Context and principles
+
+These five principles shape the rest of this document.
+
+- **Real payloads over documentation.** The GitHub REST docs are the starting point, not the source of truth. Phase 0 found fields the docs mark as present but which are absent in practice (`statuses[].required`), and an empty field (`check_runs[].pull_requests`) that is empty for non-fork PRs too, not only forks. Contracts are therefore drafted from captured payloads, so both the pipeline and the AI agents building it work from observed data rather than memory of the schema. Phase 0 also confirmed the personal access token authenticates and reports the 5,000 requests/hour limit.
+- **Phased delivery with a gate after each phase.** Each phase has its own verification step and evidence file. Phase 0 is a hard stop: the bronze format and data contracts are not locked until the real payloads have been reviewed. Each layer is tested on real data before the next one depends on it.
+- **NDJSON for bronze.** Each run writes one `.ndjson` file per dataset per partition, with one JSON object per line. This means far fewer files than one-file-per-record, which are cheaper to list and read. Lines are appended as API pages arrive, so memory stays flat.
+- **MinIO as S3-compatible storage.** Local MinIO approximates a production S3 setup: same S3 client, bucket layout and object keys, with endpoint and credentials as the only environment differences. This has not been verified against AWS S3.
+- **Data contracts and Make.** Data contracts define each dataset's fields, types, enums and keys once, and the transform validates records against them so bad data is quarantined with a reason rather than silently skewing results. Make gives one command for each common task (`make up`, `make test`, `make backfill`), so setup and day-to-day use do not depend on remembering Docker, Airflow or pytest invocations.
+
 ## Goals
 
 Run a daily Airflow job that:

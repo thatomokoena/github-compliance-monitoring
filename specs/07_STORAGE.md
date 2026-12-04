@@ -11,7 +11,7 @@ Defines bronze NDJSON layout, silver Delta layout, partitioning, and audit colum
 
 ## Decisions
 
-- Bronze: NDJSON (`.ndjson`) envelopes in MinIO `bronze` bucket; one file per dataset per run per partition.
+- Bronze: NDJSON (`.ndjson`) envelopes in MinIO `bronze` bucket; one file per dataset per run per partition. Why NDJSON: one JSON object per line means one object can be read as a table in a single call, and lines can be appended as API pages arrive, so memory stays flat. Fewer, larger objects also avoid thousands of small files on disk.
 - Silver: Delta tables in MinIO `silver` bucket; MERGE on natural keys for idempotency.
 - Partition scheme: `dataset=<name>/year=YYYY/month=MM/day=DD` with zero-padded month and day.
 - Bronze partition date = run `data_interval_start` date. Silver partition date = PR `closed_at` date.
