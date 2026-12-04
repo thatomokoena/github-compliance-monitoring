@@ -1,0 +1,26 @@
+github:
+  base_url: "https://api.github.com"
+  api_version: "2026-03-10"
+  user_agent: "github-compliance-monitoring/0.1"
+  per_page: 100
+  organization: "home-assistant"
+  rate_limit:
+    max_retries: 5
+    min_backoff_seconds: 60
+
+storage:
+  bronze_bucket: "bronze"
+  silver_bucket: "silver"
+  endpoint_url: "http://minio:9000"
+  region: "us-east-1"
+
+alerting:
+  webhook:
+    enabled: false
+
+gold:
+  host: "gold-postgres"
+  port: 5432
+
+pipeline:
+  default_backfill_days: 7

@@ -1,0 +1,109 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "extracted_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "file_location": {
+      "type": "string",
+      "minLength": 1
+    },
+    "owner": {
+      "type": "string",
+      "primaryKey": true
+    },
+    "repo": {
+      "type": "string",
+      "primaryKey": true
+    },
+    "pr_number": {
+      "type": "integer",
+      "primaryKey": true
+    },
+    "head_sha": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "payload": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "primaryKey": true
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "APPROVED",
+            "CHANGES_REQUESTED",
+            "COMMENTED",
+            "DISMISSED",
+            "PENDING"
+          ]
+        },
+        "submitted_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "commit_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "user": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "login": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "id": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": []
+        },
+        "is_copilot_code_review": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "state"
+      ]
+    }
+  },
+  "required": [
+    "run_id",
+    "extracted_at",
+    "file_location",
+    "owner",
+    "repo",
+    "pr_number",
+    "payload"
+  ],
+  "description": "One NDJSON envelope line per review."
+}

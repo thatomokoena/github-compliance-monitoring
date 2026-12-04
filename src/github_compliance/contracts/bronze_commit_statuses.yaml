@@ -1,0 +1,89 @@
+apiVersion: v3.2.0
+kind: DataContract
+id: bronze_commit_statuses
+name: Bronze commit_statuses wrappers
+version: 0.1.0
+status: active
+description:
+  purpose: >
+    Bronze NDJSON envelopes for GitHub combined commit-status wrapper pages on PR head.sha.
+    Hand-authored from specs/08_SCHEMAS.md and docs/evidence/sample_pull/DISCREPANCIES.md.
+schema:
+  - name: bronze_commit_statuses
+    logicalType: object
+    description: One NDJSON envelope line per combined-status response page.
+    properties:
+      - name: run_id
+        logicalType: string
+        required: true
+        logicalTypeOptions:
+          minLength: 1
+      - name: extracted_at
+        logicalType: timestamp
+        required: true
+      - name: file_location
+        logicalType: string
+        required: true
+        logicalTypeOptions:
+          minLength: 1
+      - name: owner
+        logicalType: string
+        required: true
+      - name: repo
+        logicalType: string
+        required: true
+      - name: pr_number
+        logicalType: integer
+        required: true
+      - name: head_sha
+        logicalType: string
+        required: true
+      - name: payload
+        logicalType: object
+        required: true
+        properties:
+          - name: state
+            logicalType: string
+            required: true
+          - name: total_count
+            logicalType: integer
+            required: true
+          - name: sha
+            logicalType: string
+            required: true
+          - name: statuses
+            logicalType: array
+            required: true
+            items:
+              logicalType: object
+              required: true
+              properties:
+                - name: id
+                  logicalType: integer
+                  required: true
+                - name: context
+                  logicalType: string
+                  required: true
+                - name: state
+                  logicalType: string
+                  required: true
+                  enum:
+                    - value: error
+                    - value: failure
+                    - value: pending
+                    - value: success
+                - name: description
+                  logicalType: string
+                  required: false
+                - name: target_url
+                  logicalType: string
+                  required: false
+                - name: created_at
+                  logicalType: timestamp
+                  required: false
+                - name: updated_at
+                  logicalType: timestamp
+                  required: false
+                - name: required
+                  logicalType: boolean
+                  required: false

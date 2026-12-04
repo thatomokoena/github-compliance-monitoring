@@ -1,0 +1,2227 @@
+[
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:18.570562+00:00",
+    "payload": {
+      "sha": "6f0fd6e92788d0a5bdfc8e17d466d40c5436df66",
+      "node_id": "C_kwDOF-zWUdoAKDZmMGZkNmU5Mjc4OGQwYTViZGZjOGUxN2Q0NjZkNDBjNTQzNmRmNjY",
+      "commit": {
+        "author": {
+          "name": "DeerMaximum",
+          "email": "git983456@parabelmail.de",
+          "date": "2026-10-21T14:15:51Z"
+        },
+        "committer": {
+          "name": "DeerMaximum",
+          "email": "git983456@parabelmail.de",
+          "date": "2026-10-21T14:15:51Z"
+        },
+        "message": "Bump pynina to 1.0.4",
+        "tree": {
+          "sha": "5a3a259d370e85f84661fab54164c63ac14f71fd",
+          "url": "https://api.github.com/repos/home-assistant/core/git/trees/5a3a259d370e85f84661fab54164c63ac14f71fd"
+        },
+        "url": "https://api.github.com/repos/home-assistant/core/git/commits/6f0fd6e92788d0a5bdfc8e17d466d40c5436df66",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN PGP SIGNATURE-----\n\niQIzBAABCgAdFiEEGNI44kyD/GpVAs0JNLMLkTn3aFwFAmrYyRcACgkQNLMLkTn3\naFy/FA//TgcBNC3HTQLCu5vDLF5P04LWF1IcBX/8TO6rcm+raFx0vw6XqFv1Ayt+\nenS5L5H8kcL6cNNllZxOlbbG0Nrbr1LbP9mWVnWYlBbjtNfxIPZStPg4iRb2q3Jr\ncCKJ9V/qypBuaDPzMG7klVxe01t9jPkAxITiT0b9LAVUj61JtksB9bYuVSp8TrTH\n3wykouEnmhmtl6esawc2Kt8FW/bUQ7b6tEsW+n+GPCadCJtbuYQyltYHGEXjZ/qY\nzavLwbVY4OPwDhXf2UsGpLVM9AWK2T1lgYa/0rR373qtsF9Wz5xsVvi4JWF74TF2\nrLFHp6BvF4g8+ASpat64EvrZYlhLsWxzVC/KXRnWnQpe7EFFg769dv6smUJXyZrw\nBNHxVbiB9tUSk80Hai0qEcNkirxtwYfEugPJVKXSBcBH+ymiV6lfEbEC0ylumpCP\npO7zS8eGiT0MjmVUsLkDhj39fpk9g0etWzPMqLPxDsYFoYrHn91b+bfBG7roAm+Q\n1Ku6IZ29GWzANuKw6D2hk3Ing54dsxiLaij4hrItbF9czS6HDJwidiVAXexjr+sO\nCAH74VodXGRu4afUKtJi8WH1osgDj91mUaPA3GocbFzOZM5Opji7iB6ZOUcl5M1r\n+RpFOKdjJtCW7cV0gEOkpGYp99i80HgifuzhAQ9a//rITeDDDUk=\n=pSeA\n-----END PGP SIGNATURE-----",
+          "payload": "tree 5a3a259d370e85f84661fab54164c63ac14f71fd\nparent eb5ab56559bf7c74979aa195e5efedc2962a2662\nauthor DeerMaximum <git983456@parabelmail.de> 1792592151 +0200\ncommitter DeerMaximum <git983456@parabelmail.de> 1792592151 +0200\n\nBump pynina to 1.0.4\n",
+          "verified_at": "2026-10-21T14:16:00Z"
+        }
+      },
+      "url": "https://api.github.com/repos/home-assistant/core/commits/6f0fd6e92788d0a5bdfc8e17d466d40c5436df66",
+      "html_url": "https://github.com/home-assistant/core/commit/6f0fd6e92788d0a5bdfc8e17d466d40c5436df66",
+      "comments_url": "https://api.github.com/repos/home-assistant/core/commits/6f0fd6e92788d0a5bdfc8e17d466d40c5436df66/comments",
+      "author": {
+        "login": "DeerMaximum",
+        "id": 43999966,
+        "node_id": "MDQ6VXNlcjQzOTk5OTY2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/43999966?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/DeerMaximum",
+        "html_url": "https://github.com/DeerMaximum",
+        "followers_url": "https://api.github.com/users/DeerMaximum/followers",
+        "following_url": "https://api.github.com/users/DeerMaximum/following{/other_user}",
+        "gists_url": "https://api.github.com/users/DeerMaximum/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/DeerMaximum/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/DeerMaximum/subscriptions",
+        "organizations_url": "https://api.github.com/users/DeerMaximum/orgs",
+        "repos_url": "https://api.github.com/users/DeerMaximum/repos",
+        "events_url": "https://api.github.com/users/DeerMaximum/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/DeerMaximum/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "DeerMaximum",
+        "id": 43999966,
+        "node_id": "MDQ6VXNlcjQzOTk5OTY2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/43999966?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/DeerMaximum",
+        "html_url": "https://github.com/DeerMaximum",
+        "followers_url": "https://api.github.com/users/DeerMaximum/followers",
+        "following_url": "https://api.github.com/users/DeerMaximum/following{/other_user}",
+        "gists_url": "https://api.github.com/users/DeerMaximum/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/DeerMaximum/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/DeerMaximum/subscriptions",
+        "organizations_url": "https://api.github.com/users/DeerMaximum/orgs",
+        "repos_url": "https://api.github.com/users/DeerMaximum/repos",
+        "events_url": "https://api.github.com/users/DeerMaximum/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/DeerMaximum/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "eb5ab56559bf7c74979aa195e5efedc2962a2662",
+          "url": "https://api.github.com/repos/home-assistant/core/commits/eb5ab56559bf7c74979aa195e5efedc2962a2662",
+          "html_url": "https://github.com/home-assistant/core/commit/eb5ab56559bf7c74979aa195e5efedc2962a2662"
+        }
+      ]
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 187868
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:21.196261+00:00",
+    "payload": {
+      "sha": "282ed7f4265d12b01783ee991bb7c4bfdea8c40b",
+      "node_id": "C_kwDODF81VdoAKDI4MmVkN2Y0MjY1ZDEyYjAxNzgzZWU5OTFiYjdjNGJmZGVhOGM0MGI",
+      "commit": {
+        "author": {
+          "name": "Denis Shulyaka",
+          "email": "Shulyaka@gmail.com",
+          "date": "2026-11-29T18:39:35Z"
+        },
+        "committer": {
+          "name": "Denis Shulyaka",
+          "email": "Shulyaka@gmail.com",
+          "date": "2026-11-29T18:39:35Z"
+        },
+        "message": "Bump openai to 3.60.0",
+        "tree": {
+          "sha": "9e5eaf6c5a2001c9de28108f3a2b4b391fe4e664",
+          "url": "https://api.github.com/repos/home-assistant/core/git/trees/9e5eaf6c5a2001c9de28108f3a2b4b391fe4e664"
+        },
+        "url": "https://api.github.com/repos/home-assistant/core/git/commits/282ed7f4265d12b01783ee991bb7c4bfdea8c40b",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQSGl3CF1xBGsWpTaLQT5FGIG9QWJAUCawxxxAAKCRAT5FGIG9QW\nJAxLAP9+OoOy3jwhGcILUV/vOQ7SWAAjT4QxhPuZAFs35anT0gEA9qElEjW5WYC8\nHJbDReTmC01Z8vJS/u3GA8gIVJc/mAM=\n=m0Cb\n-----END PGP SIGNATURE-----",
+          "payload": "tree 9e5eaf6c5a2001c9de28108f3a2b4b391fe4e664\nparent caed1d35c8939e89e5a4431cb4e0efb5429eefca\nauthor Denis Shulyaka <Shulyaka@gmail.com> 1795977575 +0300\ncommitter Denis Shulyaka <Shulyaka@gmail.com> 1795977575 +0300\n\nBump openai to 3.60.0\n",
+          "verified_at": "2026-11-29T18:43:20Z"
+        }
+      },
+      "url": "https://api.github.com/repos/home-assistant/core/commits/282ed7f4265d12b01783ee991bb7c4bfdea8c40b",
+      "html_url": "https://github.com/home-assistant/core/commit/282ed7f4265d12b01783ee991bb7c4bfdea8c40b",
+      "comments_url": "https://api.github.com/repos/home-assistant/core/commits/282ed7f4265d12b01783ee991bb7c4bfdea8c40b/comments",
+      "author": {
+        "login": "Shulyaka",
+        "id": 2741408,
+        "node_id": "MDQ6VXNlcjI3NDE0MDg=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/2741408?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/Shulyaka",
+        "html_url": "https://github.com/Shulyaka",
+        "followers_url": "https://api.github.com/users/Shulyaka/followers",
+        "following_url": "https://api.github.com/users/Shulyaka/following{/other_user}",
+        "gists_url": "https://api.github.com/users/Shulyaka/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/Shulyaka/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/Shulyaka/subscriptions",
+        "organizations_url": "https://api.github.com/users/Shulyaka/orgs",
+        "repos_url": "https://api.github.com/users/Shulyaka/repos",
+        "events_url": "https://api.github.com/users/Shulyaka/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/Shulyaka/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "Shulyaka",
+        "id": 2741408,
+        "node_id": "MDQ6VXNlcjI3NDE0MDg=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/2741408?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/Shulyaka",
+        "html_url": "https://github.com/Shulyaka",
+        "followers_url": "https://api.github.com/users/Shulyaka/followers",
+        "following_url": "https://api.github.com/users/Shulyaka/following{/other_user}",
+        "gists_url": "https://api.github.com/users/Shulyaka/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/Shulyaka/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/Shulyaka/subscriptions",
+        "organizations_url": "https://api.github.com/users/Shulyaka/orgs",
+        "repos_url": "https://api.github.com/users/Shulyaka/repos",
+        "events_url": "https://api.github.com/users/Shulyaka/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/Shulyaka/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "caed1d35c8939e89e5a4431cb4e0efb5429eefca",
+          "url": "https://api.github.com/repos/home-assistant/core/commits/caed1d35c8939e89e5a4431cb4e0efb5429eefca",
+          "html_url": "https://github.com/home-assistant/core/commit/caed1d35c8939e89e5a4431cb4e0efb5429eefca"
+        }
+      ]
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195374
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:23.740030+00:00",
+    "payload": {
+      "sha": "4d1ddcf2cb08cd2cee797130d5e19c54a4e2d223",
+      "node_id": "C_kwDOAMSrodoAKDRkMWRkY2YyY2IwOGNkMmNlZTc5NzEzMGQ1ZTE5YzU0YTRlMmQyMjM",
+      "commit": {
+        "author": {
+          "name": "Claude",
+          "email": "noreply@anthropic.com",
+          "date": "2026-11-28T13:58:42Z"
+        },
+        "committer": {
+          "name": "Claude",
+          "email": "noreply@anthropic.com",
+          "date": "2026-11-28T13:58:42Z"
+        },
+        "message": "Set up the config entry directly in local_calendar tests\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01SLHDn5tsVNcA5pGcA98Cfj",
+        "tree": {
+          "sha": "42ce9919da83763b6eecf2ed8f07fb9d4bdc6a4d",
+          "url": "https://api.github.com/repos/home-assistant/core/git/trees/42ce9919da83763b6eecf2ed8f07fb9d4bdc6a4d"
+        },
+        "url": "https://api.github.com/repos/home-assistant/core/git/commits/4d1ddcf2cb08cd2cee797130d5e19c54a4e2d223",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgrLzsfFISF4by8Q+FKz27YpkK1USsBB+m\namu1QkJnbDsAAAADZ2l0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAAQJnQjBXc\nq/Odw/MYmGi1WW5F5hJeZixVBntyreS2uSsRJg8Jt227nnJOU/hpjwPJH5z/Wr1Jy51kynF3nZuD\nYQ8=\n-----END SSH SIGNATURE-----",
+          "payload": "tree 42ce9919da83763b6eecf2ed8f07fb9d4bdc6a4d\nparent 6c9804d7750e7b35778a04e7d1273d199259a0b1\nauthor Claude <noreply@anthropic.com> 1795874322 +0000\ncommitter Claude <noreply@anthropic.com> 1795874322 +0000\n\nSet up the config entry directly in local_calendar tests\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01SLHDn5tsVNcA5pGcA98Cfj\n",
+          "verified_at": "2026-11-28T14:10:19Z"
+        }
+      },
+      "url": "https://api.github.com/repos/home-assistant/core/commits/4d1ddcf2cb08cd2cee797130d5e19c54a4e2d223",
+      "html_url": "https://github.com/home-assistant/core/commit/4d1ddcf2cb08cd2cee797130d5e19c54a4e2d223",
+      "comments_url": "https://api.github.com/repos/home-assistant/core/commits/4d1ddcf2cb08cd2cee797130d5e19c54a4e2d223/comments",
+      "author": {
+        "login": "claude",
+        "id": 81847,
+        "node_id": "MDQ6VXNlcjgxODQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/81847?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/claude",
+        "html_url": "https://github.com/claude",
+        "followers_url": "https://api.github.com/users/claude/followers",
+        "following_url": "https://api.github.com/users/claude/following{/other_user}",
+        "gists_url": "https://api.github.com/users/claude/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/claude/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/claude/subscriptions",
+        "organizations_url": "https://api.github.com/users/claude/orgs",
+        "repos_url": "https://api.github.com/users/claude/repos",
+        "events_url": "https://api.github.com/users/claude/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/claude/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "claude",
+        "id": 81847,
+        "node_id": "MDQ6VXNlcjgxODQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/81847?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/claude",
+        "html_url": "https://github.com/claude",
+        "followers_url": "https://api.github.com/users/claude/followers",
+        "following_url": "https://api.github.com/users/claude/following{/other_user}",
+        "gists_url": "https://api.github.com/users/claude/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/claude/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/claude/subscriptions",
+        "organizations_url": "https://api.github.com/users/claude/orgs",
+        "repos_url": "https://api.github.com/users/claude/repos",
+        "events_url": "https://api.github.com/users/claude/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/claude/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "6c9804d7750e7b35778a04e7d1273d199259a0b1",
+          "url": "https://api.github.com/repos/home-assistant/core/commits/6c9804d7750e7b35778a04e7d1273d199259a0b1",
+          "html_url": "https://github.com/home-assistant/core/commit/6c9804d7750e7b35778a04e7d1273d199259a0b1"
+        }
+      ]
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195365
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:26.053523+00:00",
+    "payload": {
+      "sha": "2dae6187d3d8a0364d7118125421c6f1e109b47a",
+      "node_id": "C_kwDONCoofdoAKDJkYWU2MTg3ZDNkOGEwMzY0ZDcxMTgxMjU0MjFjNmYxZTEwOWI0N2E",
+      "commit": {
+        "author": {
+          "name": "danielhelmstedt",
+          "email": "38815163+danielhelmstedt@users.noreply.github.com",
+          "date": "2026-11-29T17:48:47Z"
+        },
+        "committer": {
+          "name": "danielhelmstedt",
+          "email": "38815163+danielhelmstedt@users.noreply.github.com",
+          "date": "2026-11-29T18:04:36Z"
+        },
+        "message": "Add MAC address to HomeKit device info\n\nAdds the MAC address to connections when device transport is IP",
+        "tree": {
+          "sha": "4ce2e8b488c83303a7640bdee5acc8832fa20dcb",
+          "url": "https://api.github.com/repos/home-assistant/core/git/trees/4ce2e8b488c83303a7640bdee5acc8832fa20dcb"
+        },
+        "url": "https://api.github.com/repos/home-assistant/core/git/commits/2dae6187d3d8a0364d7118125421c6f1e109b47a",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/home-assistant/core/commits/2dae6187d3d8a0364d7118125421c6f1e109b47a",
+      "html_url": "https://github.com/home-assistant/core/commit/2dae6187d3d8a0364d7118125421c6f1e109b47a",
+      "comments_url": "https://api.github.com/repos/home-assistant/core/commits/2dae6187d3d8a0364d7118125421c6f1e109b47a/comments",
+      "author": {
+        "login": "danielhelmstedt",
+        "id": 38815163,
+        "node_id": "MDQ6VXNlcjM4ODE1MTYz",
+        "avatar_url": "https://avatars.githubusercontent.com/u/38815163?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/danielhelmstedt",
+        "html_url": "https://github.com/danielhelmstedt",
+        "followers_url": "https://api.github.com/users/danielhelmstedt/followers",
+        "following_url": "https://api.github.com/users/danielhelmstedt/following{/other_user}",
+        "gists_url": "https://api.github.com/users/danielhelmstedt/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/danielhelmstedt/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/danielhelmstedt/subscriptions",
+        "organizations_url": "https://api.github.com/users/danielhelmstedt/orgs",
+        "repos_url": "https://api.github.com/users/danielhelmstedt/repos",
+        "events_url": "https://api.github.com/users/danielhelmstedt/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/danielhelmstedt/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "danielhelmstedt",
+        "id": 38815163,
+        "node_id": "MDQ6VXNlcjM4ODE1MTYz",
+        "avatar_url": "https://avatars.githubusercontent.com/u/38815163?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/danielhelmstedt",
+        "html_url": "https://github.com/danielhelmstedt",
+        "followers_url": "https://api.github.com/users/danielhelmstedt/followers",
+        "following_url": "https://api.github.com/users/danielhelmstedt/following{/other_user}",
+        "gists_url": "https://api.github.com/users/danielhelmstedt/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/danielhelmstedt/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/danielhelmstedt/subscriptions",
+        "organizations_url": "https://api.github.com/users/danielhelmstedt/orgs",
+        "repos_url": "https://api.github.com/users/danielhelmstedt/repos",
+        "events_url": "https://api.github.com/users/danielhelmstedt/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/danielhelmstedt/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "caed1d35c8939e89e5a4431cb4e0efb5429eefca",
+          "url": "https://api.github.com/repos/home-assistant/core/commits/caed1d35c8939e89e5a4431cb4e0efb5429eefca",
+          "html_url": "https://github.com/home-assistant/core/commit/caed1d35c8939e89e5a4431cb4e0efb5429eefca"
+        }
+      ]
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195375
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:26.053523+00:00",
+    "payload": {
+      "sha": "8d8ecac3ff195913f9878f0848c5f284543a93e6",
+      "node_id": "C_kwDONCoofdoAKDhkOGVjYWMzZmYxOTU5MTNmOTg3OGYwODQ4YzVmMjg0NTQzYTkzZTY",
+      "commit": {
+        "author": {
+          "name": "danielhelmstedt",
+          "email": "38815163+danielhelmstedt@users.noreply.github.com",
+          "date": "2026-11-29T17:53:24Z"
+        },
+        "committer": {
+          "name": "danielhelmstedt",
+          "email": "38815163+danielhelmstedt@users.noreply.github.com",
+          "date": "2026-11-29T18:12:18Z"
+        },
+        "message": "Add HomeKit Device MAC address test",
+        "tree": {
+          "sha": "cc65439925fa0ed5db36118e322af4d54ed70b10",
+          "url": "https://api.github.com/repos/home-assistant/core/git/trees/cc65439925fa0ed5db36118e322af4d54ed70b10"
+        },
+        "url": "https://api.github.com/repos/home-assistant/core/git/commits/8d8ecac3ff195913f9878f0848c5f284543a93e6",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/home-assistant/core/commits/8d8ecac3ff195913f9878f0848c5f284543a93e6",
+      "html_url": "https://github.com/home-assistant/core/commit/8d8ecac3ff195913f9878f0848c5f284543a93e6",
+      "comments_url": "https://api.github.com/repos/home-assistant/core/commits/8d8ecac3ff195913f9878f0848c5f284543a93e6/comments",
+      "author": {
+        "login": "danielhelmstedt",
+        "id": 38815163,
+        "node_id": "MDQ6VXNlcjM4ODE1MTYz",
+        "avatar_url": "https://avatars.githubusercontent.com/u/38815163?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/danielhelmstedt",
+        "html_url": "https://github.com/danielhelmstedt",
+        "followers_url": "https://api.github.com/users/danielhelmstedt/followers",
+        "following_url": "https://api.github.com/users/danielhelmstedt/following{/other_user}",
+        "gists_url": "https://api.github.com/users/danielhelmstedt/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/danielhelmstedt/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/danielhelmstedt/subscriptions",
+        "organizations_url": "https://api.github.com/users/danielhelmstedt/orgs",
+        "repos_url": "https://api.github.com/users/danielhelmstedt/repos",
+        "events_url": "https://api.github.com/users/danielhelmstedt/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/danielhelmstedt/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "danielhelmstedt",
+        "id": 38815163,
+        "node_id": "MDQ6VXNlcjM4ODE1MTYz",
+        "avatar_url": "https://avatars.githubusercontent.com/u/38815163?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/danielhelmstedt",
+        "html_url": "https://github.com/danielhelmstedt",
+        "followers_url": "https://api.github.com/users/danielhelmstedt/followers",
+        "following_url": "https://api.github.com/users/danielhelmstedt/following{/other_user}",
+        "gists_url": "https://api.github.com/users/danielhelmstedt/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/danielhelmstedt/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/danielhelmstedt/subscriptions",
+        "organizations_url": "https://api.github.com/users/danielhelmstedt/orgs",
+        "repos_url": "https://api.github.com/users/danielhelmstedt/repos",
+        "events_url": "https://api.github.com/users/danielhelmstedt/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/danielhelmstedt/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "2dae6187d3d8a0364d7118125421c6f1e109b47a",
+          "url": "https://api.github.com/repos/home-assistant/core/commits/2dae6187d3d8a0364d7118125421c6f1e109b47a",
+          "html_url": "https://github.com/home-assistant/core/commit/2dae6187d3d8a0364d7118125421c6f1e109b47a"
+        }
+      ]
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195375
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:26.053523+00:00",
+    "payload": {
+      "sha": "3379fcf6e4d8978190a76fcc7d8ed655138b180d",
+      "node_id": "C_kwDONCoofdoAKDMzNzlmY2Y2ZTRkODk3ODE5MGE3NmZjYzdkOGVkNjU1MTM4YjE4MGQ",
+      "commit": {
+        "author": {
+          "name": "danielhelmstedt",
+          "email": "38815163+danielhelmstedt@users.noreply.github.com",
+          "date": "2026-11-29T18:57:27Z"
+        },
+        "committer": {
+          "name": "danielhelmstedt",
+          "email": "38815163+danielhelmstedt@users.noreply.github.com",
+          "date": "2026-11-29T18:57:27Z"
+        },
+        "message": "Change string statements to #comments",
+        "tree": {
+          "sha": "10304c783fd2fed9fd1f82c0a5ef65a42c46a1d3",
+          "url": "https://api.github.com/repos/home-assistant/core/git/trees/10304c783fd2fed9fd1f82c0a5ef65a42c46a1d3"
+        },
+        "url": "https://api.github.com/repos/home-assistant/core/git/commits/3379fcf6e4d8978190a76fcc7d8ed655138b180d",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/home-assistant/core/commits/3379fcf6e4d8978190a76fcc7d8ed655138b180d",
+      "html_url": "https://github.com/home-assistant/core/commit/3379fcf6e4d8978190a76fcc7d8ed655138b180d",
+      "comments_url": "https://api.github.com/repos/home-assistant/core/commits/3379fcf6e4d8978190a76fcc7d8ed655138b180d/comments",
+      "author": {
+        "login": "danielhelmstedt",
+        "id": 38815163,
+        "node_id": "MDQ6VXNlcjM4ODE1MTYz",
+        "avatar_url": "https://avatars.githubusercontent.com/u/38815163?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/danielhelmstedt",
+        "html_url": "https://github.com/danielhelmstedt",
+        "followers_url": "https://api.github.com/users/danielhelmstedt/followers",
+        "following_url": "https://api.github.com/users/danielhelmstedt/following{/other_user}",
+        "gists_url": "https://api.github.com/users/danielhelmstedt/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/danielhelmstedt/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/danielhelmstedt/subscriptions",
+        "organizations_url": "https://api.github.com/users/danielhelmstedt/orgs",
+        "repos_url": "https://api.github.com/users/danielhelmstedt/repos",
+        "events_url": "https://api.github.com/users/danielhelmstedt/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/danielhelmstedt/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "danielhelmstedt",
+        "id": 38815163,
+        "node_id": "MDQ6VXNlcjM4ODE1MTYz",
+        "avatar_url": "https://avatars.githubusercontent.com/u/38815163?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/danielhelmstedt",
+        "html_url": "https://github.com/danielhelmstedt",
+        "followers_url": "https://api.github.com/users/danielhelmstedt/followers",
+        "following_url": "https://api.github.com/users/danielhelmstedt/following{/other_user}",
+        "gists_url": "https://api.github.com/users/danielhelmstedt/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/danielhelmstedt/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/danielhelmstedt/subscriptions",
+        "organizations_url": "https://api.github.com/users/danielhelmstedt/orgs",
+        "repos_url": "https://api.github.com/users/danielhelmstedt/repos",
+        "events_url": "https://api.github.com/users/danielhelmstedt/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/danielhelmstedt/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "8d8ecac3ff195913f9878f0848c5f284543a93e6",
+          "url": "https://api.github.com/repos/home-assistant/core/commits/8d8ecac3ff195913f9878f0848c5f284543a93e6",
+          "html_url": "https://github.com/home-assistant/core/commit/8d8ecac3ff195913f9878f0848c5f284543a93e6"
+        }
+      ]
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195375
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:26.053523+00:00",
+    "payload": {
+      "sha": "fce402ad175b46f62a1d8185be2aa9bb70e50aba",
+      "node_id": "C_kwDONCoofdoAKGZjZTQwMmFkMTc1YjQ2ZjYyYTFkODE4NWJlMmFhOWJiNzBlNTBhYmE",
+      "commit": {
+        "author": {
+          "name": "danielhelmstedt",
+          "email": "38815163+danielhelmstedt@users.noreply.github.com",
+          "date": "2026-11-29T19:12:46Z"
+        },
+        "committer": {
+          "name": "danielhelmstedt",
+          "email": "38815163+danielhelmstedt@users.noreply.github.com",
+          "date": "2026-11-29T19:12:46Z"
+        },
+        "message": "Restrict the IP connection to the root accessory (aid == 1).",
+        "tree": {
+          "sha": "8d790ef4eee24863c6f56217d5e01d0683d38a2c",
+          "url": "https://api.github.com/repos/home-assistant/core/git/trees/8d790ef4eee24863c6f56217d5e01d0683d38a2c"
+        },
+        "url": "https://api.github.com/repos/home-assistant/core/git/commits/fce402ad175b46f62a1d8185be2aa9bb70e50aba",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/home-assistant/core/commits/fce402ad175b46f62a1d8185be2aa9bb70e50aba",
+      "html_url": "https://github.com/home-assistant/core/commit/fce402ad175b46f62a1d8185be2aa9bb70e50aba",
+      "comments_url": "https://api.github.com/repos/home-assistant/core/commits/fce402ad175b46f62a1d8185be2aa9bb70e50aba/comments",
+      "author": {
+        "login": "danielhelmstedt",
+        "id": 38815163,
+        "node_id": "MDQ6VXNlcjM4ODE1MTYz",
+        "avatar_url": "https://avatars.githubusercontent.com/u/38815163?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/danielhelmstedt",
+        "html_url": "https://github.com/danielhelmstedt",
+        "followers_url": "https://api.github.com/users/danielhelmstedt/followers",
+        "following_url": "https://api.github.com/users/danielhelmstedt/following{/other_user}",
+        "gists_url": "https://api.github.com/users/danielhelmstedt/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/danielhelmstedt/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/danielhelmstedt/subscriptions",
+        "organizations_url": "https://api.github.com/users/danielhelmstedt/orgs",
+        "repos_url": "https://api.github.com/users/danielhelmstedt/repos",
+        "events_url": "https://api.github.com/users/danielhelmstedt/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/danielhelmstedt/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "danielhelmstedt",
+        "id": 38815163,
+        "node_id": "MDQ6VXNlcjM4ODE1MTYz",
+        "avatar_url": "https://avatars.githubusercontent.com/u/38815163?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/danielhelmstedt",
+        "html_url": "https://github.com/danielhelmstedt",
+        "followers_url": "https://api.github.com/users/danielhelmstedt/followers",
+        "following_url": "https://api.github.com/users/danielhelmstedt/following{/other_user}",
+        "gists_url": "https://api.github.com/users/danielhelmstedt/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/danielhelmstedt/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/danielhelmstedt/subscriptions",
+        "organizations_url": "https://api.github.com/users/danielhelmstedt/orgs",
+        "repos_url": "https://api.github.com/users/danielhelmstedt/repos",
+        "events_url": "https://api.github.com/users/danielhelmstedt/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/danielhelmstedt/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "3379fcf6e4d8978190a76fcc7d8ed655138b180d",
+          "url": "https://api.github.com/repos/home-assistant/core/commits/3379fcf6e4d8978190a76fcc7d8ed655138b180d",
+          "html_url": "https://github.com/home-assistant/core/commit/3379fcf6e4d8978190a76fcc7d8ed655138b180d"
+        }
+      ]
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195375
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:28.383000+00:00",
+    "payload": {
+      "sha": "cbd5dd5a0008234e1da1d17778a40092ca9d48ec",
+      "node_id": "C_kwDOFGnkCNoAKGNiZDVkZDVhMDAwODIzNGUxZGExZDE3Nzc4YTQwMDkyY2E5ZDQ4ZWM",
+      "commit": {
+        "author": {
+          "name": "chpego",
+          "email": "chpego@chpego.fr",
+          "date": "2026-11-29T08:33:24Z"
+        },
+        "committer": {
+          "name": "chpego",
+          "email": "chpego@chpego.fr",
+          "date": "2026-11-29T08:33:24Z"
+        },
+        "message": "Bump bluetti-modbus to 0.79.0\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+        "tree": {
+          "sha": "fcb2e5f5c8f58b61c7def218910ef4da2ae7dc6a",
+          "url": "https://api.github.com/repos/home-assistant/core/git/trees/fcb2e5f5c8f58b61c7def218910ef4da2ae7dc6a"
+        },
+        "url": "https://api.github.com/repos/home-assistant/core/git/commits/cbd5dd5a0008234e1da1d17778a40092ca9d48ec",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/home-assistant/core/commits/cbd5dd5a0008234e1da1d17778a40092ca9d48ec",
+      "html_url": "https://github.com/home-assistant/core/commit/cbd5dd5a0008234e1da1d17778a40092ca9d48ec",
+      "comments_url": "https://api.github.com/repos/home-assistant/core/commits/cbd5dd5a0008234e1da1d17778a40092ca9d48ec/comments",
+      "author": {
+        "login": "chpego",
+        "id": 38792705,
+        "node_id": "MDQ6VXNlcjM4NzkyNzA1",
+        "avatar_url": "https://avatars.githubusercontent.com/u/38792705?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/chpego",
+        "html_url": "https://github.com/chpego",
+        "followers_url": "https://api.github.com/users/chpego/followers",
+        "following_url": "https://api.github.com/users/chpego/following{/other_user}",
+        "gists_url": "https://api.github.com/users/chpego/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/chpego/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/chpego/subscriptions",
+        "organizations_url": "https://api.github.com/users/chpego/orgs",
+        "repos_url": "https://api.github.com/users/chpego/repos",
+        "events_url": "https://api.github.com/users/chpego/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/chpego/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "chpego",
+        "id": 38792705,
+        "node_id": "MDQ6VXNlcjM4NzkyNzA1",
+        "avatar_url": "https://avatars.githubusercontent.com/u/38792705?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/chpego",
+        "html_url": "https://github.com/chpego",
+        "followers_url": "https://api.github.com/users/chpego/followers",
+        "following_url": "https://api.github.com/users/chpego/following{/other_user}",
+        "gists_url": "https://api.github.com/users/chpego/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/chpego/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/chpego/subscriptions",
+        "organizations_url": "https://api.github.com/users/chpego/orgs",
+        "repos_url": "https://api.github.com/users/chpego/repos",
+        "events_url": "https://api.github.com/users/chpego/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/chpego/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "9560434c0d5d28293072f28a7684ce7b96fe1169",
+          "url": "https://api.github.com/repos/home-assistant/core/commits/9560434c0d5d28293072f28a7684ce7b96fe1169",
+          "html_url": "https://github.com/home-assistant/core/commit/9560434c0d5d28293072f28a7684ce7b96fe1169"
+        }
+      ]
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195253
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:30.949960+00:00",
+    "payload": {
+      "sha": "57dcfb47ac66d9a2f0e54b356342113d08427257",
+      "node_id": "C_kwDOAMSrodoAKDU3ZGNmYjQ3YWM2NmQ5YTJmMGU1NGIzNTYzNDIxMTNkMDg0MjcyNTc",
+      "commit": {
+        "author": {
+          "name": "epenet",
+          "email": "6771947+epenet@users.noreply.github.com",
+          "date": "2026-11-27T14:42:11Z"
+        },
+        "committer": {
+          "name": "epenet",
+          "email": "6771947+epenet@users.noreply.github.com",
+          "date": "2026-11-27T14:42:11Z"
+        },
+        "message": "Use the reload action enums in config",
+        "tree": {
+          "sha": "e93482e3bb51287adb26c11484d545171619a34b",
+          "url": "https://api.github.com/repos/home-assistant/core/git/trees/e93482e3bb51287adb26c11484d545171619a34b"
+        },
+        "url": "https://api.github.com/repos/home-assistant/core/git/commits/57dcfb47ac66d9a2f0e54b356342113d08427257",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/home-assistant/core/commits/57dcfb47ac66d9a2f0e54b356342113d08427257",
+      "html_url": "https://github.com/home-assistant/core/commit/57dcfb47ac66d9a2f0e54b356342113d08427257",
+      "comments_url": "https://api.github.com/repos/home-assistant/core/commits/57dcfb47ac66d9a2f0e54b356342113d08427257/comments",
+      "author": {
+        "login": "epenet",
+        "id": 6771947,
+        "node_id": "MDQ6VXNlcjY3NzE5NDc=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/6771947?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/epenet",
+        "html_url": "https://github.com/epenet",
+        "followers_url": "https://api.github.com/users/epenet/followers",
+        "following_url": "https://api.github.com/users/epenet/following{/other_user}",
+        "gists_url": "https://api.github.com/users/epenet/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/epenet/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/epenet/subscriptions",
+        "organizations_url": "https://api.github.com/users/epenet/orgs",
+        "repos_url": "https://api.github.com/users/epenet/repos",
+        "events_url": "https://api.github.com/users/epenet/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/epenet/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "epenet",
+        "id": 6771947,
+        "node_id": "MDQ6VXNlcjY3NzE5NDc=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/6771947?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/epenet",
+        "html_url": "https://github.com/epenet",
+        "followers_url": "https://api.github.com/users/epenet/followers",
+        "following_url": "https://api.github.com/users/epenet/following{/other_user}",
+        "gists_url": "https://api.github.com/users/epenet/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/epenet/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/epenet/subscriptions",
+        "organizations_url": "https://api.github.com/users/epenet/orgs",
+        "repos_url": "https://api.github.com/users/epenet/repos",
+        "events_url": "https://api.github.com/users/epenet/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/epenet/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "66e9f19b16aa03edd174127b65cc80d066b8a39e",
+          "url": "https://api.github.com/repos/home-assistant/core/commits/66e9f19b16aa03edd174127b65cc80d066b8a39e",
+          "html_url": "https://github.com/home-assistant/core/commit/66e9f19b16aa03edd174127b65cc80d066b8a39e"
+        }
+      ]
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195034
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:30.949960+00:00",
+    "payload": {
+      "sha": "4ff5734e2d577a5da47f55b339f251f2b7cbf99c",
+      "node_id": "C_kwDOAMSrodoAKDRmZjU3MzRlMmQ1NzdhNWRhNDdmNTViMzM5ZjI1MWYyYjdjYmY5OWM",
+      "commit": {
+        "author": {
+          "name": "epenet",
+          "email": "6771947+epenet@users.noreply.github.com",
+          "date": "2026-11-27T14:55:56Z"
+        },
+        "committer": {
+          "name": "epenet",
+          "email": "6771947+epenet@users.noreply.github.com",
+          "date": "2026-11-27T14:55:56Z"
+        },
+        "message": "Export the script action enum and use it in config",
+        "tree": {
+          "sha": "8cd24bc804c25a95d67786a830f6487e85b52a54",
+          "url": "https://api.github.com/repos/home-assistant/core/git/trees/8cd24bc804c25a95d67786a830f6487e85b52a54"
+        },
+        "url": "https://api.github.com/repos/home-assistant/core/git/commits/4ff5734e2d577a5da47f55b339f251f2b7cbf99c",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/home-assistant/core/commits/4ff5734e2d577a5da47f55b339f251f2b7cbf99c",
+      "html_url": "https://github.com/home-assistant/core/commit/4ff5734e2d577a5da47f55b339f251f2b7cbf99c",
+      "comments_url": "https://api.github.com/repos/home-assistant/core/commits/4ff5734e2d577a5da47f55b339f251f2b7cbf99c/comments",
+      "author": {
+        "login": "epenet",
+        "id": 6771947,
+        "node_id": "MDQ6VXNlcjY3NzE5NDc=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/6771947?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/epenet",
+        "html_url": "https://github.com/epenet",
+        "followers_url": "https://api.github.com/users/epenet/followers",
+        "following_url": "https://api.github.com/users/epenet/following{/other_user}",
+        "gists_url": "https://api.github.com/users/epenet/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/epenet/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/epenet/subscriptions",
+        "organizations_url": "https://api.github.com/users/epenet/orgs",
+        "repos_url": "https://api.github.com/users/epenet/repos",
+        "events_url": "https://api.github.com/users/epenet/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/epenet/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "epenet",
+        "id": 6771947,
+        "node_id": "MDQ6VXNlcjY3NzE5NDc=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/6771947?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/epenet",
+        "html_url": "https://github.com/epenet",
+        "followers_url": "https://api.github.com/users/epenet/followers",
+        "following_url": "https://api.github.com/users/epenet/following{/other_user}",
+        "gists_url": "https://api.github.com/users/epenet/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/epenet/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/epenet/subscriptions",
+        "organizations_url": "https://api.github.com/users/epenet/orgs",
+        "repos_url": "https://api.github.com/users/epenet/repos",
+        "events_url": "https://api.github.com/users/epenet/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/epenet/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "57dcfb47ac66d9a2f0e54b356342113d08427257",
+          "url": "https://api.github.com/repos/home-assistant/core/commits/57dcfb47ac66d9a2f0e54b356342113d08427257",
+          "html_url": "https://github.com/home-assistant/core/commit/57dcfb47ac66d9a2f0e54b356342113d08427257"
+        }
+      ]
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195034
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:33.239993+00:00",
+    "payload": {
+      "sha": "d7dee3b6b2d84f55ea7a6afd038a58c541506da9",
+      "node_id": "C_kwDOAMSrodoAKGQ3ZGVlM2I2YjJkODRmNTVlYTdhNmFmZDAzOGE1OGM1NDE1MDZkYTk",
+      "commit": {
+        "author": {
+          "name": "epenet",
+          "email": "6771947+epenet@users.noreply.github.com",
+          "date": "2026-11-27T14:42:56Z"
+        },
+        "committer": {
+          "name": "epenet",
+          "email": "6771947+epenet@users.noreply.github.com",
+          "date": "2026-11-27T14:42:56Z"
+        },
+        "message": "Use the scene action enum in the script helper",
+        "tree": {
+          "sha": "82b04dcc9b8c44dddd9bfbbe4fce57e5945dbd34",
+          "url": "https://api.github.com/repos/home-assistant/core/git/trees/82b04dcc9b8c44dddd9bfbbe4fce57e5945dbd34"
+        },
+        "url": "https://api.github.com/repos/home-assistant/core/git/commits/d7dee3b6b2d84f55ea7a6afd038a58c541506da9",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/home-assistant/core/commits/d7dee3b6b2d84f55ea7a6afd038a58c541506da9",
+      "html_url": "https://github.com/home-assistant/core/commit/d7dee3b6b2d84f55ea7a6afd038a58c541506da9",
+      "comments_url": "https://api.github.com/repos/home-assistant/core/commits/d7dee3b6b2d84f55ea7a6afd038a58c541506da9/comments",
+      "author": {
+        "login": "epenet",
+        "id": 6771947,
+        "node_id": "MDQ6VXNlcjY3NzE5NDc=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/6771947?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/epenet",
+        "html_url": "https://github.com/epenet",
+        "followers_url": "https://api.github.com/users/epenet/followers",
+        "following_url": "https://api.github.com/users/epenet/following{/other_user}",
+        "gists_url": "https://api.github.com/users/epenet/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/epenet/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/epenet/subscriptions",
+        "organizations_url": "https://api.github.com/users/epenet/orgs",
+        "repos_url": "https://api.github.com/users/epenet/repos",
+        "events_url": "https://api.github.com/users/epenet/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/epenet/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "epenet",
+        "id": 6771947,
+        "node_id": "MDQ6VXNlcjY3NzE5NDc=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/6771947?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/epenet",
+        "html_url": "https://github.com/epenet",
+        "followers_url": "https://api.github.com/users/epenet/followers",
+        "following_url": "https://api.github.com/users/epenet/following{/other_user}",
+        "gists_url": "https://api.github.com/users/epenet/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/epenet/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/epenet/subscriptions",
+        "organizations_url": "https://api.github.com/users/epenet/orgs",
+        "repos_url": "https://api.github.com/users/epenet/repos",
+        "events_url": "https://api.github.com/users/epenet/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/epenet/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "66e9f19b16aa03edd174127b65cc80d066b8a39e",
+          "url": "https://api.github.com/repos/home-assistant/core/commits/66e9f19b16aa03edd174127b65cc80d066b8a39e",
+          "html_url": "https://github.com/home-assistant/core/commit/66e9f19b16aa03edd174127b65cc80d066b8a39e"
+        }
+      ]
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195035
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:33.239993+00:00",
+    "payload": {
+      "sha": "db7c4839faa31dfd60e45d6100b9413f4e83080d",
+      "node_id": "C_kwDOAMSrodoAKGRiN2M0ODM5ZmFhMzFkZmQ2MGU0NWQ2MTAwYjk0MTNmNGU4MzA4MGQ",
+      "commit": {
+        "author": {
+          "name": "epenet",
+          "email": "6771947+epenet@users.noreply.github.com",
+          "date": "2026-11-27T15:00:14Z"
+        },
+        "committer": {
+          "name": "epenet",
+          "email": "6771947+epenet@users.noreply.github.com",
+          "date": "2026-11-27T15:00:14Z"
+        },
+        "message": "Import the scene domain and action enum directly in the script helper",
+        "tree": {
+          "sha": "2793d015578923147451f1c95f9c55090ebb12b3",
+          "url": "https://api.github.com/repos/home-assistant/core/git/trees/2793d015578923147451f1c95f9c55090ebb12b3"
+        },
+        "url": "https://api.github.com/repos/home-assistant/core/git/commits/db7c4839faa31dfd60e45d6100b9413f4e83080d",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/home-assistant/core/commits/db7c4839faa31dfd60e45d6100b9413f4e83080d",
+      "html_url": "https://github.com/home-assistant/core/commit/db7c4839faa31dfd60e45d6100b9413f4e83080d",
+      "comments_url": "https://api.github.com/repos/home-assistant/core/commits/db7c4839faa31dfd60e45d6100b9413f4e83080d/comments",
+      "author": {
+        "login": "epenet",
+        "id": 6771947,
+        "node_id": "MDQ6VXNlcjY3NzE5NDc=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/6771947?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/epenet",
+        "html_url": "https://github.com/epenet",
+        "followers_url": "https://api.github.com/users/epenet/followers",
+        "following_url": "https://api.github.com/users/epenet/following{/other_user}",
+        "gists_url": "https://api.github.com/users/epenet/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/epenet/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/epenet/subscriptions",
+        "organizations_url": "https://api.github.com/users/epenet/orgs",
+        "repos_url": "https://api.github.com/users/epenet/repos",
+        "events_url": "https://api.github.com/users/epenet/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/epenet/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "epenet",
+        "id": 6771947,
+        "node_id": "MDQ6VXNlcjY3NzE5NDc=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/6771947?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/epenet",
+        "html_url": "https://github.com/epenet",
+        "followers_url": "https://api.github.com/users/epenet/followers",
+        "following_url": "https://api.github.com/users/epenet/following{/other_user}",
+        "gists_url": "https://api.github.com/users/epenet/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/epenet/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/epenet/subscriptions",
+        "organizations_url": "https://api.github.com/users/epenet/orgs",
+        "repos_url": "https://api.github.com/users/epenet/repos",
+        "events_url": "https://api.github.com/users/epenet/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/epenet/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "d7dee3b6b2d84f55ea7a6afd038a58c541506da9",
+          "url": "https://api.github.com/repos/home-assistant/core/commits/d7dee3b6b2d84f55ea7a6afd038a58c541506da9",
+          "html_url": "https://github.com/home-assistant/core/commit/d7dee3b6b2d84f55ea7a6afd038a58c541506da9"
+        }
+      ]
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195035
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:35.758287+00:00",
+    "payload": {
+      "sha": "c0ebaa78a2760fc2436ffc3d2186d106d4d0b154",
+      "node_id": "C_kwDOAMSrodoAKGMwZWJhYTc4YTI3NjBmYzI0MzZmZmMzZDIxODZkMTA2ZDRkMGIxNTQ",
+      "commit": {
+        "author": {
+          "name": "epenet",
+          "email": "6771947+epenet@users.noreply.github.com",
+          "date": "2026-11-27T15:20:37Z"
+        },
+        "committer": {
+          "name": "epenet",
+          "email": "6771947+epenet@users.noreply.github.com",
+          "date": "2026-11-27T15:20:37Z"
+        },
+        "message": "Use local config keys for the template vacuum actions",
+        "tree": {
+          "sha": "5ed82420819862c60c18a37efa14d95db6e1dfc3",
+          "url": "https://api.github.com/repos/home-assistant/core/git/trees/5ed82420819862c60c18a37efa14d95db6e1dfc3"
+        },
+        "url": "https://api.github.com/repos/home-assistant/core/git/commits/c0ebaa78a2760fc2436ffc3d2186d106d4d0b154",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/home-assistant/core/commits/c0ebaa78a2760fc2436ffc3d2186d106d4d0b154",
+      "html_url": "https://github.com/home-assistant/core/commit/c0ebaa78a2760fc2436ffc3d2186d106d4d0b154",
+      "comments_url": "https://api.github.com/repos/home-assistant/core/commits/c0ebaa78a2760fc2436ffc3d2186d106d4d0b154/comments",
+      "author": {
+        "login": "epenet",
+        "id": 6771947,
+        "node_id": "MDQ6VXNlcjY3NzE5NDc=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/6771947?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/epenet",
+        "html_url": "https://github.com/epenet",
+        "followers_url": "https://api.github.com/users/epenet/followers",
+        "following_url": "https://api.github.com/users/epenet/following{/other_user}",
+        "gists_url": "https://api.github.com/users/epenet/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/epenet/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/epenet/subscriptions",
+        "organizations_url": "https://api.github.com/users/epenet/orgs",
+        "repos_url": "https://api.github.com/users/epenet/repos",
+        "events_url": "https://api.github.com/users/epenet/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/epenet/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "epenet",
+        "id": 6771947,
+        "node_id": "MDQ6VXNlcjY3NzE5NDc=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/6771947?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/epenet",
+        "html_url": "https://github.com/epenet",
+        "followers_url": "https://api.github.com/users/epenet/followers",
+        "following_url": "https://api.github.com/users/epenet/following{/other_user}",
+        "gists_url": "https://api.github.com/users/epenet/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/epenet/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/epenet/subscriptions",
+        "organizations_url": "https://api.github.com/users/epenet/orgs",
+        "repos_url": "https://api.github.com/users/epenet/repos",
+        "events_url": "https://api.github.com/users/epenet/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/epenet/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "66e9f19b16aa03edd174127b65cc80d066b8a39e",
+          "url": "https://api.github.com/repos/home-assistant/core/commits/66e9f19b16aa03edd174127b65cc80d066b8a39e",
+          "html_url": "https://github.com/home-assistant/core/commit/66e9f19b16aa03edd174127b65cc80d066b8a39e"
+        }
+      ]
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195041
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:38.058401+00:00",
+    "payload": {
+      "sha": "66a69036fff1877494cb80db66b369251881bf3e",
+      "node_id": "C_kwDOAMSrodoAKDY2YTY5MDM2ZmZmMTg3NzQ5NGNiODBkYjY2YjM2OTI1MTg4MWJmM2U",
+      "commit": {
+        "author": {
+          "name": "epenet",
+          "email": "6771947+epenet@users.noreply.github.com",
+          "date": "2026-11-27T15:20:41Z"
+        },
+        "committer": {
+          "name": "epenet",
+          "email": "6771947+epenet@users.noreply.github.com",
+          "date": "2026-11-27T15:20:41Z"
+        },
+        "message": "Use local config keys for the template media_player actions",
+        "tree": {
+          "sha": "c3a35d5048dcc53ec18db0cf03cf3c4bdb89a474",
+          "url": "https://api.github.com/repos/home-assistant/core/git/trees/c3a35d5048dcc53ec18db0cf03cf3c4bdb89a474"
+        },
+        "url": "https://api.github.com/repos/home-assistant/core/git/commits/66a69036fff1877494cb80db66b369251881bf3e",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/home-assistant/core/commits/66a69036fff1877494cb80db66b369251881bf3e",
+      "html_url": "https://github.com/home-assistant/core/commit/66a69036fff1877494cb80db66b369251881bf3e",
+      "comments_url": "https://api.github.com/repos/home-assistant/core/commits/66a69036fff1877494cb80db66b369251881bf3e/comments",
+      "author": {
+        "login": "epenet",
+        "id": 6771947,
+        "node_id": "MDQ6VXNlcjY3NzE5NDc=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/6771947?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/epenet",
+        "html_url": "https://github.com/epenet",
+        "followers_url": "https://api.github.com/users/epenet/followers",
+        "following_url": "https://api.github.com/users/epenet/following{/other_user}",
+        "gists_url": "https://api.github.com/users/epenet/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/epenet/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/epenet/subscriptions",
+        "organizations_url": "https://api.github.com/users/epenet/orgs",
+        "repos_url": "https://api.github.com/users/epenet/repos",
+        "events_url": "https://api.github.com/users/epenet/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/epenet/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "epenet",
+        "id": 6771947,
+        "node_id": "MDQ6VXNlcjY3NzE5NDc=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/6771947?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/epenet",
+        "html_url": "https://github.com/epenet",
+        "followers_url": "https://api.github.com/users/epenet/followers",
+        "following_url": "https://api.github.com/users/epenet/following{/other_user}",
+        "gists_url": "https://api.github.com/users/epenet/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/epenet/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/epenet/subscriptions",
+        "organizations_url": "https://api.github.com/users/epenet/orgs",
+        "repos_url": "https://api.github.com/users/epenet/repos",
+        "events_url": "https://api.github.com/users/epenet/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/epenet/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "66e9f19b16aa03edd174127b65cc80d066b8a39e",
+          "url": "https://api.github.com/repos/home-assistant/core/commits/66e9f19b16aa03edd174127b65cc80d066b8a39e",
+          "html_url": "https://github.com/home-assistant/core/commit/66e9f19b16aa03edd174127b65cc80d066b8a39e"
+        }
+      ]
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195042
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:40.544761+00:00",
+    "payload": {
+      "sha": "7ecc251f9377b1b12fd7d915faf05ddffe05d235",
+      "node_id": "C_kwDOAMSrodoAKDdlY2MyNTFmOTM3N2IxYjEyZmQ3ZDkxNWZhZjA1ZGRmZmUwNWQyMzU",
+      "commit": {
+        "author": {
+          "name": "Claude",
+          "email": "noreply@anthropic.com",
+          "date": "2026-11-28T13:29:05Z"
+        },
+        "committer": {
+          "name": "Claude",
+          "email": "noreply@anthropic.com",
+          "date": "2026-11-28T13:29:05Z"
+        },
+        "message": "Set up the config entry directly in zodiac tests\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01SLHDn5tsVNcA5pGcA98Cfj",
+        "tree": {
+          "sha": "bcdc03e07610039405fe8904ee688de11bba5118",
+          "url": "https://api.github.com/repos/home-assistant/core/git/trees/bcdc03e07610039405fe8904ee688de11bba5118"
+        },
+        "url": "https://api.github.com/repos/home-assistant/core/git/commits/7ecc251f9377b1b12fd7d915faf05ddffe05d235",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgrLzsfFISF4by8Q+FKz27YpkK1USsBB+m\namu1QkJnbDsAAAADZ2l0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAAQI67Mv6c\nTwdcCh+hNvA72ZG8FQcoG75ES6269sJFOEInJh/F1uLJ0Sw7b1Zc1oCqOEplcklp5fWimxQLi91y\nTgg=\n-----END SSH SIGNATURE-----",
+          "payload": "tree bcdc03e07610039405fe8904ee688de11bba5118\nparent f656d6445f05155f531e11f04c17d734b948304d\nauthor Claude <noreply@anthropic.com> 1795872545 +0000\ncommitter Claude <noreply@anthropic.com> 1795872545 +0000\n\nSet up the config entry directly in zodiac tests\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01SLHDn5tsVNcA5pGcA98Cfj\n",
+          "verified_at": "2026-11-28T13:38:05Z"
+        }
+      },
+      "url": "https://api.github.com/repos/home-assistant/core/commits/7ecc251f9377b1b12fd7d915faf05ddffe05d235",
+      "html_url": "https://github.com/home-assistant/core/commit/7ecc251f9377b1b12fd7d915faf05ddffe05d235",
+      "comments_url": "https://api.github.com/repos/home-assistant/core/commits/7ecc251f9377b1b12fd7d915faf05ddffe05d235/comments",
+      "author": {
+        "login": "claude",
+        "id": 81847,
+        "node_id": "MDQ6VXNlcjgxODQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/81847?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/claude",
+        "html_url": "https://github.com/claude",
+        "followers_url": "https://api.github.com/users/claude/followers",
+        "following_url": "https://api.github.com/users/claude/following{/other_user}",
+        "gists_url": "https://api.github.com/users/claude/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/claude/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/claude/subscriptions",
+        "organizations_url": "https://api.github.com/users/claude/orgs",
+        "repos_url": "https://api.github.com/users/claude/repos",
+        "events_url": "https://api.github.com/users/claude/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/claude/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "claude",
+        "id": 81847,
+        "node_id": "MDQ6VXNlcjgxODQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/81847?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/claude",
+        "html_url": "https://github.com/claude",
+        "followers_url": "https://api.github.com/users/claude/followers",
+        "following_url": "https://api.github.com/users/claude/following{/other_user}",
+        "gists_url": "https://api.github.com/users/claude/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/claude/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/claude/subscriptions",
+        "organizations_url": "https://api.github.com/users/claude/orgs",
+        "repos_url": "https://api.github.com/users/claude/repos",
+        "events_url": "https://api.github.com/users/claude/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/claude/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "f656d6445f05155f531e11f04c17d734b948304d",
+          "url": "https://api.github.com/repos/home-assistant/core/commits/f656d6445f05155f531e11f04c17d734b948304d",
+          "html_url": "https://github.com/home-assistant/core/commit/f656d6445f05155f531e11f04c17d734b948304d"
+        }
+      ]
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195289
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:42.888583+00:00",
+    "payload": {
+      "sha": "09f314236c3ed3640fae1a3b8caa62215962a813",
+      "node_id": "C_kwDOAMSrodoAKDA5ZjMxNDIzNmMzZWQzNjQwZmFlMWEzYjhjYWE2MjIxNTk2MmE4MTM",
+      "commit": {
+        "author": {
+          "name": "Claude",
+          "email": "noreply@anthropic.com",
+          "date": "2026-11-28T13:29:06Z"
+        },
+        "committer": {
+          "name": "Claude",
+          "email": "noreply@anthropic.com",
+          "date": "2026-11-28T13:35:12Z"
+        },
+        "message": "Set up the config entry directly in sharkiq tests\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01SLHDn5tsVNcA5pGcA98Cfj",
+        "tree": {
+          "sha": "d982018f5a8ffbb1310e98c918f5a9a043bf012e",
+          "url": "https://api.github.com/repos/home-assistant/core/git/trees/d982018f5a8ffbb1310e98c918f5a9a043bf012e"
+        },
+        "url": "https://api.github.com/repos/home-assistant/core/git/commits/09f314236c3ed3640fae1a3b8caa62215962a813",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgrLzsfFISF4by8Q+FKz27YpkK1USsBB+m\namu1QkJnbDsAAAADZ2l0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAAQHc38LhF\nI3xrhdV2kXP5KVX24xGXSvpMQeZnG8BG4d6eOkQCIZhn3RLXkBIuzQkhqcdqT6Kzp8jVxXyRfTV8\nAw0=\n-----END SSH SIGNATURE-----",
+          "payload": "tree d982018f5a8ffbb1310e98c918f5a9a043bf012e\nparent f656d6445f05155f531e11f04c17d734b948304d\nauthor Claude <noreply@anthropic.com> 1795872546 +0000\ncommitter Claude <noreply@anthropic.com> 1795872912 +0000\n\nSet up the config entry directly in sharkiq tests\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01SLHDn5tsVNcA5pGcA98Cfj\n",
+          "verified_at": "2026-11-28T13:38:07Z"
+        }
+      },
+      "url": "https://api.github.com/repos/home-assistant/core/commits/09f314236c3ed3640fae1a3b8caa62215962a813",
+      "html_url": "https://github.com/home-assistant/core/commit/09f314236c3ed3640fae1a3b8caa62215962a813",
+      "comments_url": "https://api.github.com/repos/home-assistant/core/commits/09f314236c3ed3640fae1a3b8caa62215962a813/comments",
+      "author": {
+        "login": "claude",
+        "id": 81847,
+        "node_id": "MDQ6VXNlcjgxODQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/81847?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/claude",
+        "html_url": "https://github.com/claude",
+        "followers_url": "https://api.github.com/users/claude/followers",
+        "following_url": "https://api.github.com/users/claude/following{/other_user}",
+        "gists_url": "https://api.github.com/users/claude/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/claude/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/claude/subscriptions",
+        "organizations_url": "https://api.github.com/users/claude/orgs",
+        "repos_url": "https://api.github.com/users/claude/repos",
+        "events_url": "https://api.github.com/users/claude/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/claude/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "claude",
+        "id": 81847,
+        "node_id": "MDQ6VXNlcjgxODQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/81847?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/claude",
+        "html_url": "https://github.com/claude",
+        "followers_url": "https://api.github.com/users/claude/followers",
+        "following_url": "https://api.github.com/users/claude/following{/other_user}",
+        "gists_url": "https://api.github.com/users/claude/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/claude/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/claude/subscriptions",
+        "organizations_url": "https://api.github.com/users/claude/orgs",
+        "repos_url": "https://api.github.com/users/claude/repos",
+        "events_url": "https://api.github.com/users/claude/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/claude/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "f656d6445f05155f531e11f04c17d734b948304d",
+          "url": "https://api.github.com/repos/home-assistant/core/commits/f656d6445f05155f531e11f04c17d734b948304d",
+          "html_url": "https://github.com/home-assistant/core/commit/f656d6445f05155f531e11f04c17d734b948304d"
+        }
+      ]
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195290
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:45.165164+00:00",
+    "payload": {
+      "sha": "a47472565e0f3d1c5ed20cda8c1f55d262a0a71e",
+      "node_id": "C_kwDOAMSrodoAKGE0NzQ3MjU2NWUwZjNkMWM1ZWQyMGNkYThjMWY1NWQyNjJhMGE3MWU",
+      "commit": {
+        "author": {
+          "name": "Claude",
+          "email": "noreply@anthropic.com",
+          "date": "2026-11-28T13:39:17Z"
+        },
+        "committer": {
+          "name": "Claude",
+          "email": "noreply@anthropic.com",
+          "date": "2026-11-28T13:39:17Z"
+        },
+        "message": "Set up the config entry directly in goodwe tests\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01SLHDn5tsVNcA5pGcA98Cfj",
+        "tree": {
+          "sha": "3c401f66db38eca42d054177b82db2b88cc4cba4",
+          "url": "https://api.github.com/repos/home-assistant/core/git/trees/3c401f66db38eca42d054177b82db2b88cc4cba4"
+        },
+        "url": "https://api.github.com/repos/home-assistant/core/git/commits/a47472565e0f3d1c5ed20cda8c1f55d262a0a71e",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgrLzsfFISF4by8Q+FKz27YpkK1USsBB+m\namu1QkJnbDsAAAADZ2l0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAAQBq3Y2rf\n6Gf3eIOUhjX1aNHYK1n76ZruFQtPEDtow3pSkAMQd7p1RLA3aaz817acd1/jAVCcHJE8l1PB4O6N\nyAo=\n-----END SSH SIGNATURE-----",
+          "payload": "tree 3c401f66db38eca42d054177b82db2b88cc4cba4\nparent f656d6445f05155f531e11f04c17d734b948304d\nauthor Claude <noreply@anthropic.com> 1795873157 +0000\ncommitter Claude <noreply@anthropic.com> 1795873157 +0000\n\nSet up the config entry directly in goodwe tests\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01SLHDn5tsVNcA5pGcA98Cfj\n",
+          "verified_at": "2026-11-28T13:39:20Z"
+        }
+      },
+      "url": "https://api.github.com/repos/home-assistant/core/commits/a47472565e0f3d1c5ed20cda8c1f55d262a0a71e",
+      "html_url": "https://github.com/home-assistant/core/commit/a47472565e0f3d1c5ed20cda8c1f55d262a0a71e",
+      "comments_url": "https://api.github.com/repos/home-assistant/core/commits/a47472565e0f3d1c5ed20cda8c1f55d262a0a71e/comments",
+      "author": {
+        "login": "claude",
+        "id": 81847,
+        "node_id": "MDQ6VXNlcjgxODQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/81847?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/claude",
+        "html_url": "https://github.com/claude",
+        "followers_url": "https://api.github.com/users/claude/followers",
+        "following_url": "https://api.github.com/users/claude/following{/other_user}",
+        "gists_url": "https://api.github.com/users/claude/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/claude/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/claude/subscriptions",
+        "organizations_url": "https://api.github.com/users/claude/orgs",
+        "repos_url": "https://api.github.com/users/claude/repos",
+        "events_url": "https://api.github.com/users/claude/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/claude/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "claude",
+        "id": 81847,
+        "node_id": "MDQ6VXNlcjgxODQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/81847?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/claude",
+        "html_url": "https://github.com/claude",
+        "followers_url": "https://api.github.com/users/claude/followers",
+        "following_url": "https://api.github.com/users/claude/following{/other_user}",
+        "gists_url": "https://api.github.com/users/claude/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/claude/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/claude/subscriptions",
+        "organizations_url": "https://api.github.com/users/claude/orgs",
+        "repos_url": "https://api.github.com/users/claude/repos",
+        "events_url": "https://api.github.com/users/claude/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/claude/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "f656d6445f05155f531e11f04c17d734b948304d",
+          "url": "https://api.github.com/repos/home-assistant/core/commits/f656d6445f05155f531e11f04c17d734b948304d",
+          "html_url": "https://github.com/home-assistant/core/commit/f656d6445f05155f531e11f04c17d734b948304d"
+        }
+      ]
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195291
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:47.395993+00:00",
+    "payload": {
+      "sha": "ae5b1ff4a727eef54e9af7a219c78cba5d827ea3",
+      "node_id": "C_kwDOAMSrodoAKGFlNWIxZmY0YTcyN2VlZjU0ZTlhZjdhMjE5Yzc4Y2JhNWQ4MjdlYTM",
+      "commit": {
+        "author": {
+          "name": "Claude",
+          "email": "noreply@anthropic.com",
+          "date": "2026-11-28T13:48:14Z"
+        },
+        "committer": {
+          "name": "Claude",
+          "email": "noreply@anthropic.com",
+          "date": "2026-11-28T13:48:14Z"
+        },
+        "message": "Set up the config entry directly in lutron tests\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01SLHDn5tsVNcA5pGcA98Cfj",
+        "tree": {
+          "sha": "46bdc4ccba66d2d236923b25cf0c6fb93a7f6441",
+          "url": "https://api.github.com/repos/home-assistant/core/git/trees/46bdc4ccba66d2d236923b25cf0c6fb93a7f6441"
+        },
+        "url": "https://api.github.com/repos/home-assistant/core/git/commits/ae5b1ff4a727eef54e9af7a219c78cba5d827ea3",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgrLzsfFISF4by8Q+FKz27YpkK1USsBB+m\namu1QkJnbDsAAAADZ2l0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAAQFqNolQi\nsboFqW5qukVypTwckzcMHXKSPm+Gi4EOOlk6VjShNuiAxyTeeQ9lv5hihRuM8fKLDzIYBg0P6PYu\nVgo=\n-----END SSH SIGNATURE-----",
+          "payload": "tree 46bdc4ccba66d2d236923b25cf0c6fb93a7f6441\nparent 6c9804d7750e7b35778a04e7d1273d199259a0b1\nauthor Claude <noreply@anthropic.com> 1795873694 +0000\ncommitter Claude <noreply@anthropic.com> 1795873694 +0000\n\nSet up the config entry directly in lutron tests\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01SLHDn5tsVNcA5pGcA98Cfj\n",
+          "verified_at": "2026-11-28T14:00:40Z"
+        }
+      },
+      "url": "https://api.github.com/repos/home-assistant/core/commits/ae5b1ff4a727eef54e9af7a219c78cba5d827ea3",
+      "html_url": "https://github.com/home-assistant/core/commit/ae5b1ff4a727eef54e9af7a219c78cba5d827ea3",
+      "comments_url": "https://api.github.com/repos/home-assistant/core/commits/ae5b1ff4a727eef54e9af7a219c78cba5d827ea3/comments",
+      "author": {
+        "login": "claude",
+        "id": 81847,
+        "node_id": "MDQ6VXNlcjgxODQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/81847?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/claude",
+        "html_url": "https://github.com/claude",
+        "followers_url": "https://api.github.com/users/claude/followers",
+        "following_url": "https://api.github.com/users/claude/following{/other_user}",
+        "gists_url": "https://api.github.com/users/claude/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/claude/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/claude/subscriptions",
+        "organizations_url": "https://api.github.com/users/claude/orgs",
+        "repos_url": "https://api.github.com/users/claude/repos",
+        "events_url": "https://api.github.com/users/claude/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/claude/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "claude",
+        "id": 81847,
+        "node_id": "MDQ6VXNlcjgxODQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/81847?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/claude",
+        "html_url": "https://github.com/claude",
+        "followers_url": "https://api.github.com/users/claude/followers",
+        "following_url": "https://api.github.com/users/claude/following{/other_user}",
+        "gists_url": "https://api.github.com/users/claude/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/claude/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/claude/subscriptions",
+        "organizations_url": "https://api.github.com/users/claude/orgs",
+        "repos_url": "https://api.github.com/users/claude/repos",
+        "events_url": "https://api.github.com/users/claude/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/claude/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "6c9804d7750e7b35778a04e7d1273d199259a0b1",
+          "url": "https://api.github.com/repos/home-assistant/core/commits/6c9804d7750e7b35778a04e7d1273d199259a0b1",
+          "html_url": "https://github.com/home-assistant/core/commit/6c9804d7750e7b35778a04e7d1273d199259a0b1"
+        }
+      ]
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195294
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:49.727843+00:00",
+    "payload": {
+      "sha": "5448f3f780c2cd6b0ed09dff3137848915e1c7f2",
+      "node_id": "C_kwDOAMSrodoAKDU0NDhmM2Y3ODBjMmNkNmIwZWQwOWRmZjMxMzc4NDg5MTVlMWM3ZjI",
+      "commit": {
+        "author": {
+          "name": "Claude",
+          "email": "noreply@anthropic.com",
+          "date": "2026-11-28T13:50:59Z"
+        },
+        "committer": {
+          "name": "Claude",
+          "email": "noreply@anthropic.com",
+          "date": "2026-11-28T13:50:59Z"
+        },
+        "message": "Set up the config entry directly in prusalink tests\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01SLHDn5tsVNcA5pGcA98Cfj",
+        "tree": {
+          "sha": "ea9b5de47649ce320a175281d56e3dc7243371e2",
+          "url": "https://api.github.com/repos/home-assistant/core/git/trees/ea9b5de47649ce320a175281d56e3dc7243371e2"
+        },
+        "url": "https://api.github.com/repos/home-assistant/core/git/commits/5448f3f780c2cd6b0ed09dff3137848915e1c7f2",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgrLzsfFISF4by8Q+FKz27YpkK1USsBB+m\namu1QkJnbDsAAAADZ2l0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAAQKxXXyLE\n4ZcB0y4HFEPlCzvbLPQtB1dHd+LoT40H+sf8qZ1lVQ/G0x2iGQ79PITLOdfzYrZnt0sc/f+vP+ce\nTgM=\n-----END SSH SIGNATURE-----",
+          "payload": "tree ea9b5de47649ce320a175281d56e3dc7243371e2\nparent 6c9804d7750e7b35778a04e7d1273d199259a0b1\nauthor Claude <noreply@anthropic.com> 1795873859 +0000\ncommitter Claude <noreply@anthropic.com> 1795873859 +0000\n\nSet up the config entry directly in prusalink tests\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01SLHDn5tsVNcA5pGcA98Cfj\n",
+          "verified_at": "2026-11-28T14:00:45Z"
+        }
+      },
+      "url": "https://api.github.com/repos/home-assistant/core/commits/5448f3f780c2cd6b0ed09dff3137848915e1c7f2",
+      "html_url": "https://github.com/home-assistant/core/commit/5448f3f780c2cd6b0ed09dff3137848915e1c7f2",
+      "comments_url": "https://api.github.com/repos/home-assistant/core/commits/5448f3f780c2cd6b0ed09dff3137848915e1c7f2/comments",
+      "author": {
+        "login": "claude",
+        "id": 81847,
+        "node_id": "MDQ6VXNlcjgxODQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/81847?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/claude",
+        "html_url": "https://github.com/claude",
+        "followers_url": "https://api.github.com/users/claude/followers",
+        "following_url": "https://api.github.com/users/claude/following{/other_user}",
+        "gists_url": "https://api.github.com/users/claude/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/claude/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/claude/subscriptions",
+        "organizations_url": "https://api.github.com/users/claude/orgs",
+        "repos_url": "https://api.github.com/users/claude/repos",
+        "events_url": "https://api.github.com/users/claude/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/claude/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "claude",
+        "id": 81847,
+        "node_id": "MDQ6VXNlcjgxODQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/81847?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/claude",
+        "html_url": "https://github.com/claude",
+        "followers_url": "https://api.github.com/users/claude/followers",
+        "following_url": "https://api.github.com/users/claude/following{/other_user}",
+        "gists_url": "https://api.github.com/users/claude/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/claude/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/claude/subscriptions",
+        "organizations_url": "https://api.github.com/users/claude/orgs",
+        "repos_url": "https://api.github.com/users/claude/repos",
+        "events_url": "https://api.github.com/users/claude/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/claude/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "6c9804d7750e7b35778a04e7d1273d199259a0b1",
+          "url": "https://api.github.com/repos/home-assistant/core/commits/6c9804d7750e7b35778a04e7d1273d199259a0b1",
+          "html_url": "https://github.com/home-assistant/core/commit/6c9804d7750e7b35778a04e7d1273d199259a0b1"
+        }
+      ]
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195296
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:51.888307+00:00",
+    "payload": {
+      "sha": "314e47970ace5eb9216d4b331fbd3a7bdd367d68",
+      "node_id": "C_kwDOAMSrodoAKDMxNGU0Nzk3MGFjZTVlYjkyMTZkNGIzMzFmYmQzYTdiZGQzNjdkNjg",
+      "commit": {
+        "author": {
+          "name": "Claude",
+          "email": "noreply@anthropic.com",
+          "date": "2026-11-28T13:53:09Z"
+        },
+        "committer": {
+          "name": "Claude",
+          "email": "noreply@anthropic.com",
+          "date": "2026-11-28T13:53:09Z"
+        },
+        "message": "Set up the config entry directly in vesync tests\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01SLHDn5tsVNcA5pGcA98Cfj",
+        "tree": {
+          "sha": "482420adce6817ecbb4bb6f9815228efa41d462d",
+          "url": "https://api.github.com/repos/home-assistant/core/git/trees/482420adce6817ecbb4bb6f9815228efa41d462d"
+        },
+        "url": "https://api.github.com/repos/home-assistant/core/git/commits/314e47970ace5eb9216d4b331fbd3a7bdd367d68",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgrLzsfFISF4by8Q+FKz27YpkK1USsBB+m\namu1QkJnbDsAAAADZ2l0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAAQBsECrjw\n+Ed4Lw7T/Tg5yw4UWuZqg5PyzjRH57jOqghan2k+2EXYS2o8mg3baE58hCmlcWO/80t28s0JdUap\nUQ0=\n-----END SSH SIGNATURE-----",
+          "payload": "tree 482420adce6817ecbb4bb6f9815228efa41d462d\nparent 6c9804d7750e7b35778a04e7d1273d199259a0b1\nauthor Claude <noreply@anthropic.com> 1795873989 +0000\ncommitter Claude <noreply@anthropic.com> 1795873989 +0000\n\nSet up the config entry directly in vesync tests\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01SLHDn5tsVNcA5pGcA98Cfj\n",
+          "verified_at": "2026-11-28T14:00:51Z"
+        }
+      },
+      "url": "https://api.github.com/repos/home-assistant/core/commits/314e47970ace5eb9216d4b331fbd3a7bdd367d68",
+      "html_url": "https://github.com/home-assistant/core/commit/314e47970ace5eb9216d4b331fbd3a7bdd367d68",
+      "comments_url": "https://api.github.com/repos/home-assistant/core/commits/314e47970ace5eb9216d4b331fbd3a7bdd367d68/comments",
+      "author": {
+        "login": "claude",
+        "id": 81847,
+        "node_id": "MDQ6VXNlcjgxODQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/81847?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/claude",
+        "html_url": "https://github.com/claude",
+        "followers_url": "https://api.github.com/users/claude/followers",
+        "following_url": "https://api.github.com/users/claude/following{/other_user}",
+        "gists_url": "https://api.github.com/users/claude/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/claude/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/claude/subscriptions",
+        "organizations_url": "https://api.github.com/users/claude/orgs",
+        "repos_url": "https://api.github.com/users/claude/repos",
+        "events_url": "https://api.github.com/users/claude/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/claude/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "claude",
+        "id": 81847,
+        "node_id": "MDQ6VXNlcjgxODQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/81847?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/claude",
+        "html_url": "https://github.com/claude",
+        "followers_url": "https://api.github.com/users/claude/followers",
+        "following_url": "https://api.github.com/users/claude/following{/other_user}",
+        "gists_url": "https://api.github.com/users/claude/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/claude/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/claude/subscriptions",
+        "organizations_url": "https://api.github.com/users/claude/orgs",
+        "repos_url": "https://api.github.com/users/claude/repos",
+        "events_url": "https://api.github.com/users/claude/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/claude/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "6c9804d7750e7b35778a04e7d1273d199259a0b1",
+          "url": "https://api.github.com/repos/home-assistant/core/commits/6c9804d7750e7b35778a04e7d1273d199259a0b1",
+          "html_url": "https://github.com/home-assistant/core/commit/6c9804d7750e7b35778a04e7d1273d199259a0b1"
+        }
+      ]
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195298
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:51.888307+00:00",
+    "payload": {
+      "sha": "a53cf201c6526c768d4feb66a04a77f2d9f3239f",
+      "node_id": "C_kwDOAMSrodoAKGE1M2NmMjAxYzY1MjZjNzY4ZDRmZWI2NmEwNGE3N2YyZDlmMzIzOWY",
+      "commit": {
+        "author": {
+          "name": "Claude",
+          "email": "noreply@anthropic.com",
+          "date": "2026-11-29T12:28:36Z"
+        },
+        "committer": {
+          "name": "Claude",
+          "email": "noreply@anthropic.com",
+          "date": "2026-11-29T12:28:36Z"
+        },
+        "message": "Drop the unused config fixture from VeSync diagnostics tests\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01SLHDn5tsVNcA5pGcA98Cfj",
+        "tree": {
+          "sha": "8a247ca6caad82b4ec88d31146172e45eb12c2df",
+          "url": "https://api.github.com/repos/home-assistant/core/git/trees/8a247ca6caad82b4ec88d31146172e45eb12c2df"
+        },
+        "url": "https://api.github.com/repos/home-assistant/core/git/commits/a53cf201c6526c768d4feb66a04a77f2d9f3239f",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgrLzsfFISF4by8Q+FKz27YpkK1USsBB+m\namu1QkJnbDsAAAADZ2l0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAAQJD39l0+\nOk/5SFsmGIuGmyknI0J7tP1xyirK+R/kESln1+A27Ze8YKohmGGxdA5USem5zYMbSyUR1X7MOkEt\nZQY=\n-----END SSH SIGNATURE-----",
+          "payload": "tree 8a247ca6caad82b4ec88d31146172e45eb12c2df\nparent 314e47970ace5eb9216d4b331fbd3a7bdd367d68\nauthor Claude <noreply@anthropic.com> 1795955316 +0000\ncommitter Claude <noreply@anthropic.com> 1795955316 +0000\n\nDrop the unused config fixture from VeSync diagnostics tests\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01SLHDn5tsVNcA5pGcA98Cfj\n",
+          "verified_at": "2026-11-29T12:28:40Z"
+        }
+      },
+      "url": "https://api.github.com/repos/home-assistant/core/commits/a53cf201c6526c768d4feb66a04a77f2d9f3239f",
+      "html_url": "https://github.com/home-assistant/core/commit/a53cf201c6526c768d4feb66a04a77f2d9f3239f",
+      "comments_url": "https://api.github.com/repos/home-assistant/core/commits/a53cf201c6526c768d4feb66a04a77f2d9f3239f/comments",
+      "author": {
+        "login": "claude",
+        "id": 81847,
+        "node_id": "MDQ6VXNlcjgxODQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/81847?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/claude",
+        "html_url": "https://github.com/claude",
+        "followers_url": "https://api.github.com/users/claude/followers",
+        "following_url": "https://api.github.com/users/claude/following{/other_user}",
+        "gists_url": "https://api.github.com/users/claude/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/claude/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/claude/subscriptions",
+        "organizations_url": "https://api.github.com/users/claude/orgs",
+        "repos_url": "https://api.github.com/users/claude/repos",
+        "events_url": "https://api.github.com/users/claude/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/claude/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "claude",
+        "id": 81847,
+        "node_id": "MDQ6VXNlcjgxODQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/81847?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/claude",
+        "html_url": "https://github.com/claude",
+        "followers_url": "https://api.github.com/users/claude/followers",
+        "following_url": "https://api.github.com/users/claude/following{/other_user}",
+        "gists_url": "https://api.github.com/users/claude/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/claude/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/claude/subscriptions",
+        "organizations_url": "https://api.github.com/users/claude/orgs",
+        "repos_url": "https://api.github.com/users/claude/repos",
+        "events_url": "https://api.github.com/users/claude/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/claude/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "314e47970ace5eb9216d4b331fbd3a7bdd367d68",
+          "url": "https://api.github.com/repos/home-assistant/core/commits/314e47970ace5eb9216d4b331fbd3a7bdd367d68",
+          "html_url": "https://github.com/home-assistant/core/commit/314e47970ace5eb9216d4b331fbd3a7bdd367d68"
+        }
+      ]
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195298
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:54.325597+00:00",
+    "payload": {
+      "sha": "cba32fbeaf543045926ecf78dc554c17ad9d18ae",
+      "node_id": "C_kwDOAMSrodoAKGNiYTMyZmJlYWY1NDMwNDU5MjZlY2Y3OGRjNTU0YzE3YWQ5ZDE4YWU",
+      "commit": {
+        "author": {
+          "name": "Claude",
+          "email": "noreply@anthropic.com",
+          "date": "2026-11-28T13:58:55Z"
+        },
+        "committer": {
+          "name": "Claude",
+          "email": "noreply@anthropic.com",
+          "date": "2026-11-28T13:58:55Z"
+        },
+        "message": "Set up the config entry directly in mysensors tests\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01SLHDn5tsVNcA5pGcA98Cfj",
+        "tree": {
+          "sha": "815ca166962c7a1c19b15beba0d56f64e5097ff6",
+          "url": "https://api.github.com/repos/home-assistant/core/git/trees/815ca166962c7a1c19b15beba0d56f64e5097ff6"
+        },
+        "url": "https://api.github.com/repos/home-assistant/core/git/commits/cba32fbeaf543045926ecf78dc554c17ad9d18ae",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgrLzsfFISF4by8Q+FKz27YpkK1USsBB+m\namu1QkJnbDsAAAADZ2l0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAAQNJaBM++\nzl4xqm8BFiQFr8n1RQYfbtZru0c1rT2xu07FdwzVUiAV0JXNu1leXYPedjMPMl2g86XVQWwnhuoy\nnAM=\n-----END SSH SIGNATURE-----",
+          "payload": "tree 815ca166962c7a1c19b15beba0d56f64e5097ff6\nparent 6c9804d7750e7b35778a04e7d1273d199259a0b1\nauthor Claude <noreply@anthropic.com> 1795874335 +0000\ncommitter Claude <noreply@anthropic.com> 1795874335 +0000\n\nSet up the config entry directly in mysensors tests\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01SLHDn5tsVNcA5pGcA98Cfj\n",
+          "verified_at": "2026-11-28T14:00:56Z"
+        }
+      },
+      "url": "https://api.github.com/repos/home-assistant/core/commits/cba32fbeaf543045926ecf78dc554c17ad9d18ae",
+      "html_url": "https://github.com/home-assistant/core/commit/cba32fbeaf543045926ecf78dc554c17ad9d18ae",
+      "comments_url": "https://api.github.com/repos/home-assistant/core/commits/cba32fbeaf543045926ecf78dc554c17ad9d18ae/comments",
+      "author": {
+        "login": "claude",
+        "id": 81847,
+        "node_id": "MDQ6VXNlcjgxODQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/81847?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/claude",
+        "html_url": "https://github.com/claude",
+        "followers_url": "https://api.github.com/users/claude/followers",
+        "following_url": "https://api.github.com/users/claude/following{/other_user}",
+        "gists_url": "https://api.github.com/users/claude/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/claude/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/claude/subscriptions",
+        "organizations_url": "https://api.github.com/users/claude/orgs",
+        "repos_url": "https://api.github.com/users/claude/repos",
+        "events_url": "https://api.github.com/users/claude/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/claude/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "claude",
+        "id": 81847,
+        "node_id": "MDQ6VXNlcjgxODQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/81847?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/claude",
+        "html_url": "https://github.com/claude",
+        "followers_url": "https://api.github.com/users/claude/followers",
+        "following_url": "https://api.github.com/users/claude/following{/other_user}",
+        "gists_url": "https://api.github.com/users/claude/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/claude/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/claude/subscriptions",
+        "organizations_url": "https://api.github.com/users/claude/orgs",
+        "repos_url": "https://api.github.com/users/claude/repos",
+        "events_url": "https://api.github.com/users/claude/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/claude/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "6c9804d7750e7b35778a04e7d1273d199259a0b1",
+          "url": "https://api.github.com/repos/home-assistant/core/commits/6c9804d7750e7b35778a04e7d1273d199259a0b1",
+          "html_url": "https://github.com/home-assistant/core/commit/6c9804d7750e7b35778a04e7d1273d199259a0b1"
+        }
+      ]
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195302
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:56.604936+00:00",
+    "payload": {
+      "sha": "456503219a400a7f0e689217a1cfbe00e35f30e7",
+      "node_id": "C_kwDOAMSrodoAKDQ1NjUwMzIxOWE0MDBhN2YwZTY4OTIxN2ExY2ZiZTAwZTM1ZjMwZTc",
+      "commit": {
+        "author": {
+          "name": "Claude",
+          "email": "noreply@anthropic.com",
+          "date": "2026-11-28T13:59:14Z"
+        },
+        "committer": {
+          "name": "Claude",
+          "email": "noreply@anthropic.com",
+          "date": "2026-11-28T13:59:14Z"
+        },
+        "message": "Set up the config entry directly in wiz tests\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01SLHDn5tsVNcA5pGcA98Cfj",
+        "tree": {
+          "sha": "9587d0572c64e0579a2930cbc9cb720403273470",
+          "url": "https://api.github.com/repos/home-assistant/core/git/trees/9587d0572c64e0579a2930cbc9cb720403273470"
+        },
+        "url": "https://api.github.com/repos/home-assistant/core/git/commits/456503219a400a7f0e689217a1cfbe00e35f30e7",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgrLzsfFISF4by8Q+FKz27YpkK1USsBB+m\namu1QkJnbDsAAAADZ2l0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAAQFji8VjP\n3QR74644AmKueIJ6EZM2OCk6mDYd7HpB87/pgT60tT/61ZIgyt3zBPMplbukZgHQv2woeGh1hUr3\nsgU=\n-----END SSH SIGNATURE-----",
+          "payload": "tree 9587d0572c64e0579a2930cbc9cb720403273470\nparent 6c9804d7750e7b35778a04e7d1273d199259a0b1\nauthor Claude <noreply@anthropic.com> 1795874354 +0000\ncommitter Claude <noreply@anthropic.com> 1795874354 +0000\n\nSet up the config entry directly in wiz tests\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01SLHDn5tsVNcA5pGcA98Cfj\n",
+          "verified_at": "2026-11-28T14:00:59Z"
+        }
+      },
+      "url": "https://api.github.com/repos/home-assistant/core/commits/456503219a400a7f0e689217a1cfbe00e35f30e7",
+      "html_url": "https://github.com/home-assistant/core/commit/456503219a400a7f0e689217a1cfbe00e35f30e7",
+      "comments_url": "https://api.github.com/repos/home-assistant/core/commits/456503219a400a7f0e689217a1cfbe00e35f30e7/comments",
+      "author": {
+        "login": "claude",
+        "id": 81847,
+        "node_id": "MDQ6VXNlcjgxODQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/81847?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/claude",
+        "html_url": "https://github.com/claude",
+        "followers_url": "https://api.github.com/users/claude/followers",
+        "following_url": "https://api.github.com/users/claude/following{/other_user}",
+        "gists_url": "https://api.github.com/users/claude/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/claude/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/claude/subscriptions",
+        "organizations_url": "https://api.github.com/users/claude/orgs",
+        "repos_url": "https://api.github.com/users/claude/repos",
+        "events_url": "https://api.github.com/users/claude/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/claude/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "claude",
+        "id": 81847,
+        "node_id": "MDQ6VXNlcjgxODQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/81847?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/claude",
+        "html_url": "https://github.com/claude",
+        "followers_url": "https://api.github.com/users/claude/followers",
+        "following_url": "https://api.github.com/users/claude/following{/other_user}",
+        "gists_url": "https://api.github.com/users/claude/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/claude/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/claude/subscriptions",
+        "organizations_url": "https://api.github.com/users/claude/orgs",
+        "repos_url": "https://api.github.com/users/claude/repos",
+        "events_url": "https://api.github.com/users/claude/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/claude/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "6c9804d7750e7b35778a04e7d1273d199259a0b1",
+          "url": "https://api.github.com/repos/home-assistant/core/commits/6c9804d7750e7b35778a04e7d1273d199259a0b1",
+          "html_url": "https://github.com/home-assistant/core/commit/6c9804d7750e7b35778a04e7d1273d199259a0b1"
+        }
+      ]
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195303
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:58.852832+00:00",
+    "payload": {
+      "sha": "cfc57d86ab3354191cbab4137f3087f8ca2bc9b3",
+      "node_id": "C_kwDOAMSrodoAKGNmYzU3ZDg2YWIzMzU0MTkxY2JhYjQxMzdmMzA4N2Y4Y2EyYmM5YjM",
+      "commit": {
+        "author": {
+          "name": "Claude",
+          "email": "noreply@anthropic.com",
+          "date": "2026-11-28T13:59:50Z"
+        },
+        "committer": {
+          "name": "Claude",
+          "email": "noreply@anthropic.com",
+          "date": "2026-11-28T13:59:50Z"
+        },
+        "message": "Set up the config entry directly in roborock tests\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01SLHDn5tsVNcA5pGcA98Cfj",
+        "tree": {
+          "sha": "cfd11d284197197e26f8e154ca00de3a234ca862",
+          "url": "https://api.github.com/repos/home-assistant/core/git/trees/cfd11d284197197e26f8e154ca00de3a234ca862"
+        },
+        "url": "https://api.github.com/repos/home-assistant/core/git/commits/cfc57d86ab3354191cbab4137f3087f8ca2bc9b3",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgrLzsfFISF4by8Q+FKz27YpkK1USsBB+m\namu1QkJnbDsAAAADZ2l0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAAQJzC4QMB\nq3NndjxK7T2R/1jzcZO4H0xt1eZAuOHv8rdhq68U+0s/U2qXPba4P/nTIhih4LKK1Y3CYOCTPXoK\nXw4=\n-----END SSH SIGNATURE-----",
+          "payload": "tree cfd11d284197197e26f8e154ca00de3a234ca862\nparent 6c9804d7750e7b35778a04e7d1273d199259a0b1\nauthor Claude <noreply@anthropic.com> 1795874390 +0000\ncommitter Claude <noreply@anthropic.com> 1795874390 +0000\n\nSet up the config entry directly in roborock tests\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01SLHDn5tsVNcA5pGcA98Cfj\n",
+          "verified_at": "2026-11-28T14:01:02Z"
+        }
+      },
+      "url": "https://api.github.com/repos/home-assistant/core/commits/cfc57d86ab3354191cbab4137f3087f8ca2bc9b3",
+      "html_url": "https://github.com/home-assistant/core/commit/cfc57d86ab3354191cbab4137f3087f8ca2bc9b3",
+      "comments_url": "https://api.github.com/repos/home-assistant/core/commits/cfc57d86ab3354191cbab4137f3087f8ca2bc9b3/comments",
+      "author": {
+        "login": "claude",
+        "id": 81847,
+        "node_id": "MDQ6VXNlcjgxODQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/81847?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/claude",
+        "html_url": "https://github.com/claude",
+        "followers_url": "https://api.github.com/users/claude/followers",
+        "following_url": "https://api.github.com/users/claude/following{/other_user}",
+        "gists_url": "https://api.github.com/users/claude/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/claude/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/claude/subscriptions",
+        "organizations_url": "https://api.github.com/users/claude/orgs",
+        "repos_url": "https://api.github.com/users/claude/repos",
+        "events_url": "https://api.github.com/users/claude/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/claude/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "claude",
+        "id": 81847,
+        "node_id": "MDQ6VXNlcjgxODQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/81847?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/claude",
+        "html_url": "https://github.com/claude",
+        "followers_url": "https://api.github.com/users/claude/followers",
+        "following_url": "https://api.github.com/users/claude/following{/other_user}",
+        "gists_url": "https://api.github.com/users/claude/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/claude/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/claude/subscriptions",
+        "organizations_url": "https://api.github.com/users/claude/orgs",
+        "repos_url": "https://api.github.com/users/claude/repos",
+        "events_url": "https://api.github.com/users/claude/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/claude/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "6c9804d7750e7b35778a04e7d1273d199259a0b1",
+          "url": "https://api.github.com/repos/home-assistant/core/commits/6c9804d7750e7b35778a04e7d1273d199259a0b1",
+          "html_url": "https://github.com/home-assistant/core/commit/6c9804d7750e7b35778a04e7d1273d199259a0b1"
+        }
+      ]
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195330
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:28:01.201350+00:00",
+    "payload": {
+      "sha": "17bee95f62519119ec4931425d376b7d50a6d7b0",
+      "node_id": "C_kwDOAMSrodoAKDE3YmVlOTVmNjI1MTkxMTllYzQ5MzE0MjVkMzc2YjdkNTBhNmQ3YjA",
+      "commit": {
+        "author": {
+          "name": "mib1185",
+          "email": "35783820+mib1185@users.noreply.github.com",
+          "date": "2026-11-28T11:05:30Z"
+        },
+        "committer": {
+          "name": "Claude",
+          "email": "noreply@anthropic.com",
+          "date": "2026-11-28T11:05:30Z"
+        },
+        "message": "Add measurement state class to LCN variable sensors\n\nLCN variable sensors with a physical unit (temperature, illuminance,\nspeed, voltage, current, CO2, humidity) had a device class and unit but\nno state class, so no long-term statistics were recorded for them.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+        "tree": {
+          "sha": "9ed20154a1ef79a8036b0abaa3d2f402aaf807b8",
+          "url": "https://api.github.com/repos/home-assistant/core/git/trees/9ed20154a1ef79a8036b0abaa3d2f402aaf807b8"
+        },
+        "url": "https://api.github.com/repos/home-assistant/core/git/commits/17bee95f62519119ec4931425d376b7d50a6d7b0",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgrLzsfFISF4by8Q+FKz27YpkK1USsBB+m\namu1QkJnbDsAAAADZ2l0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAAQB+4aBnr\nKtzDwYEo1R2uGBMXAtMsbjT15GMgUqOXhSmNKblHSgQYql8XZ9kY1t8xU+DUIpL9cHaCCXtbyNsh\nWgs=\n-----END SSH SIGNATURE-----",
+          "payload": "tree 9ed20154a1ef79a8036b0abaa3d2f402aaf807b8\nparent 68475ac0d1c833aa395b1b222ee50c9c04be554c\nauthor mib1185 <35783820+mib1185@users.noreply.github.com> 1795863930 +0000\ncommitter Claude <noreply@anthropic.com> 1795863930 +0000\n\nAdd measurement state class to LCN variable sensors\n\nLCN variable sensors with a physical unit (temperature, illuminance,\nspeed, voltage, current, CO2, humidity) had a device class and unit but\nno state class, so no long-term statistics were recorded for them.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n",
+          "verified_at": "2026-11-28T11:07:54Z"
+        }
+      },
+      "url": "https://api.github.com/repos/home-assistant/core/commits/17bee95f62519119ec4931425d376b7d50a6d7b0",
+      "html_url": "https://github.com/home-assistant/core/commit/17bee95f62519119ec4931425d376b7d50a6d7b0",
+      "comments_url": "https://api.github.com/repos/home-assistant/core/commits/17bee95f62519119ec4931425d376b7d50a6d7b0/comments",
+      "author": {
+        "login": "mib1185",
+        "id": 35783820,
+        "node_id": "MDQ6VXNlcjM1NzgzODIw",
+        "avatar_url": "https://avatars.githubusercontent.com/u/35783820?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/mib1185",
+        "html_url": "https://github.com/mib1185",
+        "followers_url": "https://api.github.com/users/mib1185/followers",
+        "following_url": "https://api.github.com/users/mib1185/following{/other_user}",
+        "gists_url": "https://api.github.com/users/mib1185/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/mib1185/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/mib1185/subscriptions",
+        "organizations_url": "https://api.github.com/users/mib1185/orgs",
+        "repos_url": "https://api.github.com/users/mib1185/repos",
+        "events_url": "https://api.github.com/users/mib1185/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/mib1185/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "claude",
+        "id": 81847,
+        "node_id": "MDQ6VXNlcjgxODQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/81847?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/claude",
+        "html_url": "https://github.com/claude",
+        "followers_url": "https://api.github.com/users/claude/followers",
+        "following_url": "https://api.github.com/users/claude/following{/other_user}",
+        "gists_url": "https://api.github.com/users/claude/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/claude/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/claude/subscriptions",
+        "organizations_url": "https://api.github.com/users/claude/orgs",
+        "repos_url": "https://api.github.com/users/claude/repos",
+        "events_url": "https://api.github.com/users/claude/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/claude/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "68475ac0d1c833aa395b1b222ee50c9c04be554c",
+          "url": "https://api.github.com/repos/home-assistant/core/commits/68475ac0d1c833aa395b1b222ee50c9c04be554c",
+          "html_url": "https://github.com/home-assistant/core/commit/68475ac0d1c833aa395b1b222ee50c9c04be554c"
+        }
+      ]
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195160
+  }
+]

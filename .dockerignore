@@ -1,0 +1,15 @@
+.venv
+.git
+.mypy_cache
+.pytest_cache
+.ruff_cache
+**/__pycache__
+**/*.egg-info
+docs
+data
+logs
+prompts
+*.md
+!AGENTS.md
+.env
+.env.*

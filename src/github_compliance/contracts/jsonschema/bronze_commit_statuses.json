@@ -1,0 +1,121 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "extracted_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "file_location": {
+      "type": "string",
+      "minLength": 1
+    },
+    "owner": {
+      "type": "string"
+    },
+    "repo": {
+      "type": "string"
+    },
+    "pr_number": {
+      "type": "integer"
+    },
+    "head_sha": {
+      "type": "string"
+    },
+    "payload": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "type": "string"
+        },
+        "total_count": {
+          "type": "integer"
+        },
+        "sha": {
+          "type": "string"
+        },
+        "statuses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "context": {
+                "type": "string"
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "error",
+                  "failure",
+                  "pending",
+                  "success"
+                ]
+              },
+              "description": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "target_url": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "created_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "updated_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "required": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "context",
+              "state"
+            ]
+          }
+        }
+      },
+      "required": [
+        "state",
+        "total_count",
+        "sha",
+        "statuses"
+      ]
+    }
+  },
+  "required": [
+    "run_id",
+    "extracted_at",
+    "file_location",
+    "owner",
+    "repo",
+    "pr_number",
+    "head_sha",
+    "payload"
+  ],
+  "description": "One NDJSON envelope line per combined-status response page."
+}

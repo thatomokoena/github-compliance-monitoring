@@ -1,0 +1,17 @@
+# Only parse Dag modules under */dags/. Ignore platform and pipeline libraries.
+shared/
+github_compliance/__init__.py
+github_compliance/api/
+github_compliance/audit/
+github_compliance/bronze/
+github_compliance/config/
+github_compliance/config.py
+github_compliance/contracts/
+github_compliance/domain/
+github_compliance/gold/
+github_compliance/orchestration.py
+github_compliance/silver/
+github_compliance/__pycache__/
+**/__pycache__/
+**/*.pyc
+**/*.egg-info/

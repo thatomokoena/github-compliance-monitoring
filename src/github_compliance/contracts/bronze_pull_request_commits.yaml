@@ -1,0 +1,64 @@
+apiVersion: v3.2.0
+kind: DataContract
+id: bronze_pull_request_commits
+name: Bronze pull_request_commits envelopes
+version: 0.1.0
+status: active
+description:
+  purpose: >
+    Bronze NDJSON envelopes for commits listed on a pull request.
+    Hand-authored from specs/08_SCHEMAS.md and docs/evidence/sample_pull/DISCREPANCIES.md.
+schema:
+  - name: bronze_pull_request_commits
+    logicalType: object
+    description: One NDJSON envelope line per PR commit.
+    properties:
+      - name: run_id
+        logicalType: string
+        required: true
+        logicalTypeOptions:
+          minLength: 1
+      - name: extracted_at
+        logicalType: timestamp
+        required: true
+      - name: file_location
+        logicalType: string
+        required: true
+        logicalTypeOptions:
+          minLength: 1
+      - name: owner
+        logicalType: string
+        required: true
+        primaryKey: true
+        primaryKeyPosition: 1
+      - name: repo
+        logicalType: string
+        required: true
+        primaryKey: true
+        primaryKeyPosition: 2
+      - name: pr_number
+        logicalType: integer
+        required: true
+        primaryKey: true
+        primaryKeyPosition: 3
+      - name: head_sha
+        logicalType: string
+        required: false
+      - name: payload
+        logicalType: object
+        required: true
+        properties:
+          - name: sha
+            logicalType: string
+            required: true
+            primaryKey: true
+            primaryKeyPosition: 4
+          - name: commit
+            logicalType: object
+            required: true
+          - name: author
+            logicalType: object
+            required: false
+          - name: committer
+            logicalType: object
+            required: false

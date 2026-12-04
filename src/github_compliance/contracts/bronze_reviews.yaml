@@ -1,0 +1,83 @@
+apiVersion: v3.2.0
+kind: DataContract
+id: bronze_reviews
+name: Bronze reviews envelopes
+version: 0.1.0
+status: active
+description:
+  purpose: >
+    Bronze NDJSON envelopes for GitHub pull request reviews.
+    Hand-authored from specs/08_SCHEMAS.md and docs/evidence/sample_pull/DISCREPANCIES.md.
+schema:
+  - name: bronze_reviews
+    logicalType: object
+    description: One NDJSON envelope line per review.
+    properties:
+      - name: run_id
+        logicalType: string
+        required: true
+        logicalTypeOptions:
+          minLength: 1
+      - name: extracted_at
+        logicalType: timestamp
+        required: true
+      - name: file_location
+        logicalType: string
+        required: true
+        logicalTypeOptions:
+          minLength: 1
+      - name: owner
+        logicalType: string
+        required: true
+        primaryKey: true
+        primaryKeyPosition: 1
+      - name: repo
+        logicalType: string
+        required: true
+        primaryKey: true
+        primaryKeyPosition: 2
+      - name: pr_number
+        logicalType: integer
+        required: true
+        primaryKey: true
+        primaryKeyPosition: 3
+      - name: head_sha
+        logicalType: string
+        required: false
+      - name: payload
+        logicalType: object
+        required: true
+        properties:
+          - name: id
+            logicalType: integer
+            required: true
+            primaryKey: true
+            primaryKeyPosition: 4
+          - name: state
+            logicalType: string
+            required: true
+            enum:
+              - value: APPROVED
+              - value: CHANGES_REQUESTED
+              - value: COMMENTED
+              - value: DISMISSED
+              - value: PENDING
+          - name: submitted_at
+            logicalType: timestamp
+            required: false
+          - name: commit_id
+            logicalType: string
+            required: false
+          - name: user
+            logicalType: object
+            required: false
+            properties:
+              - name: login
+                logicalType: string
+                required: false
+              - name: id
+                logicalType: integer
+                required: false
+          - name: is_copilot_code_review
+            logicalType: boolean
+            required: false

@@ -1,0 +1,179 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "extracted_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "file_location": {
+      "type": "string",
+      "minLength": 1
+    },
+    "owner": {
+      "type": "string",
+      "primaryKey": true
+    },
+    "repo": {
+      "type": "string",
+      "primaryKey": true
+    },
+    "pr_number": {
+      "type": "integer",
+      "primaryKey": true
+    },
+    "head_sha": {
+      "type": "string"
+    },
+    "payload": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "number": {
+          "type": "integer"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "closed"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "closed_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "merged_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "draft": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "user": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "login": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "id": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": []
+        },
+        "head": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "sha": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "ref": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "repo": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {},
+              "required": []
+            }
+          },
+          "required": []
+        },
+        "base": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "ref": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "sha": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "repo": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {},
+              "required": []
+            }
+          },
+          "required": []
+        }
+      },
+      "required": [
+        "id",
+        "number",
+        "state",
+        "title",
+        "created_at",
+        "updated_at"
+      ]
+    }
+  },
+  "required": [
+    "run_id",
+    "extracted_at",
+    "file_location",
+    "owner",
+    "repo",
+    "pr_number",
+    "head_sha",
+    "payload"
+  ],
+  "description": "One NDJSON envelope line per closed pull request."
+}

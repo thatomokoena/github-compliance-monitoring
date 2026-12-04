@@ -1,0 +1,1227 @@
+[
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:17.925378+00:00",
+    "payload": {
+      "id": 5601211213,
+      "node_id": "PRR_kwDOAMSroc8AAAABTduzTQ",
+      "user": {
+        "login": "copilot-pull-request-reviewer[bot]",
+        "id": 175728472,
+        "node_id": "BOT_kgDOCnlnWA",
+        "avatar_url": "https://avatars.githubusercontent.com/in/946600?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D",
+        "html_url": "https://github.com/apps/copilot-pull-request-reviewer",
+        "followers_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/followers",
+        "following_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/following{/other_user}",
+        "gists_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/subscriptions",
+        "organizations_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/orgs",
+        "repos_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/repos",
+        "events_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/received_events",
+        "type": "Bot",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "<!-- ccr-overview-v2 -->\n\n### 🔵 Needs a closer look\n\nThe pins match, but the upstream timeout fix and compatibility remain unverified.\n\n**No open issues** 🎉\n\n<details>\n<summary><strong>What changed in this PR</strong></summary>\n\nUpdates NINA’s `pynina` dependency to 1.0.4 to address the region-list timeout reported in #187718.\n\n**Changes:**\n- Bumps `pynina` from 1.0.3 to 1.0.4.\n- Keeps the integration manifest and generated requirements aligned.\n\n| File | Description |\r\n| ---- | ----------- |\r\n| requirements_all.txt | Updates the generated `pynina` pin. |\r\n| homeassistant/​components/​nina/​manifest.json | Updates NINA’s dependency requirement. |\n</details>\n\n<sub>Review effort: Balanced</sub>",
+      "state": "COMMENTED",
+      "html_url": "https://github.com/home-assistant/core/pull/187868#pullrequestreview-5601211213",
+      "pull_request_url": "https://api.github.com/repos/home-assistant/core/pulls/187868",
+      "author_association": "CONTRIBUTOR",
+      "is_copilot_code_review": true,
+      "copilot_code_review_effort": "balanced",
+      "_links": {
+        "html": {
+          "href": "https://github.com/home-assistant/core/pull/187868#pullrequestreview-5601211213"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/home-assistant/core/pulls/187868"
+        }
+      },
+      "submitted_at": "2026-10-21T14:19:44Z",
+      "commit_id": "6f0fd6e92788d0a5bdfc8e17d466d40c5436df66"
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 187868
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:17.925378+00:00",
+    "payload": {
+      "id": 5607139612,
+      "node_id": "PRR_kwDOAMSroc8AAAABTjYpHA",
+      "user": {
+        "login": "zigpy-review-bot",
+        "id": 286747149,
+        "node_id": "U_kgDOERdqDQ",
+        "avatar_url": "https://avatars.githubusercontent.com/u/286747149?u=7c2abdb0473e9f94c18b11c576cd28450405a6b9&v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/zigpy-review-bot",
+        "html_url": "https://github.com/zigpy-review-bot",
+        "followers_url": "https://api.github.com/users/zigpy-review-bot/followers",
+        "following_url": "https://api.github.com/users/zigpy-review-bot/following{/other_user}",
+        "gists_url": "https://api.github.com/users/zigpy-review-bot/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/zigpy-review-bot/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/zigpy-review-bot/subscriptions",
+        "organizations_url": "https://api.github.com/users/zigpy-review-bot/orgs",
+        "repos_url": "https://api.github.com/users/zigpy-review-bot/repos",
+        "events_url": "https://api.github.com/users/zigpy-review-bot/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/zigpy-review-bot/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "Had a look at this one, including the 1.0.3 to 1.0.4 library diff and the PyPI artifacts. The bump is correct and complete, and it fixes #187718 on the code path where that bug actually lives — nothing here blocks it, just two optional follow-ups at the end.\r\n\r\n### Verified at 6f0fd6e92788d0a5bdfc8e17d466d40c5436df66\r\n\r\n<details><summary>Verified (<b>CLICK TO EXPAND</b>)</summary>\r\n<p>\r\n\r\n- The diff touches exactly the two files it should; `python -m script.gen_requirements_all validate` and `python -m script.hassfest --integration-path homeassistant/components/nina` are both clean.\r\n- `pytest tests/components/nina` passes against pynina 1.0.4 locally (25 passed, 92 snapshots).\r\n- The library diff is only the new `timeout_sec` parameter on `APIClient`, the `60` passed for the region-code data request, the version bump and a test reformat. No API surface change, so the `autospec=True` mock of `Nina` in the tests stays valid.\r\n- The raised timeout lands where the failure is: `get_all_regional_codes()` is reached only from `async_step_user` and the options flow's `async_step_init`, neither of which wraps it in an outer `asyncio.timeout`, so the 60 s applies end to end. The coordinator's `asyncio.timeout(10)` only wraps `nina.update()`, which never fetches region codes, so it does not clip the fix. From here the endpoint currently answers in 0.8 s with 11029 regions, so the slowness is intermittent and the headroom is the right shape of fix.\r\n- pynina 1.0.4 on PyPI was published from GitLab CI via trusted publishing and carries PEP 740 attestations for both the sdist and the wheel. The Sigstore identity is `.gitlab-ci.yml@refs/tags/v1.0.4` at commit `f05b3a9093de0c97145f08eb166d2d8755603e25`, which is the v1.0.4 tag commit; the library sources in the sdist are sha256-identical to the files at that tag, and the wheel's package tree is byte-identical to the sdist's. Metadata is compatible with core: `Requires-Python >=3.13.2`, `aiohttp>=3.13.5` against the pinned aiohttp 3.14.5, MIT, no new transitive dependencies.\r\n\r\n</p>\r\n</details> \r\n\r\n### Optional follow-ups\r\n\r\n1. Only the second of the two region-code requests got the raise. `get_region_codes()` still fetches the version XML at the (now 10 s) default before the 60 s data request, so a worst-case flow step can block for roughly 70 s with nothing but a spinner. Caching the region list, as the issue suggests, would avoid that — library-side, nothing for this PR.\r\n2. The coordinator's `asyncio.timeout(10)` now ties the library's new default. With 1.0.3 the library's 9 s fired first, so a slow API surfaced as `ApiError` and became `UpdateFailed(err)` with a useful message; at 10 s against 10 s the outer timeout tends to win instead and the log shows the generic \"Timeout fetching nina data\". Harmless, since `DataUpdateCoordinator` handles `TimeoutError`, but dropping or widening that wrapper in a separate PR would keep the better message.\r\n\r\nTiny nit: the type-of-change section has both *Dependency upgrade* and *Bugfix* ticked where the template asks for one — the labels are right either way, so nothing to redo.\r\n",
+      "state": "COMMENTED",
+      "html_url": "https://github.com/home-assistant/core/pull/187868#pullrequestreview-5607139612",
+      "pull_request_url": "https://api.github.com/repos/home-assistant/core/pulls/187868",
+      "author_association": "CONTRIBUTOR",
+      "is_copilot_code_review": false,
+      "copilot_code_review_effort": null,
+      "_links": {
+        "html": {
+          "href": "https://github.com/home-assistant/core/pull/187868#pullrequestreview-5607139612"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/home-assistant/core/pulls/187868"
+        }
+      },
+      "submitted_at": "2026-10-21T22:45:02Z",
+      "commit_id": "6f0fd6e92788d0a5bdfc8e17d466d40c5436df66"
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 187868
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:17.925378+00:00",
+    "payload": {
+      "id": 5607176228,
+      "node_id": "PRR_kwDOAMSroc8AAAABTja4JA",
+      "user": {
+        "login": "TheJulianJES",
+        "id": 6409465,
+        "node_id": "MDQ6VXNlcjY0MDk0NjU=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/6409465?u=99e98624ef421c60814b7b6dd50d5884dfd0141f&v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/TheJulianJES",
+        "html_url": "https://github.com/TheJulianJES",
+        "followers_url": "https://api.github.com/users/TheJulianJES/followers",
+        "following_url": "https://api.github.com/users/TheJulianJES/following{/other_user}",
+        "gists_url": "https://api.github.com/users/TheJulianJES/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/TheJulianJES/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/TheJulianJES/subscriptions",
+        "organizations_url": "https://api.github.com/users/TheJulianJES/orgs",
+        "repos_url": "https://api.github.com/users/TheJulianJES/repos",
+        "events_url": "https://api.github.com/users/TheJulianJES/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/TheJulianJES/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "Optional follow-up above might be worth looking into for a future lib release and PR.",
+      "state": "APPROVED",
+      "html_url": "https://github.com/home-assistant/core/pull/187868#pullrequestreview-5607176228",
+      "pull_request_url": "https://api.github.com/repos/home-assistant/core/pulls/187868",
+      "author_association": "MEMBER",
+      "is_copilot_code_review": false,
+      "copilot_code_review_effort": null,
+      "_links": {
+        "html": {
+          "href": "https://github.com/home-assistant/core/pull/187868#pullrequestreview-5607176228"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/home-assistant/core/pulls/187868"
+        }
+      },
+      "submitted_at": "2026-10-21T22:49:55Z",
+      "commit_id": "6f0fd6e92788d0a5bdfc8e17d466d40c5436df66"
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 187868
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:20.595127+00:00",
+    "payload": {
+      "id": 6104279467,
+      "node_id": "PRR_kwDOAMSroc8AAAABa9fpqw",
+      "user": {
+        "login": "copilot-pull-request-reviewer[bot]",
+        "id": 175728472,
+        "node_id": "BOT_kgDOCnlnWA",
+        "avatar_url": "https://avatars.githubusercontent.com/in/946600?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D",
+        "html_url": "https://github.com/apps/copilot-pull-request-reviewer",
+        "followers_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/followers",
+        "following_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/following{/other_user}",
+        "gists_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/subscriptions",
+        "organizations_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/orgs",
+        "repos_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/repos",
+        "events_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/received_events",
+        "type": "Bot",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "<!-- ccr-overview-v2 -->\n\n### 🔵 Needs a closer look\n\nThe broad 3.26.0→3.60.0 SDK jump affects six integrations and direct/private imports, so human runtime validation is still needed beyond the updated exception fixtures.\n\n**No open issues** 🎉\n\n<details>\n<summary><strong>What changed in this PR</strong></summary>\n\nUpgrades Home Assistant's shared OpenAI Python SDK from 3.26.0 to 3.60.0 across dependent integrations and updates compatibility fixtures for the SDK's stricter exception handling.\n\n**Changes:**\n- Updates OpenAI dependency pins in manifests, constraints, and generated requirements.\n- Updates exception test fixtures with valid HTTPX request and response metadata.\n- Removes an obsolete type-checking workaround for image-generation complexity.\n\n| File | Description |\r\n| ---- | ----------- |\r\n| tests/​components/​openai_conversation/​test_tts.py | Updates rate-limit exception fixtures for the new OpenAI SDK requirements. |\r\n| tests/​components/​openai_conversation/​test_stt.py | Updates speech-to-text rate-limit exception fixtures. |\r\n| tests/​components/​openai_conversation/​test_conversation.py | Updates conversation API exception fixtures and related fixture usage. |\r\n| tests/​components/​openai_conversation/​test_config_flow.py | Updates config-flow exception fixtures with valid request and message data. |\r\n| tests/​components/​llama_cpp/​test_init.py | Updates connection-error test fixtures with valid request metadata. |\r\n| tests/​components/​llama_cpp/​test_config_flow.py | Updates config-flow connection-error fixtures. |\r\n| tests/​components/​litellm/​test_stt.py | Updates the speech-to-text connection-error fixture. |\r\n| tests/​components/​litellm/​test_init.py | Updates initialization failure exception fixtures. |\r\n| requirements_all.txt | Regenerates the global OpenAI dependency requirement. |\r\n| homeassistant/​package_constraints.txt | Updates the pinned OpenAI package constraint to version 3.60.0. |\r\n| homeassistant/​components/​ovhcloud_ai_endpoints/​manifest.json | Bumps the integration's OpenAI dependency requirement. |\r\n| homeassistant/​components/​openai_conversation/​manifest.json | Bumps the integration's OpenAI dependency requirement. |\r\n| homeassistant/​components/​openai_conversation/​entity.py | Uses the SDK-supported image-generation complexity field without a type suppression. |\r\n| homeassistant/​components/​open_router/​manifest.json | Bumps the integration's OpenAI dependency requirement. |\r\n| homeassistant/​components/​llama_cpp/​manifest.json | Bumps the integration's OpenAI dependency requirement. |\r\n| homeassistant/​components/​litellm/​manifest.json | Bumps the integration's OpenAI dependency requirement. |\r\n| homeassistant/​components/​cloud/​manifest.json | Bumps the cloud integration's OpenAI dependency requirement. |\n</details>\n\n<sub>Review effort: Lite (adaptive)</sub>",
+      "state": "COMMENTED",
+      "html_url": "https://github.com/home-assistant/core/pull/195374#pullrequestreview-6104279467",
+      "pull_request_url": "https://api.github.com/repos/home-assistant/core/pulls/195374",
+      "author_association": "CONTRIBUTOR",
+      "is_copilot_code_review": true,
+      "copilot_code_review_effort": "lite",
+      "_links": {
+        "html": {
+          "href": "https://github.com/home-assistant/core/pull/195374#pullrequestreview-6104279467"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/home-assistant/core/pulls/195374"
+        }
+      },
+      "submitted_at": "2026-11-29T18:50:06Z",
+      "commit_id": "282ed7f4265d12b01783ee991bb7c4bfdea8c40b"
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195374
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:20.595127+00:00",
+    "payload": {
+      "id": 6104597230,
+      "node_id": "PRR_kwDOAMSroc8AAAABa9zC7g",
+      "user": {
+        "login": "joostlek",
+        "id": 7083755,
+        "node_id": "MDQ6VXNlcjcwODM3NTU=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/7083755?u=d13b9f1c78ab67e828892f107bfb129831127f0e&v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/joostlek",
+        "html_url": "https://github.com/joostlek",
+        "followers_url": "https://api.github.com/users/joostlek/followers",
+        "following_url": "https://api.github.com/users/joostlek/following{/other_user}",
+        "gists_url": "https://api.github.com/users/joostlek/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/joostlek/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/joostlek/subscriptions",
+        "organizations_url": "https://api.github.com/users/joostlek/orgs",
+        "repos_url": "https://api.github.com/users/joostlek/repos",
+        "events_url": "https://api.github.com/users/joostlek/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/joostlek/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "",
+      "state": "APPROVED",
+      "html_url": "https://github.com/home-assistant/core/pull/195374#pullrequestreview-6104597230",
+      "pull_request_url": "https://api.github.com/repos/home-assistant/core/pulls/195374",
+      "author_association": "MEMBER",
+      "is_copilot_code_review": false,
+      "copilot_code_review_effort": null,
+      "_links": {
+        "html": {
+          "href": "https://github.com/home-assistant/core/pull/195374#pullrequestreview-6104597230"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/home-assistant/core/pulls/195374"
+        }
+      },
+      "submitted_at": "2026-11-29T20:13:45Z",
+      "commit_id": "282ed7f4265d12b01783ee991bb7c4bfdea8c40b"
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195374
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:23.156943+00:00",
+    "payload": {
+      "id": 6104160105,
+      "node_id": "PRR_kwDOAMSroc8AAAABa9YXaQ",
+      "user": {
+        "login": "copilot-pull-request-reviewer[bot]",
+        "id": 175728472,
+        "node_id": "BOT_kgDOCnlnWA",
+        "avatar_url": "https://avatars.githubusercontent.com/in/946600?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D",
+        "html_url": "https://github.com/apps/copilot-pull-request-reviewer",
+        "followers_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/followers",
+        "following_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/following{/other_user}",
+        "gists_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/subscriptions",
+        "organizations_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/orgs",
+        "repos_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/repos",
+        "events_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/received_events",
+        "type": "Bot",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "<!-- ccr-overview-v2 -->\n\n### 🟢 Approval recommended\n\nThe tests now initialize Local Calendar through its config entry as required, with fixture updates supporting intentional setup failures and resolving the related lint warning.\n\n**No open issues** 🎉\n\n<details>\n<summary><strong>What changed in this PR</strong></summary>\n\nThis PR updates Local Calendar tests to initialize the integration directly through its config entry, matching the integration’s config-entry-only setup model and resolving the related pylint warning.\n\n**Changes:**\n- Replaced `async_setup_component` calls with `hass.config_entries.async_setup(...)`.\n- Updated the shared setup fixture to support tests that intentionally verify setup failures.\n- Removed now-unused imports.\n\n| File | Description |\r\n| ---- | ----------- |\r\n| tests/​components/​local_calendar/​test_calendar.py | Uses direct config-entry setup in the affected calendar behavior tests. |\r\n| tests/​components/​local_calendar/​conftest.py | Updates the shared integration fixture to initialize config entries without asserting setup success. |\n</details>\n\n<sub>Review effort: Lite (adaptive)</sub>",
+      "state": "COMMENTED",
+      "html_url": "https://github.com/home-assistant/core/pull/195365#pullrequestreview-6104160105",
+      "pull_request_url": "https://api.github.com/repos/home-assistant/core/pulls/195365",
+      "author_association": "CONTRIBUTOR",
+      "is_copilot_code_review": true,
+      "copilot_code_review_effort": "lite",
+      "_links": {
+        "html": {
+          "href": "https://github.com/home-assistant/core/pull/195365#pullrequestreview-6104160105"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/home-assistant/core/pulls/195365"
+        }
+      },
+      "submitted_at": "2026-11-29T18:18:55Z",
+      "commit_id": "4d1ddcf2cb08cd2cee797130d5e19c54a4e2d223"
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195365
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:23.156943+00:00",
+    "payload": {
+      "id": 6104662704,
+      "node_id": "PRR_kwDOAMSroc8AAAABa93CsA",
+      "user": {
+        "login": "allenporter",
+        "id": 6026418,
+        "node_id": "MDQ6VXNlcjYwMjY0MTg=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/6026418?u=4f8b1227f6e118157d844238d840a947d0f43899&v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/allenporter",
+        "html_url": "https://github.com/allenporter",
+        "followers_url": "https://api.github.com/users/allenporter/followers",
+        "following_url": "https://api.github.com/users/allenporter/following{/other_user}",
+        "gists_url": "https://api.github.com/users/allenporter/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/allenporter/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/allenporter/subscriptions",
+        "organizations_url": "https://api.github.com/users/allenporter/orgs",
+        "repos_url": "https://api.github.com/users/allenporter/repos",
+        "events_url": "https://api.github.com/users/allenporter/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/allenporter/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "",
+      "state": "APPROVED",
+      "html_url": "https://github.com/home-assistant/core/pull/195365#pullrequestreview-6104662704",
+      "pull_request_url": "https://api.github.com/repos/home-assistant/core/pulls/195365",
+      "author_association": "CONTRIBUTOR",
+      "is_copilot_code_review": false,
+      "copilot_code_review_effort": null,
+      "_links": {
+        "html": {
+          "href": "https://github.com/home-assistant/core/pull/195365#pullrequestreview-6104662704"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/home-assistant/core/pulls/195365"
+        }
+      },
+      "submitted_at": "2026-11-29T20:31:42Z",
+      "commit_id": "4d1ddcf2cb08cd2cee797130d5e19c54a4e2d223"
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195365
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:25.416892+00:00",
+    "payload": {
+      "id": 6104298794,
+      "node_id": "PRR_kwDOAMSroc8AAAABa9g1Kg",
+      "user": {
+        "login": "copilot-pull-request-reviewer[bot]",
+        "id": 175728472,
+        "node_id": "BOT_kgDOCnlnWA",
+        "avatar_url": "https://avatars.githubusercontent.com/in/946600?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D",
+        "html_url": "https://github.com/apps/copilot-pull-request-reviewer",
+        "followers_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/followers",
+        "following_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/following{/other_user}",
+        "gists_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/subscriptions",
+        "organizations_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/orgs",
+        "repos_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/repos",
+        "events_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/received_events",
+        "type": "Bot",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "<!-- ccr-overview-v2 -->\n\n### 🟡 Changes recommended\n\nThe IP connection can cause bridged accessories to match the bridge itself and abort setup, while using the pairing ID as a MAC publishes an incorrect address and prevents cross-integration matching.\n\n<details open>\n<summary><strong>2 open issues</strong></summary>\n\n- <picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://github.githubassets.com/static/images/icons/copilot-code-review/high-v2-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://github.githubassets.com/static/images/icons/copilot-code-review/high-v2-light.svg\"><img src=\"https://github.githubassets.com/static/images/icons/copilot-code-review/high-v2-light.png\" alt=\"High severity\" width=\"62\" height=\"18\" align=\"texttop\"></picture> [Assign the IP connection only to the root accessory](https://github.com/home-assistant/core/pull/195375#discussion_r4732704592) · New\n- <picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-light.svg\"><img src=\"https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-light.png\" alt=\"Medium severity\" width=\"62\" height=\"18\" align=\"texttop\"></picture> [Use the verified network MAC instead of the pairing ID](https://github.com/home-assistant/core/pull/195375#discussion_r4732704607) · New\n</details>\n\n<details>\n<summary><strong>What changed in this PR</strong></summary>\n\nThis PR aims to let HomeKit devices match devices from network integrations such as UniFi by adding a network MAC connection to their device information.\n\n**Changes:**\n- Registers the formatted HomeKit pairing ID as a network MAC for discovered IP accessories.\n- Adds a Hue bridge test asserting that the connection appears in the device registry.\n\n| File | Description |\r\n| ---- | ----------- |\r\n| `tests/​components/​homekit_controller/​test_connection.py` | Adds a device-registry assertion for the new MAC connection. |\r\n| `homeassistant/​components/​homekit_controller/​connection.py` | Adds network connection information for IP accessories alongside existing Bluetooth handling. |\n</details>\n\n<sub>Review effort: Balanced (adaptive)</sub>",
+      "state": "COMMENTED",
+      "html_url": "https://github.com/home-assistant/core/pull/195375#pullrequestreview-6104298794",
+      "pull_request_url": "https://api.github.com/repos/home-assistant/core/pulls/195375",
+      "author_association": "CONTRIBUTOR",
+      "is_copilot_code_review": true,
+      "copilot_code_review_effort": "balanced",
+      "_links": {
+        "html": {
+          "href": "https://github.com/home-assistant/core/pull/195375#pullrequestreview-6104298794"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/home-assistant/core/pulls/195375"
+        }
+      },
+      "submitted_at": "2026-11-29T18:55:25Z",
+      "commit_id": "8d8ecac3ff195913f9878f0848c5f284543a93e6"
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195375
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:25.416892+00:00",
+    "payload": {
+      "id": 6104321451,
+      "node_id": "PRR_kwDOAMSroc8AAAABa9iNqw",
+      "user": {
+        "login": "copilot-pull-request-reviewer[bot]",
+        "id": 175728472,
+        "node_id": "BOT_kgDOCnlnWA",
+        "avatar_url": "https://avatars.githubusercontent.com/in/946600?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D",
+        "html_url": "https://github.com/apps/copilot-pull-request-reviewer",
+        "followers_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/followers",
+        "following_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/following{/other_user}",
+        "gists_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/subscriptions",
+        "organizations_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/orgs",
+        "repos_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/repos",
+        "events_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/received_events",
+        "type": "Bot",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "<!-- ccr-overview-v2 -->\n\n### 🟡 Changes recommended\n\nAssigning the bridge’s connection to every accessory can cause self-referencing device entries and prevent setup, while using a HomeKit pairing ID as a MAC address produces unreliable network matching.\n\n<details open>\n<summary><strong>3 open issues</strong></summary>\n\n- <picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://github.githubassets.com/static/images/icons/copilot-code-review/high-v2-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://github.githubassets.com/static/images/icons/copilot-code-review/high-v2-light.svg\"><img src=\"https://github.githubassets.com/static/images/icons/copilot-code-review/high-v2-light.png\" alt=\"High severity\" width=\"62\" height=\"18\" align=\"texttop\"></picture> [Limit the network connection to the primary accessory](https://github.com/home-assistant/core/pull/195375#discussion_r4732725921) · New\n- <picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://github.githubassets.com/static/images/icons/copilot-code-review/high-v2-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://github.githubassets.com/static/images/icons/copilot-code-review/high-v2-light.svg\"><img src=\"https://github.githubassets.com/static/images/icons/copilot-code-review/high-v2-light.png\" alt=\"High severity\" width=\"62\" height=\"18\" align=\"texttop\"></picture> [Assign the IP connection only to the root accessory](https://github.com/home-assistant/core/pull/195375#discussion_r4732704592)\n- <picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-light.svg\"><img src=\"https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-light.png\" alt=\"Medium severity\" width=\"62\" height=\"18\" align=\"texttop\"></picture> [Use the verified network MAC instead of the pairing ID](https://github.com/home-assistant/core/pull/195375#discussion_r4732704607)\n</details>\n\n<sub>Review effort: Balanced (adaptive)</sub>",
+      "state": "COMMENTED",
+      "html_url": "https://github.com/home-assistant/core/pull/195375#pullrequestreview-6104321451",
+      "pull_request_url": "https://api.github.com/repos/home-assistant/core/pulls/195375",
+      "author_association": "CONTRIBUTOR",
+      "is_copilot_code_review": true,
+      "copilot_code_review_effort": "balanced",
+      "_links": {
+        "html": {
+          "href": "https://github.com/home-assistant/core/pull/195375#pullrequestreview-6104321451"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/home-assistant/core/pulls/195375"
+        }
+      },
+      "submitted_at": "2026-11-29T19:01:32Z",
+      "commit_id": "3379fcf6e4d8978190a76fcc7d8ed655138b180d"
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195375
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:25.416892+00:00",
+    "payload": {
+      "id": 6104389530,
+      "node_id": "PRR_kwDOAMSroc8AAAABa9mXmg",
+      "user": {
+        "login": "danielhelmstedt",
+        "id": 38815163,
+        "node_id": "MDQ6VXNlcjM4ODE1MTYz",
+        "avatar_url": "https://avatars.githubusercontent.com/u/38815163?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/danielhelmstedt",
+        "html_url": "https://github.com/danielhelmstedt",
+        "followers_url": "https://api.github.com/users/danielhelmstedt/followers",
+        "following_url": "https://api.github.com/users/danielhelmstedt/following{/other_user}",
+        "gists_url": "https://api.github.com/users/danielhelmstedt/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/danielhelmstedt/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/danielhelmstedt/subscriptions",
+        "organizations_url": "https://api.github.com/users/danielhelmstedt/orgs",
+        "repos_url": "https://api.github.com/users/danielhelmstedt/repos",
+        "events_url": "https://api.github.com/users/danielhelmstedt/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/danielhelmstedt/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "",
+      "state": "COMMENTED",
+      "html_url": "https://github.com/home-assistant/core/pull/195375#pullrequestreview-6104389530",
+      "pull_request_url": "https://api.github.com/repos/home-assistant/core/pulls/195375",
+      "author_association": "NONE",
+      "is_copilot_code_review": false,
+      "copilot_code_review_effort": null,
+      "_links": {
+        "html": {
+          "href": "https://github.com/home-assistant/core/pull/195375#pullrequestreview-6104389530"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/home-assistant/core/pulls/195375"
+        }
+      },
+      "submitted_at": "2026-11-29T19:19:50Z",
+      "commit_id": "fce402ad175b46f62a1d8185be2aa9bb70e50aba"
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195375
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:25.416892+00:00",
+    "payload": {
+      "id": 6104390246,
+      "node_id": "PRR_kwDOAMSroc8AAAABa9maZg",
+      "user": {
+        "login": "copilot-pull-request-reviewer[bot]",
+        "id": 175728472,
+        "node_id": "BOT_kgDOCnlnWA",
+        "avatar_url": "https://avatars.githubusercontent.com/in/946600?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D",
+        "html_url": "https://github.com/apps/copilot-pull-request-reviewer",
+        "followers_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/followers",
+        "following_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/following{/other_user}",
+        "gists_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/subscriptions",
+        "organizations_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/orgs",
+        "repos_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/repos",
+        "events_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/received_events",
+        "type": "Bot",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "<!-- ccr-overview-v2 -->\n\n### 🔵 Needs a closer look\n\nAn active moderate finding remains because the IP MAC connection is incorrectly gated on active discovery, preventing connections from stored pairings when the accessory is offline or mDNS discovery is absent.\n\n<details open>\n<summary><strong>1 open issue</strong></summary>\n\n- <picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-light.svg\"><img src=\"https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-light.png\" alt=\"Medium severity\" width=\"62\" height=\"18\" align=\"texttop\"></picture> [Use the verified network MAC instead of the pairing ID](https://github.com/home-assistant/core/pull/195375#discussion_r4732704607)\n</details>\n\n<details>\n<summary><strong>1 previously missed issue</strong></summary>\n\nIn code that hasn't changed since last review\n\n<details>\n<summary><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-light.svg\"><img src=\"https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-light.png\" alt=\"Medium severity\" width=\"62\" height=\"18\" align=\"texttop\"></picture> Allow IP MAC connections without active discovery</summary>\n\n`homeassistant/​components/​homekit_controller/​connection.py:441`\n\nDo not gate the IP MAC connection on an active discovery. The pairing can be loaded from stored data while the accessory is offline or its mDNS discovery is absent, so this condition skips the connection even though `self.unique_id` is already the value used to derive it; check only `aid == 1` and `Transport.IP` here.\n</details>\n</details>\n\n<details>\n<summary><strong>2 resolved since last review</strong></summary>\n\n- <picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://github.githubassets.com/static/images/icons/copilot-code-review/high-v2-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://github.githubassets.com/static/images/icons/copilot-code-review/high-v2-light.svg\"><img src=\"https://github.githubassets.com/static/images/icons/copilot-code-review/high-v2-light.png\" alt=\"High severity\" width=\"62\" height=\"18\" align=\"texttop\"></picture> [Limit the network connection to the primary accessory](https://github.com/home-assistant/core/pull/195375#discussion_r4732725921)\n- <picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://github.githubassets.com/static/images/icons/copilot-code-review/high-v2-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://github.githubassets.com/static/images/icons/copilot-code-review/high-v2-light.svg\"><img src=\"https://github.githubassets.com/static/images/icons/copilot-code-review/high-v2-light.png\" alt=\"High severity\" width=\"62\" height=\"18\" align=\"texttop\"></picture> [Assign the IP connection only to the root accessory](https://github.com/home-assistant/core/pull/195375#discussion_r4732704592)\n</details>\n\n<sub>Review effort: Lite (adaptive)</sub>",
+      "state": "COMMENTED",
+      "html_url": "https://github.com/home-assistant/core/pull/195375#pullrequestreview-6104390246",
+      "pull_request_url": "https://api.github.com/repos/home-assistant/core/pulls/195375",
+      "author_association": "CONTRIBUTOR",
+      "is_copilot_code_review": true,
+      "copilot_code_review_effort": "lite",
+      "_links": {
+        "html": {
+          "href": "https://github.com/home-assistant/core/pull/195375#pullrequestreview-6104390246"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/home-assistant/core/pulls/195375"
+        }
+      },
+      "submitted_at": "2026-11-29T19:20:02Z",
+      "commit_id": "fce402ad175b46f62a1d8185be2aa9bb70e50aba"
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195375
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:27.624542+00:00",
+    "payload": {
+      "id": 6102113022,
+      "node_id": "PRR_kwDOAMSroc8AAAABa7ba_g",
+      "user": {
+        "login": "copilot-pull-request-reviewer[bot]",
+        "id": 175728472,
+        "node_id": "BOT_kgDOCnlnWA",
+        "avatar_url": "https://avatars.githubusercontent.com/in/946600?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D",
+        "html_url": "https://github.com/apps/copilot-pull-request-reviewer",
+        "followers_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/followers",
+        "following_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/following{/other_user}",
+        "gists_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/subscriptions",
+        "organizations_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/orgs",
+        "repos_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/repos",
+        "events_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/received_events",
+        "type": "Bot",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "<!-- ccr-overview-v2 -->\n\n### 🟢 Approval recommended\n\nNo active review issues are reported, and the dependency updates are limited to the manifest and generated requirements entry.\n\n**No open issues** 🎉\n\n<details>\n<summary><strong>What changed in this PR</strong></summary>\n\nUpdates the BLUETTI Modbus integration dependency from 0.76.0 to 0.79.0, enabling upcoming expansion-pack support without changing current Home Assistant integration behavior.\n\n**Changes:**\n- Updates the integration manifest dependency pin.\n- Regenerates the corresponding `requirements_all.txt` entry.\n- No application code or tests were changed.\n\n| File | Description |\r\n| ---- | ----------- |\r\n| requirements_all.txt | Updates the generated dependency requirement to `bluetti-modbus==0.79.0`. |\r\n| homeassistant/​components/​bluetti_modbus/​manifest.json | Updates the integration runtime dependency requirement to version 0.79.0. |\n</details>\n\n<sub>Review effort: Lite (adaptive)</sub>",
+      "state": "COMMENTED",
+      "html_url": "https://github.com/home-assistant/core/pull/195253#pullrequestreview-6102113022",
+      "pull_request_url": "https://api.github.com/repos/home-assistant/core/pulls/195253",
+      "author_association": "CONTRIBUTOR",
+      "is_copilot_code_review": true,
+      "copilot_code_review_effort": "lite",
+      "_links": {
+        "html": {
+          "href": "https://github.com/home-assistant/core/pull/195253#pullrequestreview-6102113022"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/home-assistant/core/pulls/195253"
+        }
+      },
+      "submitted_at": "2026-11-29T08:38:04Z",
+      "commit_id": "cbd5dd5a0008234e1da1d17778a40092ca9d48ec"
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195253
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:27.624542+00:00",
+    "payload": {
+      "id": 6104130859,
+      "node_id": "PRR_kwDOAMSroc8AAAABa9WlKw",
+      "user": {
+        "login": "frenck",
+        "id": 195327,
+        "node_id": "MDQ6VXNlcjE5NTMyNw==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/195327?u=c0f88e376380f7a811559aa54d5096a66f6d3488&v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/frenck",
+        "html_url": "https://github.com/frenck",
+        "followers_url": "https://api.github.com/users/frenck/followers",
+        "following_url": "https://api.github.com/users/frenck/following{/other_user}",
+        "gists_url": "https://api.github.com/users/frenck/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/frenck/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/frenck/subscriptions",
+        "organizations_url": "https://api.github.com/users/frenck/orgs",
+        "repos_url": "https://api.github.com/users/frenck/repos",
+        "events_url": "https://api.github.com/users/frenck/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/frenck/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "",
+      "state": "APPROVED",
+      "html_url": "https://github.com/home-assistant/core/pull/195253#pullrequestreview-6104130859",
+      "pull_request_url": "https://api.github.com/repos/home-assistant/core/pulls/195253",
+      "author_association": "MEMBER",
+      "is_copilot_code_review": false,
+      "copilot_code_review_effort": null,
+      "_links": {
+        "html": {
+          "href": "https://github.com/home-assistant/core/pull/195253#pullrequestreview-6104130859"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/home-assistant/core/pulls/195253"
+        }
+      },
+      "submitted_at": "2026-11-29T18:10:46Z",
+      "commit_id": "cbd5dd5a0008234e1da1d17778a40092ca9d48ec"
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195253
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:30.274598+00:00",
+    "payload": {
+      "id": 6090007069,
+      "node_id": "PRR_kwDOAMSroc8AAAABav4iHQ",
+      "user": {
+        "login": "copilot-pull-request-reviewer[bot]",
+        "id": 175728472,
+        "node_id": "BOT_kgDOCnlnWA",
+        "avatar_url": "https://avatars.githubusercontent.com/in/946600?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D",
+        "html_url": "https://github.com/apps/copilot-pull-request-reviewer",
+        "followers_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/followers",
+        "following_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/following{/other_user}",
+        "gists_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/subscriptions",
+        "organizations_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/orgs",
+        "repos_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/repos",
+        "events_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/received_events",
+        "type": "Bot",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "<!-- ccr-overview-v2 -->\n\n### 🟢 Approval recommended\n\nNo active review issues remain, and the changes consistently use each domain’s typed reload service while preserving existing behavior.\n\n**No open issues** 🎉\n\n<details>\n<summary><strong>What changed in this PR</strong></summary>\n\nThis PR updates the config integration to use each domain’s typed reload service enum instead of the generic `SERVICE_RELOAD` constant, while preserving existing behavior.\n\n**Changes:**\n- Uses `ScriptService.RELOAD`, `SceneService.RELOAD`, and `AutomationService.RELOAD` for configuration reloads.\n- Exports `ScriptService` from the script integration package.\n- Removes the now-unused generic reload constant imports.\n\n| File | Description |\r\n| ---- | ----------- |\r\n| homeassistant/​components/​script/​__init__.py | Exports `ScriptService` from the script integration. |\r\n| homeassistant/​components/​config/​script.py | Uses `ScriptService.RELOAD` when reloading edited scripts. |\r\n| homeassistant/​components/​config/​scene.py | Uses `SceneService.RELOAD` when reloading edited scenes. |\r\n| homeassistant/​components/​config/​automation.py | Uses `AutomationService.RELOAD` when reloading edited automations. |\n</details>\n\n<sub>Review effort: Lite (adaptive)</sub>",
+      "state": "COMMENTED",
+      "html_url": "https://github.com/home-assistant/core/pull/195034#pullrequestreview-6090007069",
+      "pull_request_url": "https://api.github.com/repos/home-assistant/core/pulls/195034",
+      "author_association": "CONTRIBUTOR",
+      "is_copilot_code_review": true,
+      "copilot_code_review_effort": "lite",
+      "_links": {
+        "html": {
+          "href": "https://github.com/home-assistant/core/pull/195034#pullrequestreview-6090007069"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/home-assistant/core/pulls/195034"
+        }
+      },
+      "submitted_at": "2026-11-27T14:58:27Z",
+      "commit_id": "4ff5734e2d577a5da47f55b339f251f2b7cbf99c"
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195034
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:30.274598+00:00",
+    "payload": {
+      "id": 6104133667,
+      "node_id": "PRR_kwDOAMSroc8AAAABa9WwIw",
+      "user": {
+        "login": "frenck",
+        "id": 195327,
+        "node_id": "MDQ6VXNlcjE5NTMyNw==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/195327?u=c0f88e376380f7a811559aa54d5096a66f6d3488&v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/frenck",
+        "html_url": "https://github.com/frenck",
+        "followers_url": "https://api.github.com/users/frenck/followers",
+        "following_url": "https://api.github.com/users/frenck/following{/other_user}",
+        "gists_url": "https://api.github.com/users/frenck/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/frenck/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/frenck/subscriptions",
+        "organizations_url": "https://api.github.com/users/frenck/orgs",
+        "repos_url": "https://api.github.com/users/frenck/repos",
+        "events_url": "https://api.github.com/users/frenck/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/frenck/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "",
+      "state": "APPROVED",
+      "html_url": "https://github.com/home-assistant/core/pull/195034#pullrequestreview-6104133667",
+      "pull_request_url": "https://api.github.com/repos/home-assistant/core/pulls/195034",
+      "author_association": "MEMBER",
+      "is_copilot_code_review": false,
+      "copilot_code_review_effort": null,
+      "_links": {
+        "html": {
+          "href": "https://github.com/home-assistant/core/pull/195034#pullrequestreview-6104133667"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/home-assistant/core/pulls/195034"
+        }
+      },
+      "submitted_at": "2026-11-29T18:11:33Z",
+      "commit_id": "4ff5734e2d577a5da47f55b339f251f2b7cbf99c"
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195034
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:32.690235+00:00",
+    "payload": {
+      "id": 6090008092,
+      "node_id": "PRR_kwDOAMSroc8AAAABav4mHA",
+      "user": {
+        "login": "copilot-pull-request-reviewer[bot]",
+        "id": 175728472,
+        "node_id": "BOT_kgDOCnlnWA",
+        "avatar_url": "https://avatars.githubusercontent.com/in/946600?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D",
+        "html_url": "https://github.com/apps/copilot-pull-request-reviewer",
+        "followers_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/followers",
+        "following_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/following{/other_user}",
+        "gists_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/subscriptions",
+        "organizations_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/orgs",
+        "repos_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/repos",
+        "events_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/received_events",
+        "type": "Bot",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "<!-- ccr-overview-v2 -->\n\n### 🟢 Approval recommended\n\nThe scene activation change uses the scene integration’s typed turn-on enum and no active review issues remain.\n\n**No open issues** 🎉\n\n<details>\n<summary><strong>What changed in this PR</strong></summary>\n\nThis PR updates the script helper to use the scene integration's typed `SceneService.TURN_ON` enum when activating scenes, preserving existing behavior.\n\n**Changes:**\n- Removes the generic `SERVICE_TURN_ON` import.\n- Uses `scene.SceneService.TURN_ON` for scene activation.\n\n| File | Description |\r\n| ---- | ----------- |\r\n| homeassistant/​helpers/​script.py | Replaces the generic turn-on service constant with the scene-specific service enum for scene activation. |\n</details>\n\n<sub>Review effort: Lite (adaptive)</sub>",
+      "state": "COMMENTED",
+      "html_url": "https://github.com/home-assistant/core/pull/195035#pullrequestreview-6090008092",
+      "pull_request_url": "https://api.github.com/repos/home-assistant/core/pulls/195035",
+      "author_association": "CONTRIBUTOR",
+      "is_copilot_code_review": true,
+      "copilot_code_review_effort": "lite",
+      "_links": {
+        "html": {
+          "href": "https://github.com/home-assistant/core/pull/195035#pullrequestreview-6090008092"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/home-assistant/core/pulls/195035"
+        }
+      },
+      "submitted_at": "2026-11-27T14:58:33Z",
+      "commit_id": "d7dee3b6b2d84f55ea7a6afd038a58c541506da9"
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195035
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:32.690235+00:00",
+    "payload": {
+      "id": 6090054041,
+      "node_id": "PRR_kwDOAMSroc8AAAABav7ZmQ",
+      "user": {
+        "login": "copilot-pull-request-reviewer[bot]",
+        "id": 175728472,
+        "node_id": "BOT_kgDOCnlnWA",
+        "avatar_url": "https://avatars.githubusercontent.com/in/946600?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D",
+        "html_url": "https://github.com/apps/copilot-pull-request-reviewer",
+        "followers_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/followers",
+        "following_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/following{/other_user}",
+        "gists_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/subscriptions",
+        "organizations_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/orgs",
+        "repos_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/repos",
+        "events_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/received_events",
+        "type": "Bot",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "<!-- ccr-overview-v2 -->\n\n### 🟢 Approval recommended\n\nThe change aligns scene activation with the current typed scene API by using the scene domain constant and `SceneService.TURN_ON`, with no active review issues identified.\n\n**No open issues** 🎉\n\n<sub>Review effort: Lite (adaptive)</sub>",
+      "state": "COMMENTED",
+      "html_url": "https://github.com/home-assistant/core/pull/195035#pullrequestreview-6090054041",
+      "pull_request_url": "https://api.github.com/repos/home-assistant/core/pulls/195035",
+      "author_association": "CONTRIBUTOR",
+      "is_copilot_code_review": true,
+      "copilot_code_review_effort": "lite",
+      "_links": {
+        "html": {
+          "href": "https://github.com/home-assistant/core/pull/195035#pullrequestreview-6090054041"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/home-assistant/core/pulls/195035"
+        }
+      },
+      "submitted_at": "2026-11-27T15:02:14Z",
+      "commit_id": "db7c4839faa31dfd60e45d6100b9413f4e83080d"
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195035
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:32.690235+00:00",
+    "payload": {
+      "id": 6104134822,
+      "node_id": "PRR_kwDOAMSroc8AAAABa9W0pg",
+      "user": {
+        "login": "frenck",
+        "id": 195327,
+        "node_id": "MDQ6VXNlcjE5NTMyNw==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/195327?u=c0f88e376380f7a811559aa54d5096a66f6d3488&v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/frenck",
+        "html_url": "https://github.com/frenck",
+        "followers_url": "https://api.github.com/users/frenck/followers",
+        "following_url": "https://api.github.com/users/frenck/following{/other_user}",
+        "gists_url": "https://api.github.com/users/frenck/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/frenck/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/frenck/subscriptions",
+        "organizations_url": "https://api.github.com/users/frenck/orgs",
+        "repos_url": "https://api.github.com/users/frenck/repos",
+        "events_url": "https://api.github.com/users/frenck/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/frenck/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "",
+      "state": "APPROVED",
+      "html_url": "https://github.com/home-assistant/core/pull/195035#pullrequestreview-6104134822",
+      "pull_request_url": "https://api.github.com/repos/home-assistant/core/pulls/195035",
+      "author_association": "MEMBER",
+      "is_copilot_code_review": false,
+      "copilot_code_review_effort": null,
+      "_links": {
+        "html": {
+          "href": "https://github.com/home-assistant/core/pull/195035#pullrequestreview-6104134822"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/home-assistant/core/pulls/195035"
+        }
+      },
+      "submitted_at": "2026-11-29T18:11:52Z",
+      "commit_id": "db7c4839faa31dfd60e45d6100b9413f4e83080d"
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195035
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:35.126301+00:00",
+    "payload": {
+      "id": 6090384178,
+      "node_id": "PRR_kwDOAMSroc8AAAABawPjMg",
+      "user": {
+        "login": "copilot-pull-request-reviewer[bot]",
+        "id": 175728472,
+        "node_id": "BOT_kgDOCnlnWA",
+        "avatar_url": "https://avatars.githubusercontent.com/in/946600?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D",
+        "html_url": "https://github.com/apps/copilot-pull-request-reviewer",
+        "followers_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/followers",
+        "following_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/following{/other_user}",
+        "gists_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/subscriptions",
+        "organizations_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/orgs",
+        "repos_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/repos",
+        "events_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/received_events",
+        "type": "Bot",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "<!-- ccr-overview-v2 -->\n\n### 🟢 Approval recommended\n\nNo active review issues were identified, and the refactor preserves the serialized keys and runtime behavior while removing the cross-platform constant dependency.\n\n**No open issues** 🎉\n\n<details>\n<summary><strong>What changed in this PR</strong></summary>\n\nThis PR refactors the Template vacuum platform to use local configuration-key constants for its action scripts instead of reusing vacuum platform service constants. The serialized keys and runtime behavior remain unchanged.\n\n**Changes:**\n- Defines local `CONF_*_ACTION` constants for Template vacuum actions.\n- Updates schemas, config-flow handling, feature detection, and script execution to use the local constants.\n- Removes the Template vacuum’s dependency on vacuum platform `SERVICE_*` constants.\n\n| File | Description |\r\n| ---- | ----------- |\r\n| homeassistant/​components/​template/​vacuum.py | Adds local vacuum action configuration-key constants and uses them throughout schemas, feature detection, and script execution. |\r\n| homeassistant/​components/​template/​config_flow.py | Imports and uses the Template vacuum’s local action-key constants for config-flow validation and selectors. |\n</details>\n\n<sub>Review effort: Lite (adaptive)</sub>",
+      "state": "COMMENTED",
+      "html_url": "https://github.com/home-assistant/core/pull/195041#pullrequestreview-6090384178",
+      "pull_request_url": "https://api.github.com/repos/home-assistant/core/pulls/195041",
+      "author_association": "CONTRIBUTOR",
+      "is_copilot_code_review": true,
+      "copilot_code_review_effort": "lite",
+      "_links": {
+        "html": {
+          "href": "https://github.com/home-assistant/core/pull/195041#pullrequestreview-6090384178"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/home-assistant/core/pulls/195041"
+        }
+      },
+      "submitted_at": "2026-11-27T15:30:48Z",
+      "commit_id": "c0ebaa78a2760fc2436ffc3d2186d106d4d0b154"
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195041
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:35.126301+00:00",
+    "payload": {
+      "id": 6104136130,
+      "node_id": "PRR_kwDOAMSroc8AAAABa9W5wg",
+      "user": {
+        "login": "frenck",
+        "id": 195327,
+        "node_id": "MDQ6VXNlcjE5NTMyNw==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/195327?u=c0f88e376380f7a811559aa54d5096a66f6d3488&v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/frenck",
+        "html_url": "https://github.com/frenck",
+        "followers_url": "https://api.github.com/users/frenck/followers",
+        "following_url": "https://api.github.com/users/frenck/following{/other_user}",
+        "gists_url": "https://api.github.com/users/frenck/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/frenck/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/frenck/subscriptions",
+        "organizations_url": "https://api.github.com/users/frenck/orgs",
+        "repos_url": "https://api.github.com/users/frenck/repos",
+        "events_url": "https://api.github.com/users/frenck/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/frenck/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "",
+      "state": "APPROVED",
+      "html_url": "https://github.com/home-assistant/core/pull/195041#pullrequestreview-6104136130",
+      "pull_request_url": "https://api.github.com/repos/home-assistant/core/pulls/195041",
+      "author_association": "MEMBER",
+      "is_copilot_code_review": false,
+      "copilot_code_review_effort": null,
+      "_links": {
+        "html": {
+          "href": "https://github.com/home-assistant/core/pull/195041#pullrequestreview-6104136130"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/home-assistant/core/pulls/195041"
+        }
+      },
+      "submitted_at": "2026-11-29T18:12:13Z",
+      "commit_id": "c0ebaa78a2760fc2436ffc3d2186d106d4d0b154"
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195041
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:37.497997+00:00",
+    "payload": {
+      "id": 6090395797,
+      "node_id": "PRR_kwDOAMSroc8AAAABawQQlQ",
+      "user": {
+        "login": "copilot-pull-request-reviewer[bot]",
+        "id": 175728472,
+        "node_id": "BOT_kgDOCnlnWA",
+        "avatar_url": "https://avatars.githubusercontent.com/in/946600?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D",
+        "html_url": "https://github.com/apps/copilot-pull-request-reviewer",
+        "followers_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/followers",
+        "following_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/following{/other_user}",
+        "gists_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/subscriptions",
+        "organizations_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/orgs",
+        "repos_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/repos",
+        "events_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/received_events",
+        "type": "Bot",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "<!-- ccr-overview-v2 -->\n\n### 🟢 Approval recommended\n\nNo active review issues remain, and the refactor preserves the existing action values and behavior while consistently using the integration-local constants.\n\n**No open issues** 🎉\n\n<details>\n<summary><strong>What changed in this PR</strong></summary>\n\nThis PR refactors the template media player to use integration-local configuration constants for action scripts instead of media player service constants, while preserving existing values and behavior.\n\n**Changes:**\n- Adds local action configuration constants and uses them throughout validation, feature detection, script registration, and execution.\n- Updates the config flow to use the template media player action constants.\n- Minor maintainability concern: shared action-key constants are imported from the media player module rather than the integration's shared constants module.\n\n| File | Description |\r\n| ---- | ----------- |\r\n| homeassistant/​components/​template/​media_player.py | Defines and uses local configuration-key constants for template media player actions throughout setup, validation, feature detection, and execution. |\r\n| homeassistant/​components/​template/​config_flow.py | Uses the template media player action constants in config-flow validation and configuration schemas. |\n</details>\n\n<sub>Review effort: Lite (adaptive)</sub>",
+      "state": "COMMENTED",
+      "html_url": "https://github.com/home-assistant/core/pull/195042#pullrequestreview-6090395797",
+      "pull_request_url": "https://api.github.com/repos/home-assistant/core/pulls/195042",
+      "author_association": "CONTRIBUTOR",
+      "is_copilot_code_review": true,
+      "copilot_code_review_effort": "lite",
+      "_links": {
+        "html": {
+          "href": "https://github.com/home-assistant/core/pull/195042#pullrequestreview-6090395797"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/home-assistant/core/pulls/195042"
+        }
+      },
+      "submitted_at": "2026-11-27T15:31:53Z",
+      "commit_id": "66a69036fff1877494cb80db66b369251881bf3e"
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195042
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:37.497997+00:00",
+    "payload": {
+      "id": 6104137387,
+      "node_id": "PRR_kwDOAMSroc8AAAABa9W-qw",
+      "user": {
+        "login": "frenck",
+        "id": 195327,
+        "node_id": "MDQ6VXNlcjE5NTMyNw==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/195327?u=c0f88e376380f7a811559aa54d5096a66f6d3488&v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/frenck",
+        "html_url": "https://github.com/frenck",
+        "followers_url": "https://api.github.com/users/frenck/followers",
+        "following_url": "https://api.github.com/users/frenck/following{/other_user}",
+        "gists_url": "https://api.github.com/users/frenck/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/frenck/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/frenck/subscriptions",
+        "organizations_url": "https://api.github.com/users/frenck/orgs",
+        "repos_url": "https://api.github.com/users/frenck/repos",
+        "events_url": "https://api.github.com/users/frenck/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/frenck/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "",
+      "state": "APPROVED",
+      "html_url": "https://github.com/home-assistant/core/pull/195042#pullrequestreview-6104137387",
+      "pull_request_url": "https://api.github.com/repos/home-assistant/core/pulls/195042",
+      "author_association": "MEMBER",
+      "is_copilot_code_review": false,
+      "copilot_code_review_effort": null,
+      "_links": {
+        "html": {
+          "href": "https://github.com/home-assistant/core/pull/195042#pullrequestreview-6104137387"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/home-assistant/core/pulls/195042"
+        }
+      },
+      "submitted_at": "2026-11-29T18:12:35Z",
+      "commit_id": "66a69036fff1877494cb80db66b369251881bf3e"
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195042
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:39.877628+00:00",
+    "payload": {
+      "id": 6102797858,
+      "node_id": "PRR_kwDOAMSroc8AAAABa8FOIg",
+      "user": {
+        "login": "copilot-pull-request-reviewer[bot]",
+        "id": 175728472,
+        "node_id": "BOT_kgDOCnlnWA",
+        "avatar_url": "https://avatars.githubusercontent.com/in/946600?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D",
+        "html_url": "https://github.com/apps/copilot-pull-request-reviewer",
+        "followers_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/followers",
+        "following_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/following{/other_user}",
+        "gists_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/subscriptions",
+        "organizations_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/orgs",
+        "repos_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/repos",
+        "events_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/received_events",
+        "type": "Bot",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "<!-- ccr-overview-v2 -->\n\n### 🟢 Approval recommended\n\nThe review found no active issues, and the test now uses the integration’s config-entry setup directly without the obsolete import.\n\n**No open issues** 🎉\n\n<sub>Review effort: Lite (adaptive)</sub>",
+      "state": "COMMENTED",
+      "html_url": "https://github.com/home-assistant/core/pull/195289#pullrequestreview-6102797858",
+      "pull_request_url": "https://api.github.com/repos/home-assistant/core/pulls/195289",
+      "author_association": "CONTRIBUTOR",
+      "is_copilot_code_review": true,
+      "copilot_code_review_effort": "lite",
+      "_links": {
+        "html": {
+          "href": "https://github.com/home-assistant/core/pull/195289#pullrequestreview-6102797858"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/home-assistant/core/pulls/195289"
+        }
+      },
+      "submitted_at": "2026-11-29T12:07:31Z",
+      "commit_id": "7ecc251f9377b1b12fd7d915faf05ddffe05d235"
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195289
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:39.877628+00:00",
+    "payload": {
+      "id": 6104138658,
+      "node_id": "PRR_kwDOAMSroc8AAAABa9XDog",
+      "user": {
+        "login": "frenck",
+        "id": 195327,
+        "node_id": "MDQ6VXNlcjE5NTMyNw==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/195327?u=c0f88e376380f7a811559aa54d5096a66f6d3488&v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/frenck",
+        "html_url": "https://github.com/frenck",
+        "followers_url": "https://api.github.com/users/frenck/followers",
+        "following_url": "https://api.github.com/users/frenck/following{/other_user}",
+        "gists_url": "https://api.github.com/users/frenck/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/frenck/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/frenck/subscriptions",
+        "organizations_url": "https://api.github.com/users/frenck/orgs",
+        "repos_url": "https://api.github.com/users/frenck/repos",
+        "events_url": "https://api.github.com/users/frenck/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/frenck/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "",
+      "state": "APPROVED",
+      "html_url": "https://github.com/home-assistant/core/pull/195289#pullrequestreview-6104138658",
+      "pull_request_url": "https://api.github.com/repos/home-assistant/core/pulls/195289",
+      "author_association": "MEMBER",
+      "is_copilot_code_review": false,
+      "copilot_code_review_effort": null,
+      "_links": {
+        "html": {
+          "href": "https://github.com/home-assistant/core/pull/195289#pullrequestreview-6104138658"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/home-assistant/core/pulls/195289"
+        }
+      },
+      "submitted_at": "2026-11-29T18:12:57Z",
+      "commit_id": "7ecc251f9377b1b12fd7d915faf05ddffe05d235"
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195289
+  },
+  {
+    "run_id": "backfill__2026-12-01T00:00:00+00:00",
+    "extracted_at": "2026-12-03T22:27:42.349995+00:00",
+    "payload": {
+      "id": 6102802148,
+      "node_id": "PRR_kwDOAMSroc8AAAABa8Fe5A",
+      "user": {
+        "login": "copilot-pull-request-reviewer[bot]",
+        "id": 175728472,
+        "node_id": "BOT_kgDOCnlnWA",
+        "avatar_url": "https://avatars.githubusercontent.com/in/946600?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D",
+        "html_url": "https://github.com/apps/copilot-pull-request-reviewer",
+        "followers_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/followers",
+        "following_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/following{/other_user}",
+        "gists_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/subscriptions",
+        "organizations_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/orgs",
+        "repos_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/repos",
+        "events_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/copilot-pull-request-reviewer%5Bbot%5D/received_events",
+        "type": "Bot",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "<!-- ccr-overview-v2 -->\n\n### 🟢 Approval recommended\n\nNo active review issues remain in the Shark IQ config flow test changes.\n\n**No open issues** 🎉\n\n<details>\n<summary><strong>What changed in this PR</strong></summary>\n\nUpdates the Shark IQ config flow test to initialize its `MockConfigEntry` directly, matching the integration's config-entry-only setup model and resolving the pylint warning.\n\n**Changes:**\n- Removes the unused `async_setup_component` import.\n- Replaces component setup with `hass.config_entries.async_setup(mock_config.entry_id)`.\n- Preserves the existing setup-entry mock and success assertion.\n\n| File | Description |\r\n| ---- | ----------- |\r\n| tests/​components/​sharkiq/​test_config_flow.py | Uses direct config-entry setup in the Shark IQ setup test. |\n</details>\n\n<sub>Review effort: Lite (adaptive)</sub>",
+      "state": "COMMENTED",
+      "html_url": "https://github.com/home-assistant/core/pull/195290#pullrequestreview-6102802148",
+      "pull_request_url": "https://api.github.com/repos/home-assistant/core/pulls/195290",
+      "author_association": "CONTRIBUTOR",
+      "is_copilot_code_review": true,
+      "copilot_code_review_effort": "lite",
+      "_links": {
+        "html": {
+          "href": "https://github.com/home-assistant/core/pull/195290#pullrequestreview-6102802148"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/home-assistant/core/pulls/195290"
+        }
+      },
+      "submitted_at": "2026-11-29T12:08:44Z",
+      "commit_id": "09f314236c3ed3640fae1a3b8caa62215962a813"
+    },
+    "owner": "home-assistant",
+    "repo": "core",
+    "pr_number": 195290
+  }
+]

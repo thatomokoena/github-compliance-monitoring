@@ -1,0 +1,193 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "organization": {
+      "type": "string",
+      "primaryKey": true
+    },
+    "repository": {
+      "type": "string",
+      "primaryKey": true
+    },
+    "pr_number": {
+      "type": "integer",
+      "primaryKey": true
+    },
+    "pr_title": {
+      "type": "string",
+      "description": "Empty string when GitHub title is missing (gold NOT NULL aligned)."
+    },
+    "author": {
+      "type": "string",
+      "description": "Empty string when GitHub user is missing (gold NOT NULL aligned)."
+    },
+    "merged_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "code_review_passed": {
+      "type": "boolean"
+    },
+    "status_checks_passed": {
+      "type": "boolean"
+    },
+    "is_compliant": {
+      "type": "boolean"
+    },
+    "is_bot_author": {
+      "type": "boolean"
+    },
+    "approved_review_count": {
+      "type": "integer",
+      "description": "Non-negative; minimum 0 enforced in JSON Schema patch.",
+      "minimum": 0
+    },
+    "commit_count": {
+      "type": "integer",
+      "description": "Non-negative; minimum 0 enforced in JSON Schema patch.",
+      "minimum": 0
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "extracted_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "file_location": {
+      "type": "string"
+    },
+    "processed_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "loaded_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "year": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "month": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "day": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "organization",
+    "repository",
+    "pr_number",
+    "pr_title",
+    "author",
+    "merged_at",
+    "code_review_passed",
+    "status_checks_passed",
+    "is_compliant",
+    "is_bot_author",
+    "approved_review_count",
+    "commit_count",
+    "run_id",
+    "extracted_at",
+    "file_location"
+  ],
+  "description": "One compliance score per merged pull request.",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "is_compliant": {
+            "const": true
+          }
+        },
+        "required": [
+          "is_compliant"
+        ]
+      },
+      "then": {
+        "properties": {
+          "code_review_passed": {
+            "const": true
+          },
+          "status_checks_passed": {
+            "const": true
+          }
+        },
+        "required": [
+          "code_review_passed",
+          "status_checks_passed"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "is_compliant": {
+            "const": false
+          }
+        },
+        "required": [
+          "is_compliant"
+        ]
+      },
+      "then": {
+        "anyOf": [
+          {
+            "properties": {
+              "code_review_passed": {
+                "const": false
+              }
+            }
+          },
+          {
+            "properties": {
+              "status_checks_passed": {
+                "const": false
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "code_review_passed": {
+            "const": true
+          }
+        },
+        "required": [
+          "code_review_passed"
+        ]
+      },
+      "then": {
+        "properties": {
+          "approved_review_count": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "approved_review_count"
+        ]
+      }
+    }
+  ]
+}

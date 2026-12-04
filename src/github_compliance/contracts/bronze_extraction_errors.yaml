@@ -1,0 +1,56 @@
+apiVersion: v3.2.0
+kind: DataContract
+id: bronze_extraction_errors
+name: Bronze extraction_errors envelopes
+version: 0.1.0
+status: active
+description:
+  purpose: >
+    Bronze NDJSON envelopes for non-retryable child API failures during extract.
+    Hand-authored from specs/08_SCHEMAS.md and specs/09_EXTRACT.md.
+schema:
+  - name: bronze_extraction_errors
+    logicalType: object
+    description: One NDJSON envelope line per quarantined child API error.
+    properties:
+      - name: run_id
+        logicalType: string
+        required: true
+        logicalTypeOptions:
+          minLength: 1
+      - name: extracted_at
+        logicalType: timestamp
+        required: true
+      - name: file_location
+        logicalType: string
+        required: true
+        logicalTypeOptions:
+          minLength: 1
+      - name: owner
+        logicalType: string
+        required: true
+      - name: repo
+        logicalType: string
+        required: true
+      - name: pr_number
+        logicalType: integer
+        required: true
+      - name: head_sha
+        logicalType: string
+        required: false
+      - name: payload
+        logicalType: object
+        required: true
+        properties:
+          - name: url
+            logicalType: string
+            required: false
+          - name: status
+            logicalType: integer
+            required: false
+          - name: method
+            logicalType: string
+            required: false
+          - name: message
+            logicalType: string
+            required: false

@@ -1,0 +1,135 @@
+apiVersion: v3.2.0
+kind: DataContract
+id: silver_pr_compliance
+name: Silver pr_compliance
+version: 0.2.0
+status: active
+description:
+  purpose: >
+    Merged-PR compliance rows written by transform before Delta MERGE.
+    Scoring decisions are computed in domain/transform; this contract documents
+    those business rules and enforces output consistency at write time.
+    Audit and partition columns are optional because they are applied around the merge.
+schema:
+  - name: silver_pr_compliance
+    logicalType: object
+    description: One compliance score per merged pull request.
+    quality:
+      - id: scoring_code_review
+        type: text
+        dimension: accuracy
+        description: >
+          Code review passed when, among reviews with a non-null user, a submitted_at,
+          and state in APPROVED / CHANGES_REQUESTED / DISMISSED (ignoring COMMENTED and
+          PENDING), taking each reviewer's latest review by submitted_at then id and
+          excluding the PR author (user.id), at least one latest review is APPROVED.
+          approved_review_count is the raw count of APPROVED reviews and is not the
+          sole compliance decision.
+      - id: scoring_status_checks
+        type: text
+        dimension: accuracy
+        description: >
+          Status checks passed when every latest check run per name has status=completed
+          and conclusion in success / skipped / neutral, and every legacy commit status
+          has state=success. A PR with zero check runs and zero statuses fails.
+      - id: scoring_compliant
+        type: text
+        dimension: accuracy
+        description: >
+          is_compliant is true only when both code_review_passed and status_checks_passed
+          are true. Rows are merged PRs only (merged_at not null).
+      - id: scoring_bot_author
+        type: text
+        dimension: accuracy
+        description: >
+          is_bot_author is true when the author login ends with [bot] or matches known
+          bot accounts (dependabot, renovate, github-actions).
+      - id: consistency_is_compliant
+        type: text
+        dimension: consistency
+        description: >
+          Output invariant: is_compliant must equal (code_review_passed AND
+          status_checks_passed). Enforced at write time via JSON Schema if/then rules.
+      - id: consistency_review_count
+        type: text
+        dimension: consistency
+        description: >
+          Output invariant: if code_review_passed is true then approved_review_count
+          must be >= 1. Counts must be >= 0. Enforced via JSON Schema.
+      - id: uniqueness_primary_key
+        type: text
+        dimension: uniqueness
+        description: >
+          Primary key (organization, repository, pr_number) must be unique within a
+          transform batch. Enforced by ContractValidator.find_duplicates before MERGE.
+    properties:
+      - name: organization
+        logicalType: string
+        required: true
+        primaryKey: true
+        primaryKeyPosition: 1
+      - name: repository
+        logicalType: string
+        required: true
+        primaryKey: true
+        primaryKeyPosition: 2
+      - name: pr_number
+        logicalType: integer
+        required: true
+        primaryKey: true
+        primaryKeyPosition: 3
+      - name: pr_title
+        logicalType: string
+        required: true
+        description: Empty string when GitHub title is missing (gold NOT NULL aligned).
+      - name: author
+        logicalType: string
+        required: true
+        description: Empty string when GitHub user is missing (gold NOT NULL aligned).
+      - name: merged_at
+        logicalType: timestamp
+        required: true
+      - name: code_review_passed
+        logicalType: boolean
+        required: true
+      - name: status_checks_passed
+        logicalType: boolean
+        required: true
+      - name: is_compliant
+        logicalType: boolean
+        required: true
+      - name: is_bot_author
+        logicalType: boolean
+        required: true
+      - name: approved_review_count
+        logicalType: integer
+        required: true
+        description: Non-negative; minimum 0 enforced in JSON Schema patch.
+      - name: commit_count
+        logicalType: integer
+        required: true
+        description: Non-negative; minimum 0 enforced in JSON Schema patch.
+      - name: run_id
+        logicalType: string
+        required: true
+      - name: extracted_at
+        logicalType: timestamp
+        required: true
+      - name: file_location
+        logicalType: string
+        required: true
+      - name: processed_at
+        logicalType: timestamp
+        required: false
+      - name: loaded_at
+        logicalType: timestamp
+        required: false
+      - name: year
+        logicalType: string
+        required: false
+      - name: month
+        logicalType: string
+        required: false
+      - name: day
+        logicalType: string
+        required: false

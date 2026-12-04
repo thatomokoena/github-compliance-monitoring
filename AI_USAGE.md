@@ -1,0 +1,51 @@
+# AI usage
+
+## Tools/models and roles
+
+- **Harness:** Cursor
+- **Model:** Auto (Optimized for: Balance)
+- **Roles:** Prompt refiner, Specification writer, Phase 0 implementer (`GitHubClient`, sample pull)
+
+## Where AI did the heavy lifting vs. where it was deliberately not used
+### Where AI was used:
+- Spec drafting from `REFINED_PROMPT.md` + `BRIEF.md`
+- Phase 0 scaffold, `GitHubClient`, unit tests, and throwaway `scripts/sample_pull.py`
+### Where AI was not deliberately used:
+- Tech stack choices
+- Project directory structure
+- Data storage choices
+    - The use of MinIO for the storage layer so that we have something that mimics the S3 API to ensure that the local setup is close to what we would have in the cloud
+    - NDJSON for bronze layer
+    - Delta tables for silver
+
+## 2–3 verbatim prompts, including one reframed
+
+See `prompts/`. Started with `INITIAL_PROMPT.md` (mind dump) and refined the prompt by tasking an agent to read the `BRIEF.md`, compare it with the `INITIAL_PROMPT.md`, identify gaps, and ask clarification questions. Also added more context and guidance to `REFINED_PROMPT.md`, for example, API docs for GitHub and Airflow. From the `REFINED_PROMPT.md` + `BRIEF.md`, I tasked an agent to write specifications in `specs/`. I then reviewed the specifications, particularly the open questions sections, worked with an agent to address those, and updated the specifications. Some of the updates, reframes, and decision changes made from the open questions include:
+
+- **Backfill window:** default changed from 30 days to 7 days (API budget; faster verification).
+- **Airflow auth:** choose `SimpleAuthManager` with credentials from `.env` instead of the official quick-start `FabAuthManager`.
+- **Scoring scope:** confirm merged PRs only (`merged_at` not null); closed-unmerged PRs stay in bronze/silver.
+- **Status checks:** treat all check runs and statuses on `head.sha` as required; a PR with zero checks fails; do not refine the rule via `statuses[].required`.
+- **Layout reframe (shared vs pipeline):** initial scaffold nested `shared/` under `github_compliance/` per early specs. Corrected guidance: platform code (`HttpClient`, storage I/O, logging, alerting, contract engine, cross-pipeline Airflow defaults) lives in top-level `src/shared/`; each pipeline folder is self-contained (`api/` extension, `config/`, `dags/`, `orchestration` constants, `domain/`). Avoid a second nested `shared/` inside the pipeline—use concrete package names instead.
+
+## What was rejected or corrected
+
+- **httpx pagination bug:** passing `params={}` (or coercing missing params to `{}`) strips `?page=` from absolute `Link` next URLs and loops forever. Fixed by only sending `params` when the caller set them.
+- **`statuses[].required`:** absent on live Home Assistant payloads (property missing, not null). Confirms treating all statuses/check runs as required.
+- **`check_runs[].pull_requests`:** empty for every sampled run, including non-fork PRs — parent keys on bronze envelopes are mandatory, not fork-only.
+- **Check-run pagination:** with `per_page=100`, PRs with 37–54 check runs fit on one page; Link pagination was demonstrated with `per_page=30`.
+- **OpenAPI `2026-03-10`:** exists in `github/rest-api-description`; use as a reference only, do not auto-generate contracts from the full schema.
+
+## How it was verified
+
+- Unit tests for pagination, rate-limit wait order, and header merging (`pytest`: 17 passed); `mypy --strict` and `ruff` clean.
+- Live Phase 0 sample pull against `home-assistant/core` (fork head, bot author, >30 check runs); evidence under `docs/evidence/sample_pull/` (gitignored).
+- Reviewing GitHub API docs and Bruno test requests for PR/Commits APIs.
+- TODO: Review DAGs, logs, and generated data at each processing stage.
+
+## Context fed to the agent
+
+- `prompts/`
+- `specs/`
+- `BRIEF.md`
+- Phase 0: real API payloads and headers captured under `docs/evidence/sample_pull/`

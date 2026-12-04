@@ -1,0 +1,19 @@
+{
+  "bronze": [
+    "bronze/repositories.json",
+    "bronze/pull_requests.json",
+    "bronze/reviews.json",
+    "bronze/pull_request_commits.json",
+    "bronze/commit_statuses.json",
+    "bronze/check_runs.json"
+  ],
+  "silver": [
+    "silver/pull_requests.parquet",
+    "silver/reviews.parquet",
+    "silver/pull_request_commits.parquet",
+    "silver/commit_statuses.parquet",
+    "silver/check_runs.parquet",
+    "silver/pr_compliance.parquet"
+  ],
+  "bronze_limit": 25
+}
